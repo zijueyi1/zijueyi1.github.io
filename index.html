@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evan Yi — Embedded Software Engineer (C/C++, RTOS, Linux, ESP32, STM32, LVGL)</title>
+  <meta name="description" content="Embedded C/C++ Firmware Engineer specializing in RTOS, Embedded Linux, ESP32/STM32 firmware, and LVGL architecture. Measured flash/RAM budgets, ASan/UBSan host suites, and reproducible CI builds.">
+  <meta name="author" content="Evan Yi">
+  <meta name="theme-color" content="#0B0F14">
+  <link rel="canonical" href="https://zijueyi1.github.io/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zijueyi1.github.io/">
+  <meta property="og:title" content="Evan Yi — Embedded Software Engineer (C/C++, RTOS, Linux, ESP32, STM32, LVGL)">
+  <meta property="og:description" content="Embedded C/C++ firmware built to be tested, measured, and maintained. Public MIT repos with flash/RAM budgets, ASan/UBSan host test suites, and automated CI.">
+  <meta property="og:image" content="https://zijueyi1.github.io/assets/lvgl-pagekit-home.png">
+  <meta property="og:image:width" content="480">
+  <meta property="og:image:height" content="320">
+  <meta property="og:image:alt" content="lvgl-pagekit headless SDL2 480x320 frame render">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Evan Yi — Embedded Software Engineer">
+  <meta name="twitter:description" content="Embedded C/C++ firmware built to be tested, measured, and maintained. RTOS, Embedded Linux, ESP32/STM32, and LVGL architecture.">
+  <meta name="twitter:image" content="https://zijueyi1.github.io/assets/lvgl-pagekit-home.png">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Evan Yi Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Evan Yi</span>
+        <span class="brand-handle mono">zijueyi1</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#capabilities">Capabilities</a>
+        <a class="nav-link" href="#background">Background</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="btn btn-primary btn-sm"
+          href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Hire on Upwork <span aria-hidden="true">↗</span></a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a class="mobile-nav-link" href="#projects">Projects</a>
+        <a class="mobile-nav-link" href="#capabilities">Capabilities</a>
+        <a class="mobile-nav-link" href="#background">Background</a>
+        <a class="mobile-nav-link" href="#contact">Contact</a>
+        <a
+          class="btn btn-primary mobile-nav-cta"
+          href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Hire on Upwork <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Hero -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="status-pill mono">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Available for freelance firmware &amp; embedded architecture engagements</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          Embedded C/C++ Firmware Built to Be Tested, Measured, and Maintained.
+        </h1>
+
+        <p class="hero-subtitle">
+          I'm Evan Yi — an Embedded Software Engineer specializing in RTOS, Embedded Linux, ESP32/STM32 firmware, and LVGL architecture. I help hardware and software teams turn tightly coupled prototypes into clean, reproducible, host-tested systems.
+        </p>
+
+        <div class="hero-cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Work With Me on Upwork <span aria-hidden="true">↗</span></a>
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/zijueyi1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >View GitHub Profile <span aria-hidden="true">↗</span></a>
+          <div class="email-inline">
+            <a class="email-link mono" href="mailto:evan.xuyi1@gmail.com">evan.xuyi1@gmail.com</a>
+            <button
+              class="copy-btn mono"
+              type="button"
+              data-copy-email="evan.xuyi1@gmail.com"
+              aria-label="Copy email address evan.xuyi1@gmail.com"
+            >Copy</button>
+          </div>
+        </div>
+
+        <ul class="proof-strip mono" aria-label="Verified engineering highlights">
+          <li class="proof-item">
+            <span class="proof-led" aria-hidden="true"></span>
+            <span>2 Public Repos · GitHub Actions CI Passing</span>
+          </li>
+          <li class="proof-item">
+            <span class="proof-led" aria-hidden="true"></span>
+            <span>435+ Host Behavioral Checks (ASan / UBSan)</span>
+          </li>
+          <li class="proof-item">
+            <span class="proof-led proof-led-sky" aria-hidden="true"></span>
+            <span>Automotive Middleware &amp; Cross-Platform MCU/Linux Background</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Selected Engineering Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker mono">01 // VERIFIED PUBLIC WORK</p>
+          <h2 class="section-title" id="projects-title">Selected Engineering Projects</h2>
+          <p class="section-intro">
+            Public, MIT-licensed repositories with measured flash/RAM budgets, host-side behavioral test suites, and automated CI — documenting both what is verified and where hardware-in-the-loop boundaries remain.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project Card 1: evse-ble-gateway -->
+          <article class="project-card">
+            <div class="project-top">
+              <div>
+                <h3 class="project-name mono">
+                  <a
+                    href="https://github.com/zijueyi1/evse-ble-gateway"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >evse-ble-gateway</a>
+                </h3>
+                <p class="project-tagline">ESP32 BLE-to-MQTT EVSE Aggregation Gateway</p>
+              </div>
+              <a
+                class="ci-badge-link"
+                href="https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="evse-ble-gateway GitHub Actions CI workflow"
+              >
+                <img
+                  class="ci-badge"
+                  src="https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml/badge.svg"
+                  alt="evse-ble-gateway CI status"
+                  height="20"
+                >
+              </a>
+            </div>
+
+            <ul class="tag-list mono" aria-label="Technologies used in evse-ble-gateway">
+              <li>ESP32-S3 / WROOM-32</li>
+              <li>C++17</li>
+              <li>BLE GATT</li>
+              <li>MQTT / HA</li>
+              <li>MIT</li>
+            </ul>
+
+            <figure class="project-media">
+              <div class="media-frame media-frame-svg" role="img" aria-label="evse-ble-gateway 10-module contract architecture diagram showing BLE GATT probing, guarded core units, MQTT/HTTP/WS outputs, and ASan/UBSan host verification">
+                <svg viewBox="0 0 480 320" width="480" height="320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-bg" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#182230" stroke-width="0.75"/>
+                    </pattern>
+                    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+                    </marker>
+                    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+                    </marker>
+                  </defs>
+
+                  <rect width="480" height="320" fill="#0E141D"/>
+                  <rect width="480" height="320" fill="url(#grid-bg)"/>
+
+                  <!-- Top bar -->
+                  <rect x="0" y="0" width="480" height="28" fill="#131B27"/>
+                  <line x1="0" y1="28" x2="480" y2="28" stroke="#1F2937" stroke-width="1"/>
+                  <text x="14" y="18" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">evse-ble-gateway · architecture</text>
+                  <text x="466" y="18" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">10 modules · 40 .cpp / 38 .h</text>
+
+                  <!-- Left node: BLE GATT -->
+                  <rect x="16" y="54" width="114" height="114" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
+                  <rect x="16" y="54" width="114" height="22" rx="6" fill="#172334"/>
+                  <text x="73" y="69" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">EVSE BLE NODES</text>
+                  <text x="26" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">BLE GATT</text>
+                  <text x="26" y="114" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Runtime transport-</text>
+                  <text x="26" y="128" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">family probing</text>
+                  <text x="24" y="152" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8">Bounds-checked frames</text>
+
+                  <!-- Center node: 10-Module Core -->
+                  <rect x="156" y="46" width="168" height="130" rx="6" fill="#121A25" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+                  <rect x="156" y="46" width="168" height="24" rx="6" fill="#16263A"/>
+                  <text x="240" y="62" text-anchor="middle" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">CONTRACT-DRIVEN CORE</text>
+                  <text x="168" y="88" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">main.cpp: 755 → 112 LOC</text>
+                  <text x="168" y="106" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">· Mutex config snapshots</text>
+                  <text x="168" y="122" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">· Per-key NVS verification</text>
+                  <text x="168" y="138" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">· Log-ring spinlocks</text>
+                  <text x="168" y="158" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">−48 B RAM · +1.170% flash</text>
+
+                  <!-- Right node: Local Clients -->
+                  <rect x="350" y="54" width="114" height="114" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
+                  <rect x="350" y="54" width="114" height="22" rx="6" fill="#172334"/>
+                  <text x="407" y="69" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">LOCAL CLIENTS</text>
+                  <text x="362" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">MQTT / HA</text>
+                  <text x="362" y="114" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">HTTP Control</text>
+                  <text x="362" y="132" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">WebSocket UI</text>
+                  <text x="358" y="154" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8">Zero cloud dependency</text>
+
+                  <!-- Horizontal connectors -->
+                  <line x1="130" y1="111" x2="152" y2="111" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky)"/>
+                  <line x1="324" y1="111" x2="346" y2="111" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky)"/>
+
+                  <!-- Bottom verification plane -->
+                  <rect x="16" y="206" width="448" height="78" rx="6" fill="#111A1E" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.2"/>
+                  <line x1="240" y1="176" x2="240" y2="202" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-green)"/>
+
+                  <circle cx="30" cy="224" r="4" fill="#22C55E"/>
+                  <text x="42" y="227" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">HOST &amp; CI VERIFICATION PLANE</text>
+                  <text x="452" y="227" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">REPRODUCIBLE SHA-256</text>
+
+                  <rect x="28" y="240" width="204" height="32" rx="4" fill="#0C1319" stroke="#1F2937"/>
+                  <text x="38" y="254" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">435 ASan/UBSan checks (4 suites)</text>
+                  <text x="38" y="266" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">Host behavioral verification in CI</text>
+
+                  <rect x="244" y="240" width="208" height="32" rx="4" fill="#0C1319" stroke="#1F2937"/>
+                  <text x="254" y="254" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">3-variant PlatformIO cross-builds</text>
+                  <text x="254" y="266" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">s3-devkit · wroom32 (82.7% slot)</text>
+
+                  <!-- Footer telemetry strip -->
+                  <rect x="0" y="294" width="480" height="26" fill="#0B1017"/>
+                  <line x1="0" y1="294" x2="480" y2="294" stroke="#1F2937" stroke-width="1"/>
+                  <text x="14" y="311" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">scope: host suites + cross-builds (no physical EVSE HIL claimed)</text>
+                </svg>
+              </div>
+              <figcaption class="media-caption mono">
+                Contract-driven 10-module layout with ASan/UBSan host suites and reproducible PlatformIO cross-builds.
+              </figcaption>
+            </figure>
+
+            <p class="project-summary">
+              Local, cloud-free bridge between EV charging points and Home Assistant / HTTP / WebSocket clients. Designed around runtime BLE transport-family probing and a contract-driven 10-module architecture.
+            </p>
+
+            <ul class="fact-list">
+              <li>
+                Refactored <code>main.cpp</code> <strong>755 → 112 lines</strong> across 10 explicit PlatformIO build units (<code>40 .cpp / 38 .h</code>).
+              </li>
+              <li>
+                Added mutex-guarded config snapshots, per-key NVS write verification, protocol bounds checks, and log-ring spinlocks: <strong>−48 B static RAM, +1.170% (+17,504 B) net flash</strong> on <code>s3-devkit</code>; <code>wroom32</code> tracked at <strong>82.7%</strong> of its 1.875 MB slot.
+              </li>
+              <li>
+                Resolved a 48 B clean-tree version-drift bug to restore identical <code>sha256</code> digests across consecutive builds.
+              </li>
+              <li>
+                <strong>435 ASan/UBSan host behavioral checks</strong> (4 suites) + ESP32-S3 firmware build running in GitHub Actions CI.
+              </li>
+            </ul>
+
+            <p class="scope-note">
+              <span class="scope-label mono">VERIFICATION SCOPE</span>
+              Verified via ASan/UBSan host suites and 3-variant PlatformIO cross-builds; hardware-coupled BLE/HTTP/MQTT paths are not claimed as physical EVSE HIL tested.
+            </p>
+
+            <div class="project-links">
+              <a
+                class="card-link card-link-primary"
+                href="https://github.com/zijueyi1/evse-ble-gateway"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View Source on GitHub <span aria-hidden="true">↗</span></a>
+              <a
+                class="card-link"
+                href="https://github.com/zijueyi1/evse-ble-gateway/blob/main/docs/flash-budget.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Read Flash Budget <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project Card 2: lvgl-pagekit -->
+          <article class="project-card">
+            <div class="project-top">
+              <div>
+                <h3 class="project-name mono">
+                  <a
+                    href="https://github.com/zijueyi1/lvgl-pagekit"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >lvgl-pagekit</a>
+                </h3>
+                <p class="project-tagline">Deterministic Page Navigation Kernel for LVGL 8.3</p>
+              </div>
+              <a
+                class="ci-badge-link"
+                href="https://github.com/zijueyi1/lvgl-pagekit/actions/workflows/ci.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="lvgl-pagekit GitHub Actions CI workflow"
+              >
+                <img
+                  class="ci-badge"
+                  src="https://github.com/zijueyi1/lvgl-pagekit/actions/workflows/ci.yml/badge.svg"
+                  alt="lvgl-pagekit CI status"
+                  height="20"
+                >
+              </a>
+            </div>
+
+            <ul class="tag-list mono" aria-label="Technologies used in lvgl-pagekit">
+              <li>C++17</li>
+              <li>LVGL 8.3</li>
+              <li>ARM Cortex-M4</li>
+              <li>SDL2 Headless Sim</li>
+              <li>MIT</li>
+            </ul>
+
+            <figure class="project-media">
+              <button
+                class="media-frame media-frame-button"
+                type="button"
+                data-lightbox-src="assets/lvgl-pagekit-home.png"
+                data-lightbox-alt="Pixel-exact 480x320 LVGL frame flushed directly under headless SDL_VIDEODRIVER=dummy"
+                aria-label="Inspect full-size 480x320 lvgl-pagekit headless render"
+              >
+                <img
+                  src="assets/lvgl-pagekit-home.png"
+                  width="480"
+                  height="320"
+                  alt="Pixel-exact 480x320 frame flushed directly from LVGL under headless SDL_VIDEODRIVER=dummy"
+                  decoding="async"
+                >
+                <span class="media-zoom-hint mono" aria-hidden="true">480×320 · inspect</span>
+              </button>
+              <figcaption class="media-caption mono">
+                Pixel-exact 480×320 frame flushed directly from LVGL under headless <code>SDL_VIDEODRIVER=dummy</code>.
+              </figcaption>
+            </figure>
+
+            <p class="project-summary">
+              Standalone C++17 navigation kernel owning page lifecycle, history stack, transitions, swipe-back gestures, and bounded snapshot handoff behind a minimal 3-type API (<code>Navigator</code>, <code>PageNode</code>, <code>Snapshot</code>).
+            </p>
+
+            <ul class="fact-list">
+              <li>
+                <strong>6-phase lifecycle machine</strong> (<code>Dormant → Loading → Visible → Idle → Hiding → Released</code>) bounded by <code>kAdvanceBudget = 12</code>, eliminating redundant will/did animation state sync bugs.
+              </li>
+              <li>
+                <strong>Zero dynamic allocation on the route path</strong>: 11 <code>constexpr</code> limits + 8 <code>static_assert</code> guards in <code>nav_conf.h</code>, plus a fixed 4×4 KiB zero-on-release snapshot arena with observable drop counters.
+              </li>
+              <li>
+                Custom <strong>341-line SDL2 backend</strong> (zero <code>lv_drivers</code>) enabling unattended headless walkthroughs (<code>4 routes / 19 steps / 0 drops / 0 budget hits</code>) and 7 <code>#error</code> layout guards.
+              </li>
+              <li>
+                <strong>6 standalone host behavioral suites</strong> (<code>clang++</code> + UBSan) + <strong><code>arm-none-eabi</code> Cortex-M4 cross-build</strong> (<strong>8,815 B / 8.6 KiB</strong> <code>text+data</code> in <code>libpagekit.a</code>) passing in CI.
+              </li>
+            </ul>
+
+            <p class="scope-note">
+              <span class="scope-label mono">VERIFICATION SCOPE</span>
+              Verified via stubbed host suites, headless SDL2 walkthroughs, and Cortex-M4 static archive cross-builds; no linked board executable or physical panel HIL claimed.
+            </p>
+
+            <div class="project-links">
+              <a
+                class="card-link card-link-primary"
+                href="https://github.com/zijueyi1/lvgl-pagekit"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View Source on GitHub <span aria-hidden="true">↗</span></a>
+              <a
+                class="card-link"
+                href="https://github.com/zijueyi1/lvgl-pagekit/blob/main/docs/design-qa.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Read Design Q&amp;A <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Additional Engineering Work Strip -->
+        <aside class="pipeline-panel" aria-labelledby="pipeline-title">
+          <div class="pipeline-header">
+            <h3 class="pipeline-title" id="pipeline-title">Additional Engineering Work</h3>
+            <span class="pipeline-badge mono">Available to Discuss / Publishing Soon</span>
+          </div>
+          <ul class="pipeline-list">
+            <li>
+              <span class="pipeline-index mono">01</span>
+              <span>RTSP / H.264 RTP Server from Scratch <span class="pipeline-meta mono">(C, POSIX, byte-exact ffmpeg verification)</span></span>
+            </li>
+            <li>
+              <span class="pipeline-index mono">02</span>
+              <span>AUTOSAR CP Compatibility Layer Structural Workshop <span class="pipeline-meta mono">(C, CMake host self-tests)</span></span>
+            </li>
+            <li>
+              <span class="pipeline-index mono">03</span>
+              <span>Two-Generation 6-Axis Robot Arm Control Stack <span class="pipeline-meta mono">(ROS 2 Humble, USB2CAN / CAN-FD)</span></span>
+            </li>
+            <li>
+              <span class="pipeline-index mono">04</span>
+              <span>STM32H7 Oscilloscope DMA/D-Cache Coherency &amp; STM32F4 Power Instrument Firmware</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: Capabilities -->
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker mono">02 // ENGAGEMENT SCOPE</p>
+          <h2 class="section-title" id="capabilities-title">Capabilities</h2>
+        </div>
+
+        <div class="capabilities-grid">
+          <article class="capability-card">
+            <p class="capability-index mono">CAP-01</p>
+            <h3>MCU &amp; RTOS Firmware (C / C++17)</h3>
+            <p>
+              Layered architecture refactoring, FreeRTOS task/synchronization design, deterministic state machines, flash/RAM budgeting, and bring-up on ESP32 and STM32.
+            </p>
+          </article>
+
+          <article class="capability-card">
+            <p class="capability-index mono">CAP-02</p>
+            <h3>IoT Connectivity &amp; Industrial Protocols</h3>
+            <p>
+              BLE GATT transport abstraction, MQTT + Home Assistant discovery, CAN / CAN-FD bridges, UART/SPI/I2C drivers, and resilient local HTTP/WebSocket control interfaces.
+            </p>
+          </article>
+
+          <article class="capability-card">
+            <p class="capability-index mono">CAP-03</p>
+            <h3>Embedded GUI &amp; Host Simulation (LVGL)</h3>
+            <p>
+              Modular LVGL navigation kernels, resolution-independent transitions, zero-allocator payload routing, and headless SDL2 simulators for rapid desktop iteration.
+            </p>
+          </article>
+
+          <article class="capability-card">
+            <p class="capability-index mono">CAP-04</p>
+            <h3>Embedded Linux, Automotive &amp; Verification</h3>
+            <p>
+              Linux device drivers, device-tree integration, AUTOSAR-aligned modular design, ASan/UBSan host behavioral test harnesses, CI cross-builds, and Python/Bash test automation.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Engineering Principles & Background -->
+    <section class="section" id="background" aria-labelledby="background-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker mono">03 // ENGINEERING DISCIPLINE</p>
+          <h2 class="section-title" id="background-title">Engineering Principles &amp; Background</h2>
+        </div>
+
+        <div class="principles-subsection">
+          <h3 class="subsection-title">How I Work</h3>
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <span class="pillar-num mono">01</span>
+              <h4>Measured, Not Guessed</h4>
+              <p>
+                Every structural refactor is paired with compiler/linker size tracking, clear trade-off logs, and reproducible build scripts.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-num mono">02</span>
+              <h4>Host-Testable by Design</h4>
+              <p>
+                Pure protocol, state-machine, and policy code is decoupled from vendor HALs so it runs under ASan/UBSan in seconds before touching hardware.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <span class="pillar-num mono">03</span>
+              <h4>Transparent Scope Boundaries</h4>
+              <p>
+                I explicitly separate host-verified and cross-compiled claims from on-target hardware validation so your team never inherits hidden assumptions.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="background-subsection">
+          <h3 class="subsection-title">Background</h3>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <div class="timeline-meta mono">February 2026 – October 2026</div>
+              <div class="timeline-content">
+                <h4>Automotive Embedded Software Intern</h4>
+                <p class="timeline-org">Automotive Technology Company (NDA)</p>
+                <p class="timeline-desc">
+                  Developed automotive embedded middleware in C (multicore communication, fault management, RTOS integration), performed memory and system-level root-cause debugging, and built Python/Bash validation tooling.
+                </p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-meta mono">2024 – 2027 (Expected)</div>
+              <div class="timeline-content">
+                <h4>M.Eng. in Vehicle Engineering</h4>
+                <p class="timeline-org">Wuhan University of Technology</p>
+              </div>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-meta mono">2020 – 2024</div>
+              <div class="timeline-content">
+                <h4>B.Eng. in Vehicle Engineering</h4>
+                <p class="timeline-org">Zhejiang University of Technology</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact & Upwork CTA -->
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-card">
+          <p class="section-kicker mono">04 // START A CONVERSATION</p>
+          <h2 class="contact-title" id="contact-title">Have a firmware challenge or refactoring project?</h2>
+          <p class="contact-body">
+            Share your target MCU/SoC, toolchain, and what needs to work reliably. I respond quickly with clear technical questions and a realistic milestone plan.
+          </p>
+
+          <div class="contact-actions">
+            <a
+              class="btn btn-primary"
+              href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Message Me on Upwork <span aria-hidden="true">↗</span></a>
+
+            <div class="btn-group">
+              <a
+                class="btn btn-secondary"
+                href="mailto:evan.xuyi1@gmail.com"
+              >Email evan.xuyi1@gmail.com</a>
+              <button
+                class="btn btn-ghost mono"
+                type="button"
+                data-copy-email="evan.xuyi1@gmail.com"
+                aria-label="Copy email address evan.xuyi1@gmail.com"
+              >Copy</button>
+            </div>
+
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/zijueyi1"
+              target="_blank"
+              rel="noopener noreferrer"
+            >GitHub @zijueyi1 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner mono">
+      <p>© 2026 Evan Yi · Built as a static site on GitHub Pages · No trackers, no cookies.</p>
+      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Minimal accessible lightbox for full-resolution pixel inspection -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar mono">
+        <span>lvgl-pagekit · 480×320 native frame</span>
+        <button class="lightbox-close mono" type="button" data-lightbox-close aria-label="Close image preview">ESC / Close ×</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" alt="">
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
