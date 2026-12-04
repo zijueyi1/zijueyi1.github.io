@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zijueyi1.github.io/">
   <meta property="og:title" content="Evan Yi — Embedded Software Engineer (C/C++, RTOS, Linux, ESP32, STM32, LVGL)">
-  <meta property="og:description" content="Embedded C/C++ firmware built to be tested, measured, and maintained. Public MIT repos with flash/RAM budgets, ASan/UBSan host test suites, and automated CI.">
+  <meta property="og:description" content="Embedded C/C++ firmware built to be tested, measured, and maintained. 4 public MIT/Apache-2.0 repos with flash/RAM budgets, ASan/UBSan host test suites, and automated CI.">
   <meta property="og:image" content="https://zijueyi1.github.io/assets/lvgl-pagekit-home.png">
   <meta property="og:image:width" content="480">
   <meta property="og:image:height" content="320">
@@ -126,11 +126,11 @@
         <ul class="proof-strip mono" aria-label="Verified engineering highlights">
           <li class="proof-item">
             <span class="proof-led" aria-hidden="true"></span>
-            <span>2 Public Repos · GitHub Actions CI Passing</span>
+            <span>4 Public Repos · GitHub Actions CI Passing</span>
           </li>
           <li class="proof-item">
             <span class="proof-led" aria-hidden="true"></span>
-            <span>435+ Host Behavioral Checks (ASan / UBSan)</span>
+            <span>690+ Host Checks &amp; CTest Suites (ASan / UBSan)</span>
           </li>
           <li class="proof-item">
             <span class="proof-led proof-led-sky" aria-hidden="true"></span>
@@ -147,7 +147,7 @@
           <p class="section-kicker mono">01 // VERIFIED PUBLIC WORK</p>
           <h2 class="section-title" id="projects-title">Selected Engineering Projects</h2>
           <p class="section-intro">
-            Public, MIT-licensed repositories with measured flash/RAM budgets, host-side behavioral test suites, and automated CI — documenting both what is verified and where hardware-in-the-loop boundaries remain.
+            Four public MIT / Apache-2.0 repositories with measured flash/RAM budgets, host-side behavioral test suites, and automated CI — documenting both what is verified and where hardware-in-the-loop boundaries remain.
           </p>
         </div>
 
@@ -354,6 +354,7 @@
                 class="media-frame media-frame-button"
                 type="button"
                 data-lightbox-src="assets/lvgl-pagekit-home.png"
+                data-lightbox-title="lvgl-pagekit · 480×320 native frame"
                 data-lightbox-alt="Pixel-exact 480x320 LVGL frame flushed directly under headless SDL_VIDEODRIVER=dummy"
                 aria-label="Inspect full-size 480x320 lvgl-pagekit headless render"
               >
@@ -410,6 +411,254 @@
               >Read Design Q&amp;A <span aria-hidden="true">↗</span></a>
             </div>
           </article>
+
+          <!-- Project Card 3: rtsp-from-scratch -->
+          <article class="project-card">
+            <div class="project-top">
+              <div>
+                <h3 class="project-name mono">
+                  <a
+                    href="https://github.com/zijueyi1/rtsp-from-scratch"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >rtsp-from-scratch</a>
+                </h3>
+                <p class="project-tagline">Clean-Room C11 RTSP Control Server &amp; H.264 RTP Packetizer</p>
+              </div>
+              <a
+                class="ci-badge-link"
+                href="https://github.com/zijueyi1/rtsp-from-scratch/actions/workflows/ci.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="rtsp-from-scratch GitHub Actions CI workflow"
+              >
+                <img
+                  class="ci-badge"
+                  src="https://github.com/zijueyi1/rtsp-from-scratch/actions/workflows/ci.yml/badge.svg"
+                  alt="rtsp-from-scratch CI status"
+                  height="20"
+                >
+              </a>
+            </div>
+
+            <ul class="tag-list mono" aria-label="Technologies used in rtsp-from-scratch">
+              <li>C11</li>
+              <li>POSIX / pthreads</li>
+              <li>RTSP / RFC 2326</li>
+              <li>H.264 FU-A</li>
+              <li>MIT</li>
+            </ul>
+
+            <figure class="project-media">
+              <button
+                class="media-frame media-frame-button"
+                type="button"
+                data-lightbox-src="assets/rtsp-playback-720p.png"
+                data-lightbox-title="rtsp-from-scratch · 1280×720 loopback decode"
+                data-lightbox-alt="Clean 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP."
+                aria-label="Inspect full-size 1280x720 rtsp-from-scratch loopback decode frame"
+              >
+                <img
+                  src="assets/rtsp-playback-720p.png"
+                  width="1280"
+                  height="720"
+                  alt="Clean 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP."
+                  loading="lazy"
+                  decoding="async"
+                >
+                <span class="media-zoom-hint mono" aria-hidden="true">1280×720 · inspect</span>
+              </button>
+              <figcaption class="media-caption mono">
+                Clean 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP.
+              </figcaption>
+            </figure>
+
+            <p class="project-summary">
+              Hand-written POSIX C11 RTSP/RTP streaming server in plain user space (libc + pthreads only) — eliminating proprietary vendor media SDK dependencies so protocol behavior, packetization, and session lifecycle can be built, audited, and tested cleanly on any host.
+            </p>
+
+            <ul class="fact-list">
+              <li>
+                Replaced a 3,050-line monolithic vendor-coupled reference with <strong>19 modular C11 files</strong> (<code>rtsp/</code>, <code>rtp/</code>, <code>media/</code>, <code>util/</code>, <strong>≤ 400 lines/file</strong>, max 372 lines); release binary <strong><code>rtspd</code> = 89,928 B</strong> (<code>librtspcore.a</code> = 64,400 B), compiling with <strong>0 warnings</strong> (<code>-Wall -Wextra -Wpedantic</code>).
+              </li>
+              <li>
+                Full 6-method RFC 2326 control plane (<code>OPTIONS</code> / <code>DESCRIBE</code> / <code>SETUP</code> / <code>PLAY</code> / <code>PAUSE</code> / <code>TEARDOWN</code>), stream-derived SDP (<code>profile-level-id</code> <code>4D401F</code>, 346 B SDP), <strong>1,400 B</strong> FU-A fragmentation, <code>CLOCK_MONOTONIC</code> pacing, and independent per-client cursors.
+              </li>
+              <li>
+                Automated <strong>CTest suite (8 cases in debug/release incl. ASan+UBSan, 7 in full-tree ASan)</strong> covering <code>PAUSE</code>/<code>PLAY</code> live <code>seq</code>/<code>rtptime</code> continuity, 10 pipelined race cycles, dual concurrent clients (<code>&lt; 5%</code> frame delta), and 63 s passive playback past the 60 s timeout.
+              </li>
+              <li>
+                Verified across <strong><code>debug</code>, <code>release</code>, and <code>asan</code></strong> matrix jobs in GitHub Actions CI, plus lossless NAL reassembly and live <code>ffplay</code> 720p loopback decoding.
+              </li>
+            </ul>
+
+            <p class="scope-note">
+              <span class="scope-label mono">VERIFICATION SCOPE</span>
+              Verified in plain host user space against file-backed H.264 Annex-B streams (no vendor media SDK, physical camera capture, or HIL claimed); RTCP, interleaved RTP/TCP (returns 461), auth, and seeking are explicitly out of scope.
+            </p>
+
+            <div class="project-links">
+              <a
+                class="card-link card-link-primary"
+                href="https://github.com/zijueyi1/rtsp-from-scratch"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View Source on GitHub <span aria-hidden="true">↗</span></a>
+              <a
+                class="card-link"
+                href="https://github.com/zijueyi1/rtsp-from-scratch/blob/main/docs/BUILD-NOTES.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Read Protocol &amp; Build Notes <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <!-- Project Card 4: autosar-os-port -->
+          <article class="project-card">
+            <div class="project-top">
+              <div>
+                <h3 class="project-name mono">
+                  <a
+                    href="https://github.com/zijueyi1/autosar-os-port"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >autosar-os-port</a>
+                </h3>
+                <p class="project-tagline">AUTOSAR CP Compatibility Layer Restructuring &amp; Host Selftest Workshop</p>
+              </div>
+              <a
+                class="ci-badge-link"
+                href="https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="autosar-os-port GitHub Actions CI workflow"
+              >
+                <img
+                  class="ci-badge"
+                  src="https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml/badge.svg"
+                  alt="autosar-os-port CI status"
+                  height="20"
+                >
+              </a>
+            </div>
+
+            <ul class="tag-list mono" aria-label="Technologies used in autosar-os-port">
+              <li>C11</li>
+              <li>AUTOSAR CP Layer</li>
+              <li>CMake / Ninja</li>
+              <li>Static Include Audit</li>
+              <li>Apache-2.0</li>
+            </ul>
+
+            <figure class="project-media">
+              <div class="media-frame media-frame-svg" role="img" aria-label="autosar-os-port verification boundary diagram separating host-verified pure-C11 helpers under the one copy rule from the statically audited 7-module target NuttX layer">
+                <svg viewBox="0 0 640 360" width="640" height="360" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <pattern id="grid-bg-autosar" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#182230" stroke-width="0.75"/>
+                    </pattern>
+                    <marker id="arrow-green-autosar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+                    </marker>
+                  </defs>
+
+                  <rect width="640" height="360" fill="#0E141D"/>
+                  <rect width="640" height="360" fill="url(#grid-bg-autosar)"/>
+
+                  <!-- Top bar -->
+                  <rect x="0" y="0" width="640" height="30" fill="#131B27"/>
+                  <line x1="0" y1="30" x2="640" y2="30" stroke="#1F2937" stroke-width="1"/>
+                  <text x="16" y="19" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">autosar-os-port · verification boundary</text>
+                  <text x="624" y="19" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">95 files · 7 layers · 0 errors</text>
+
+                  <!-- Left box: Host-verified pure C11 -->
+                  <rect x="18" y="48" width="292" height="162" rx="6" fill="#121A25" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.3"/>
+                  <rect x="18" y="48" width="292" height="26" rx="6" fill="#16263A"/>
+                  <text x="164" y="65" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">HOST-VERIFIED PURE C11 · ONE COPY RULE</text>
+                  <text x="32" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">· inc/hkos_arith.h · hkos_mempool_core.h</text>
+                  <text x="32" y="118" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">· hkos_list.h · hkos_types.h · schedtable</text>
+                  <text x="32" y="140" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">· 4-thread C11 atomics · offsetof recovery</text>
+                  <text x="32" y="162" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">· libhk_core.a = 15,212 B __text</text>
+                  <text x="32" y="192" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">7 / 7 suites · 259 HK_CHECK · 0 warnings</text>
+
+                  <!-- Right box: Statically audited 7-module layer -->
+                  <rect x="330" y="48" width="292" height="162" rx="6" fill="#121A25" stroke="#475569" stroke-dasharray="5 3" stroke-width="1.3"/>
+                  <rect x="330" y="48" width="292" height="26" rx="6" fill="#17202D"/>
+                  <text x="476" y="65" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">STATICALLY AUDITED 7-MODULE LAYER</text>
+                  <text x="344" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">29 .c (10,509 LOC) + 66 .h</text>
+                  <text x="344" y="118" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">core/ · sched/ (5-way) · sync/ · ipc/</text>
+                  <text x="344" y="140" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">mem/ · syscall/ (5-way) · trap/</text>
+                  <text x="344" y="164" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Target NuttX + *_cfg.h boundary</text>
+                  <text x="344" y="192" fill="#7B8798" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Documented in docs/host-build-matrix.md</text>
+
+                  <!-- Connectors to CI plane -->
+                  <line x1="164" y1="210" x2="164" y2="234" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-green-autosar)"/>
+                  <line x1="476" y1="210" x2="476" y2="234" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-green-autosar)"/>
+
+                  <!-- Bottom CI verification plane -->
+                  <rect x="18" y="238" width="604" height="80" rx="6" fill="#111A1E" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.2"/>
+                  <circle cx="34" cy="257" r="4.2" fill="#22C55E"/>
+                  <text x="48" y="261" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">CI STATIC AUDIT &amp; HOST SELFTEST PLANE</text>
+                  <text x="608" y="261" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">APACHE-2.0 · -Werror</text>
+
+                  <rect x="32" y="274" width="280" height="34" rx="4" fill="#0C1319" stroke="#1F2937"/>
+                  <text x="44" y="289" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">tools/check_includes.py</text>
+                  <text x="44" y="302" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">95 files audited · 0 include problems</text>
+
+                  <rect x="328" y="274" width="280" height="34" rx="4" fill="#0C1319" stroke="#1F2937"/>
+                  <text x="340" y="289" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">tools/build_matrix.py --check</text>
+                  <text x="340" y="302" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">29 src/ TUs + 42 headers first-blocker log</text>
+
+                  <!-- Footer scope strip -->
+                  <rect x="0" y="332" width="640" height="28" fill="#0B1017"/>
+                  <line x1="0" y1="332" x2="640" y2="332" stroke="#1F2937" stroke-width="1"/>
+                  <text x="16" y="350" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">scope: structural workshop &amp; host selftest (not an OS / not TÜV/ASIL / no HIL)</text>
+                </svg>
+              </div>
+              <figcaption class="media-caption mono">
+                Mechanically audited boundary between host-verified pure-C11 helpers and target-only NuttX kernel units.
+              </figcaption>
+            </figure>
+
+            <p class="project-summary">
+              Responsibility-based 7-module re-layering and host-testable C11 primitive extraction around an Apache-2.0 AUTOSAR Classic Platform compatibility layer — drawing a mechanically audited line between OS-free logic verified on host and target-only NuttX kernel units.
+            </p>
+
+            <ul class="fact-list">
+              <li>
+                Reorganized <strong>95 kernel files</strong> (29 <code>.c</code> / 10,509 lines + 66 <code>.h</code>) into <strong>7 responsibility layers</strong> (<code>core</code>, <code>sched</code>, <code>sync</code>, <code>ipc</code>, <code>mem</code>, <code>syscall</code>, <code>trap</code>), decomposing monolithic schedule-table and syscall wrapper sources into <strong>5 focused units each</strong>.
+              </li>
+              <li>
+                Enforced a <strong>"one copy rule"</strong>: shared pure-C11 helpers (<code>inc/hkos_arith.h</code>, <code>inc/hkos_mempool_core.h</code>) and direct-included headers (<code>hkos_list.h</code>, <code>hkos_types.h</code>, <code>hkos_schedtable.h</code>) are compiled and tested identically on host without faking NuttX.
+              </li>
+              <li>
+                <strong>7 / 7 host self-test suites passing (<code>259</code> <code>HK_CHECK</code> assertions, 0 warnings under <code>-Werror</code>)</strong>: intrusive lists, packed status algebra, 4-thread C11 atomics, <code>offsetof</code> container recovery, 32-bit counter wraparound / deviation clamping, and lock-free mempool double-free/bounds guards (<code>libhk_core.a</code> = 15,212 B <code>__text</code>).
+              </li>
+              <li>
+                Mechanical static verification in CI: <code>tools/check_includes.py</code> (<strong>95 files, 0 problems</strong>) and <code>tools/build_matrix.py --check</code> recording the exact first blocker for all 29 target-only <code>src/</code> TUs and 42 blocked headers.
+              </li>
+            </ul>
+
+            <p class="scope-note">
+              <span class="scope-label mono">VERIFICATION SCOPE</span>
+              Explicitly a structural workshop and host-testable primitive extraction — not an operating system and not TÜV/ASIL certified. Target NuttX compilation, ISR latency, and hardware MPU traps require a NuttX + Cortex-R/QEMU environment (no HIL claimed).
+            </p>
+
+            <div class="project-links">
+              <a
+                class="card-link card-link-primary"
+                href="https://github.com/zijueyi1/autosar-os-port"
+                target="_blank"
+                rel="noopener noreferrer"
+              >View Source on GitHub <span aria-hidden="true">↗</span></a>
+              <a
+                class="card-link"
+                href="https://github.com/zijueyi1/autosar-os-port/blob/main/docs/host-build-matrix.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Read Host Build Matrix <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
 
         <!-- Additional Engineering Work Strip -->
@@ -421,18 +670,10 @@
           <ul class="pipeline-list">
             <li>
               <span class="pipeline-index mono">01</span>
-              <span>RTSP / H.264 RTP Server from Scratch <span class="pipeline-meta mono">(C, POSIX, byte-exact ffmpeg verification)</span></span>
-            </li>
-            <li>
-              <span class="pipeline-index mono">02</span>
-              <span>AUTOSAR CP Compatibility Layer Structural Workshop <span class="pipeline-meta mono">(C, CMake host self-tests)</span></span>
-            </li>
-            <li>
-              <span class="pipeline-index mono">03</span>
               <span>Two-Generation 6-Axis Robot Arm Control Stack <span class="pipeline-meta mono">(ROS 2 Humble, USB2CAN / CAN-FD)</span></span>
             </li>
             <li>
-              <span class="pipeline-index mono">04</span>
+              <span class="pipeline-index mono">02</span>
               <span>STM32H7 Oscilloscope DMA/D-Cache Coherency &amp; STM32F4 Power Instrument Firmware</span>
             </li>
           </ul>
@@ -610,7 +851,7 @@
     <div class="lightbox-backdrop" data-lightbox-close></div>
     <div class="lightbox-dialog">
       <div class="lightbox-bar mono">
-        <span>lvgl-pagekit · 480×320 native frame</span>
+        <span id="lightbox-title">Image preview</span>
         <button class="lightbox-close mono" type="button" data-lightbox-close aria-label="Close image preview">ESC / Close ×</button>
       </div>
       <img class="lightbox-img" id="lightbox-img" alt="">

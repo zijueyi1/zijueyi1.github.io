@@ -90,9 +90,10 @@
     sections.forEach((section) => observer.observe(section));
   }
 
-  // 4. Accessible lightbox for lvgl-pagekit 480x320 render inspection
+  // 4. Accessible lightbox for full-resolution frame inspection
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxTitle = document.getElementById("lightbox-title");
   let lastTrigger = null;
 
   if (lightbox && lightboxImg) {
@@ -109,10 +110,12 @@
       trigger.addEventListener("click", () => {
         const src = trigger.getAttribute("data-lightbox-src");
         const alt = trigger.getAttribute("data-lightbox-alt") || "";
+        const title = trigger.getAttribute("data-lightbox-title") || alt || "Image preview";
         if (!src) return;
         lastTrigger = trigger;
         lightboxImg.src = src;
         lightboxImg.alt = alt;
+        if (lightboxTitle) lightboxTitle.textContent = title;
         lightbox.hidden = false;
         document.body.style.overflow = "hidden";
         const closeBtn = lightbox.querySelector(".lightbox-close");
