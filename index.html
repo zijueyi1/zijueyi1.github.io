@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evan Yi — Embedded Software Engineer (C/C++, RTOS, Linux, ESP32, STM32, LVGL)</title>
-  <meta name="description" content="Embedded C/C++ Firmware Engineer specializing in RTOS, Embedded Linux, ESP32/STM32 firmware, ROS 2, and LVGL architecture. 6 public MIT/Apache-2.0 repos with measured flash/RAM budgets, host behavioral suites, and passing GitHub Actions CI.">
+  <title>Evan Yi — Embedded Systems &amp; Edge AI Software Engineer</title>
+  <meta name="description" content="Evan Yi — Embedded Systems &amp; Edge AI Software Engineer specializing in RTOS, Embedded Linux, AUTOSAR, MCU/SoC firmware (ESP32/STM32), ROS 2, and LVGL architecture. 6 public MIT/Apache-2.0 repositories with measured budgets, ASan/UBSan host suites, and passing GitHub Actions CI.">
   <meta name="author" content="Evan Yi">
-  <meta name="theme-color" content="#0B0F14">
+  <meta name="theme-color" content="#F5F5F7">
   <link rel="canonical" href="https://zijueyi1.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zijueyi1.github.io/">
-  <meta property="og:title" content="Evan Yi — Embedded Software Engineer (C/C++, RTOS, Linux, ESP32, STM32, LVGL)">
-  <meta property="og:description" content="Embedded C/C++ firmware built to be tested, measured, and maintained. 6 public MIT/Apache-2.0 repos with flash/RAM budgets, host behavioral test suites, and passing GitHub Actions CI.">
+  <meta property="og:title" content="Evan Yi — Embedded Systems &amp; Edge AI Software Engineer">
+  <meta property="og:description" content="Embedded C/C++ firmware built to be tested, measured, and verified. 6 public MIT/Apache-2.0 repos across RTOS, STM32/ESP32, ROS 2, Embedded Linux, AUTOSAR, and LVGL with passing GitHub Actions CI.">
   <meta property="og:image" content="https://zijueyi1.github.io/assets/lvgl-pagekit-home.png">
   <meta property="og:image:width" content="480">
   <meta property="og:image:height" content="320">
@@ -22,148 +22,330 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Evan Yi — Embedded Software Engineer">
-  <meta name="twitter:description" content="Embedded C/C++ firmware built to be tested, measured, and maintained. 6 public MIT/Apache-2.0 repos across RTOS, STM32/ESP32, ROS 2, Embedded Linux, and LVGL with passing GitHub Actions CI.">
+  <meta name="twitter:title" content="Evan Yi — Embedded Systems &amp; Edge AI Software Engineer">
+  <meta name="twitter:description" content="Embedded C/C++ firmware built to be tested, measured, and verified. 6 public MIT/Apache-2.0 repos with measured budgets and passing GitHub Actions CI.">
   <meta name="twitter:image" content="https://zijueyi1.github.io/assets/lvgl-pagekit-home.png">
+
+  <!-- Typography: Inter Tight + JetBrains Mono with graceful system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Evan Yi Home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">Evan Yi</span>
-        <span class="brand-handle mono">zijueyi1</span>
-      </a>
-
-      <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#capabilities">Capabilities</a>
-        <a class="nav-link" href="#background">Background</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <a
-          class="btn btn-primary btn-sm"
-          href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Hire on Upwork <span aria-hidden="true">↗</span></a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-controls="mobile-nav"
-          aria-expanded="false"
-          aria-label="Toggle navigation menu"
-        >
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
-        </button>
-      </div>
+  <!-- Right-Edge Precision Ruler (scroll indicator) -->
+  <div class="scroll-ruler" aria-hidden="true">
+    <div class="scroll-ruler-track">
+      <div class="scroll-ruler-cursor" id="ruler-cursor"></div>
     </div>
+  </div>
 
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
-      <div class="container mobile-nav-inner">
-        <a class="mobile-nav-link" href="#projects">Projects</a>
-        <a class="mobile-nav-link" href="#capabilities">Capabilities</a>
-        <a class="mobile-nav-link" href="#background">Background</a>
-        <a class="mobile-nav-link" href="#contact">Contact</a>
-        <a
-          class="btn btn-primary mobile-nav-cta"
-          href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
-          target="_blank"
-          rel="noopener noreferrer"
-        >Hire on Upwork <span aria-hidden="true">↗</span></a>
+  <!-- Floating Frosted-Glass Pill Navigation -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <div class="header-pill">
+        <a class="brand" href="#top" aria-label="Evan Yi Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 13.5H7L9.5 6.5L13 17.5L15.8 9.5L18 13.5H21" stroke="#F5F5F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="21" cy="13.5" r="1.6" fill="#22C55E"/>
+            </svg>
+          </span>
+          <span>Evan Yi</span>
+          <span class="brand-handle mono">zijueyi1</span>
+        </a>
+
+        <nav class="site-nav" id="primary-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#standards">Standards</a>
+          <a class="nav-link" href="#capabilities">Capabilities</a>
+          <a class="nav-link" href="#background">Background</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header-quiet-link"
+            href="https://github.com/zijueyi1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub</a>
+          <a
+            class="btn btn-primary btn-sm header-cta"
+            href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Hire on Upwork <span class="arrow" aria-hidden="true">→</span></a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-controls="mobile-nav"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="menu-bar"></span>
+            <span class="menu-bar"></span>
+          </button>
+        </div>
       </div>
-    </nav>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <div class="mobile-nav-list">
+          <a class="mobile-nav-link" href="#projects">Projects</a>
+          <a class="mobile-nav-link" href="#standards">Standards</a>
+          <a class="mobile-nav-link" href="#capabilities">Capabilities</a>
+          <a class="mobile-nav-link" href="#background">Background</a>
+          <a class="mobile-nav-link" href="#contact">Contact</a>
+        </div>
+        <div class="mobile-nav-footer">
+          <a
+            class="btn btn-primary btn-sm"
+            href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Hire on Upwork <span class="arrow" aria-hidden="true">→</span></a>
+          <a
+            class="btn btn-secondary btn-sm"
+            href="https://github.com/zijueyi1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >GitHub @zijueyi1 <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </div>
   </header>
 
   <main id="main-content">
     <!-- Section 1: Hero -->
-    <section class="hero section" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="container">
-        <div class="status-pill mono">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Available for freelance firmware &amp; embedded architecture engagements</span>
+        <div class="hero-top-meta">
+          <div class="availability-pill mono">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for embedded firmware &amp; edge-AI architecture engagements</span>
+          </div>
+          <div class="hero-coords mono">RTOS · LINUX · AUTOSAR · MCU/SOC · EDGE AI</div>
         </div>
 
-        <h1 class="hero-title" id="hero-title">
-          Embedded C/C++ Firmware Built to Be Tested, Measured, and Maintained.
+        <h1 class="hero-headline" id="hero-title">
+          Embedded firmware built to be <span class="paren-motif"><span class="paren">(</span>verified<span class="paren">)</span></span>
         </h1>
 
-        <p class="hero-subtitle">
-          I'm Evan Yi — an Embedded Software Engineer specializing in RTOS, Embedded Linux, ESP32/STM32 firmware, and LVGL architecture. I help hardware and software teams turn tightly coupled prototypes into clean, reproducible, host-tested systems.
-        </p>
+        <div class="hero-grid">
+          <div class="hero-copy-col">
+            <div>
+              <p class="hero-role mono">Evan Yi — Embedded Systems &amp; Edge AI Software Engineer</p>
+              <p class="hero-lead">
+                I specialize in <strong>RTOS, Linux Drivers, AUTOSAR-aligned architecture, MCU/SoC firmware</strong> (ESP32 &amp; STM32), and <strong>Edge AI engineering workflows</strong> — helping hardware and software teams turn tightly coupled prototypes into clean, measured, host-tested systems.
+              </p>
+            </div>
 
-        <div class="hero-cta-row">
-          <a
-            class="btn btn-primary"
-            href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Work With Me on Upwork <span aria-hidden="true">↗</span></a>
-          <a
-            class="btn btn-secondary"
-            href="https://github.com/zijueyi1"
-            target="_blank"
-            rel="noopener noreferrer"
-          >View GitHub Profile <span aria-hidden="true">↗</span></a>
-          <div class="email-inline">
-            <a class="email-link mono" href="mailto:evan.xuyi1@gmail.com">evan.xuyi1@gmail.com</a>
-            <button
-              class="copy-btn mono"
-              type="button"
-              data-copy-email="evan.xuyi1@gmail.com"
-              aria-label="Copy email address evan.xuyi1@gmail.com"
-            >Copy</button>
+            <div class="hero-cta-stack">
+              <div class="hero-cta-row">
+                <a
+                  class="btn btn-primary"
+                  href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Work With Me on Upwork <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="btn btn-secondary" href="#projects">
+                  Explore 6 Verified Repos <span class="arrow" aria-hidden="true">↓</span>
+                </a>
+              </div>
+
+              <div class="email-chip">
+                <a class="email-chip-link mono" href="mailto:evan.xuyi1@gmail.com">evan.xuyi1@gmail.com</a>
+                <button
+                  class="copy-pill mono"
+                  type="button"
+                  data-copy-email="evan.xuyi1@gmail.com"
+                  aria-label="Copy email address evan.xuyi1@gmail.com"
+                >Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Obsidian Artifact Stage (Premotio dashed guide framing) -->
+          <div class="hero-stage-col">
+            <div class="stage-guide-wrap">
+              <div class="obsidian-stage">
+                <div class="stage-topbar mono">
+                  <span class="stage-topbar-left">
+                    <span class="stage-live-dot" aria-hidden="true"></span>
+                    <span id="stage-status-label">lvgl-pagekit · 480×320 headless framebuffer</span>
+                  </span>
+                  <span>CI 6 / 6 PASSING</span>
+                </div>
+
+                <div class="stage-viewport">
+                  <div class="stage-panel" id="stage-panel-lvgl" role="tabpanel" aria-labelledby="stage-tab-lvgl">
+                    <img
+                      src="assets/lvgl-pagekit-home.png"
+                      width="480"
+                      height="320"
+                      alt="Pixel-exact 480x320 frame flushed directly from LVGL under headless SDL_VIDEODRIVER=dummy"
+                    >
+                  </div>
+
+                  <div class="stage-panel" id="stage-panel-rtsp" role="tabpanel" aria-labelledby="stage-tab-rtsp" hidden>
+                    <img
+                      src="assets/rtsp-playback-720p.png"
+                      width="1280"
+                      height="720"
+                      alt="Clean 1280x720 H.264 frame decoded by ffplay over loopback RTP/UDP"
+                    >
+                  </div>
+
+                  <div class="stage-panel" id="stage-panel-ci" role="tabpanel" aria-labelledby="stage-tab-ci" hidden>
+                    <div class="stage-matrix mono">
+                      <div class="stage-matrix-row">
+                        <div class="stage-matrix-top">
+                          <span>evse-ble-gateway</span>
+                          <span class="stage-matrix-pass">● PASS</span>
+                        </div>
+                        <span class="stage-matrix-sub">435 ASan/UBSan checks · ESP32-S3</span>
+                      </div>
+                      <div class="stage-matrix-row">
+                        <div class="stage-matrix-top">
+                          <span>lvgl-pagekit</span>
+                          <span class="stage-matrix-pass">● PASS</span>
+                        </div>
+                        <span class="stage-matrix-sub">6 host suites · 8.6 KiB Cortex-M4</span>
+                      </div>
+                      <div class="stage-matrix-row">
+                        <div class="stage-matrix-top">
+                          <span>rtsp-from-scratch</span>
+                          <span class="stage-matrix-pass">● PASS</span>
+                        </div>
+                        <span class="stage-matrix-sub">8 CTest cases · 89.9 KB C11 binary</span>
+                      </div>
+                      <div class="stage-matrix-row">
+                        <div class="stage-matrix-top">
+                          <span>autosar-os-port</span>
+                          <span class="stage-matrix-pass">● PASS</span>
+                        </div>
+                        <span class="stage-matrix-sub">259 HK_CHECK · 95 files · 0 errors</span>
+                      </div>
+                      <div class="stage-matrix-row">
+                        <div class="stage-matrix-top">
+                          <span>usb-pm</span>
+                          <span class="stage-matrix-pass">● PASS</span>
+                        </div>
+                        <span class="stage-matrix-sub">6K fuzz + 814 TX · Dual ARM ELF</span>
+                      </div>
+                      <div class="stage-matrix-row">
+                        <div class="stage-matrix-top">
+                          <span>arm6-stack</span>
+                          <span class="stage-matrix-pass">● PASS</span>
+                        </div>
+                        <span class="stage-matrix-sub">5 CI stages · 7/7 ROS 2 Humble</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-controls">
+                  <div class="stage-tabs mono" role="tablist" aria-label="Hero engineering artifacts">
+                    <button
+                      class="stage-tab"
+                      id="stage-tab-lvgl"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      aria-controls="stage-panel-lvgl"
+                      data-stage-label="lvgl-pagekit · 480×320 headless framebuffer"
+                      data-stage-caption="SDL_VIDEODRIVER=dummy"
+                    >LVGL Frame</button>
+                    <button
+                      class="stage-tab"
+                      id="stage-tab-rtsp"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="stage-panel-rtsp"
+                      data-stage-label="rtsp-from-scratch · 1280×720 loopback decode"
+                      data-stage-caption="ffplay over RTP/UDP"
+                    >RTSP Decode</button>
+                    <button
+                      class="stage-tab"
+                      id="stage-tab-ci"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      aria-controls="stage-panel-ci"
+                      data-stage-label="github.com/zijueyi1 · 6 verified repositories"
+                      data-stage-caption="MIT &amp; Apache-2.0"
+                    >6/6 CI Matrix</button>
+                  </div>
+                  <span class="stage-caption mono" id="stage-caption-label">SDL_VIDEODRIVER=dummy</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <ul class="proof-strip mono" aria-label="Verified engineering highlights">
-          <li class="proof-item">
-            <span class="proof-led" aria-hidden="true"></span>
-            <span>6 Public Repos (MIT / Apache-2.0) · GitHub Actions CI Passing</span>
-          </li>
-          <li class="proof-item">
-            <span class="proof-led" aria-hidden="true"></span>
-            <span>1,500+ Host Checks, Fuzz &amp; CTest Suites (ASan / UBSan / CI)</span>
-          </li>
-          <li class="proof-item">
-            <span class="proof-led proof-led-sky" aria-hidden="true"></span>
-            <span>Automotive Middleware &amp; Cross-Platform MCU/Linux Background</span>
-          </li>
-        </ul>
+        <!-- Proof Metrics Ledger -->
+        <dl class="proof-ledger" aria-label="Verified engineering highlights">
+          <div class="proof-cell">
+            <dt class="proof-value mono">06</dt>
+            <dd class="proof-label">Public MIT &amp; Apache-2.0 repos with live GitHub Actions CI passing</dd>
+          </div>
+          <div class="proof-cell">
+            <dt class="proof-value mono">1,500+</dt>
+            <dd class="proof-label">Host behavioral checks, fuzz blocks, and CTest assertions (ASan / UBSan)</dd>
+          </div>
+          <div class="proof-cell">
+            <dt class="proof-value mono">Byte Audited</dt>
+            <dd class="proof-label">Linker <code>.map</code> ledgers, flash/RAM budgets, and SHA-256 build parity</dd>
+          </div>
+          <div class="proof-cell">
+            <dt class="proof-value mono">Host ≠ HIL</dt>
+            <dd class="proof-label">Explicit boundaries between host/CI proof and physical board validation</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <!-- Section 2: Selected Engineering Projects -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <section class="section section-bordered" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-header">
-          <p class="section-kicker mono">01 // VERIFIED PUBLIC WORK</p>
-          <h2 class="section-title" id="projects-title">Selected Engineering Projects</h2>
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-kicker mono">01 // VERIFIED PUBLIC REPOSITORIES</p>
+            <h2 class="section-title" id="projects-title">
+              Selected <span class="paren-motif"><span class="paren">(</span>engineering<span class="paren">)</span></span> work
+            </h2>
+          </div>
           <p class="section-intro">
-            Six public MIT / Apache-2.0 repositories with measured flash/RAM budgets, host-side behavioral test suites, and passing GitHub Actions CI — documenting both what is verified and where hardware-in-the-loop boundaries remain.
+            Six production-structured MIT &amp; Apache-2.0 repositories with measured flash/RAM budgets, host-side behavioral suites, and automated CI — documenting both what is verified and where hardware-in-the-loop boundaries remain.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <!-- Project Card 1: evse-ble-gateway -->
-          <article class="project-card">
-            <div class="project-top">
-              <div>
-                <h3 class="project-name mono">
-                  <a
-                    href="https://github.com/zijueyi1/evse-ble-gateway"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >evse-ble-gateway</a>
-                </h3>
-                <p class="project-tagline">ESP32 BLE-to-MQTT EVSE Aggregation Gateway</p>
+        <!-- Segmented Pill Domain Filter -->
+        <div class="filter-toolbar reveal">
+          <div class="segmented-pills" role="group" aria-label="Filter projects by domain">
+            <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All (6)</button>
+            <button class="filter-pill" type="button" data-filter="mcu" aria-pressed="false">MCU &amp; Firmware (3)</button>
+            <button class="filter-pill" type="button" data-filter="linux" aria-pressed="false">Linux &amp; Media (1)</button>
+            <button class="filter-pill" type="button" data-filter="automotive" aria-pressed="false">Automotive &amp; Robotics (2)</button>
+          </div>
+          <p class="filter-count mono" id="filter-count" aria-live="polite">Showing 6 of 6 verified repositories</p>
+        </div>
+
+        <!-- 6 Tier-1 Engineering Project Cards -->
+        <div class="projects-grid" id="projects-grid">
+
+          <!-- ============================================================
+               Project 01: evse-ble-gateway
+               ============================================================ -->
+          <article class="project-card reveal" data-project-id="evse-ble-gateway" data-category="mcu">
+            <div class="card-meta-bar">
+              <div class="card-index-group mono">
+                <span class="card-index">01</span>
+                <span>MCU &amp; Firmware</span>
               </div>
               <a
                 class="ci-badge-link"
@@ -181,7 +363,104 @@
               </a>
             </div>
 
-            <ul class="tag-list mono" aria-label="Technologies used in evse-ble-gateway">
+            <figure class="card-visual">
+              <button
+                class="visual-trigger"
+                type="button"
+                data-open-drawer="evse-ble-gateway"
+                aria-label="Inspect evse-ble-gateway architecture and specifications"
+              >
+                <div class="visual-stage-box">
+                  <svg viewBox="0 0 640 400" width="640" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="evse-ble-gateway 10-module architecture diagram">
+                    <defs>
+                      <pattern id="evse-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#EBEBF0" stroke-width="0.8"/>
+                      </pattern>
+                      <marker id="evse-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D1D1F"/>
+                      </marker>
+                      <marker id="evse-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+                      </marker>
+                    </defs>
+
+                    <rect width="640" height="400" fill="#F8F8FA"/>
+                    <rect width="640" height="400" fill="url(#evse-grid-pattern)"/>
+
+                    <!-- Header Bar -->
+                    <rect x="0" y="0" width="640" height="34" fill="#FFFFFF"/>
+                    <line x1="0" y1="34" x2="640" y2="34" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="21" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">evse-ble-gateway · architecture plate</text>
+                    <text x="622" y="21" text-anchor="end" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">10 units · 40 .cpp / 38 .h</text>
+
+                    <!-- Left Node -->
+                    <rect x="20" y="60" width="154" height="148" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <rect x="20" y="60" width="154" height="28" rx="10" fill="#F0F0F2"/>
+                    <text x="97" y="78" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">EVSE BLE NODES</text>
+                    <text x="34" y="112" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">BLE GATT</text>
+                    <text x="34" y="134" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">Runtime transport-</text>
+                    <text x="34" y="150" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">family probing</text>
+                    <text x="34" y="184" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Bounds-checked frames</text>
+
+                    <!-- Center Core (Obsidian focus block) -->
+                    <rect x="206" y="52" width="228" height="164" rx="10" fill="#1D1D1F"/>
+                    <text x="320" y="76" text-anchor="middle" fill="#F5F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">CONTRACT-DRIVEN CORE</text>
+                    <line x1="222" y1="88" x2="418" y2="88" stroke="#3A3A3D" stroke-width="1"/>
+                    <text x="224" y="112" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">main.cpp: 755 → 112 LOC</text>
+                    <text x="224" y="134" fill="#D1D1D6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">· Mutex config snapshots</text>
+                    <text x="224" y="152" fill="#D1D1D6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">· Per-key NVS verification</text>
+                    <text x="224" y="170" fill="#D1D1D6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">· Log-ring spinlocks</text>
+                    <text x="224" y="198" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">−48 B RAM · +1.170% flash</text>
+
+                    <!-- Right Node -->
+                    <rect x="466" y="60" width="154" height="148" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <rect x="466" y="60" width="154" height="28" rx="10" fill="#F0F0F2"/>
+                    <text x="543" y="78" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">LOCAL CLIENTS</text>
+                    <text x="480" y="112" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">MQTT / HA</text>
+                    <text x="480" y="134" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">HTTP Control</text>
+                    <text x="480" y="156" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">WebSocket UI</text>
+                    <text x="480" y="184" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Zero cloud dependency</text>
+
+                    <!-- Arrows -->
+                    <line x1="174" y1="134" x2="201" y2="134" stroke="#1D1D1F" stroke-width="1.6" marker-end="url(#evse-arrow-ink)"/>
+                    <line x1="434" y1="134" x2="461" y2="134" stroke="#1D1D1F" stroke-width="1.6" marker-end="url(#evse-arrow-ink)"/>
+                    <line x1="320" y1="216" x2="320" y2="246" stroke="#15803D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#evse-arrow-green)"/>
+
+                    <!-- Verification Plane -->
+                    <rect x="20" y="252" width="600" height="102" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-opacity="0.4" stroke-width="1.2"/>
+                    <circle cx="38" cy="274" r="4.5" fill="#16A34A"/>
+                    <text x="52" y="278" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">HOST &amp; CI VERIFICATION PLANE</text>
+                    <text x="604" y="278" text-anchor="end" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">REPRODUCIBLE SHA-256</text>
+
+                    <rect x="34" y="294" width="278" height="46" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="48" y="313" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">435 ASan/UBSan checks (4 suites)</text>
+                    <text x="48" y="330" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Host behavioral verification in CI</text>
+
+                    <rect x="328" y="294" width="278" height="46" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="342" y="313" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">3-variant PlatformIO cross-builds</text>
+                    <text x="342" y="330" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">s3-devkit · wroom32 (82.7% slot)</text>
+
+                    <!-- Footer Strip -->
+                    <rect x="0" y="370" width="640" height="30" fill="#F0F0F2"/>
+                    <line x1="0" y1="370" x2="640" y2="370" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="389" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">scope: host ASan/UBSan suites + cross-builds (no physical EVSE HIL claimed)</text>
+                  </svg>
+                </div>
+              </button>
+              <figcaption class="visual-caption mono">
+                <span class="visual-caption-text">Contract-driven 10-module layout with ASan/UBSan host suites and reproducible PlatformIO cross-builds.</span>
+                <span class="visual-zoom-pill mono" aria-hidden="true">Architecture →</span>
+              </figcaption>
+            </figure>
+
+            <div class="project-head">
+              <h3 class="project-name mono">
+                <a href="https://github.com/zijueyi1/evse-ble-gateway" target="_blank" rel="noopener noreferrer">evse-ble-gateway</a>
+              </h3>
+              <p class="project-tagline">ESP32 BLE-to-MQTT EVSE Aggregation Gateway</p>
+            </div>
+
+            <ul class="tag-row mono" aria-label="Technologies used in evse-ble-gateway">
               <li>ESP32-S3 / WROOM-32</li>
               <li>C++17</li>
               <li>BLE GATT</li>
@@ -189,141 +468,58 @@
               <li>MIT</li>
             </ul>
 
-            <figure class="project-media">
-              <div class="media-frame media-frame-svg" role="img" aria-label="evse-ble-gateway 10-module contract architecture diagram showing BLE GATT probing, guarded core units, MQTT/HTTP/WS outputs, and ASan/UBSan host verification">
-                <svg viewBox="0 0 480 320" width="480" height="320" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="grid-bg" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#182230" stroke-width="0.75"/>
-                    </pattern>
-                    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
-                    </marker>
-                    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
-                    </marker>
-                  </defs>
-
-                  <rect width="480" height="320" fill="#0E141D"/>
-                  <rect width="480" height="320" fill="url(#grid-bg)"/>
-
-                  <!-- Top bar -->
-                  <rect x="0" y="0" width="480" height="28" fill="#131B27"/>
-                  <line x1="0" y1="28" x2="480" y2="28" stroke="#1F2937" stroke-width="1"/>
-                  <text x="14" y="18" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">evse-ble-gateway · architecture</text>
-                  <text x="466" y="18" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">10 modules · 40 .cpp / 38 .h</text>
-
-                  <!-- Left node: BLE GATT -->
-                  <rect x="16" y="54" width="114" height="114" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
-                  <rect x="16" y="54" width="114" height="22" rx="6" fill="#172334"/>
-                  <text x="73" y="69" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">EVSE BLE NODES</text>
-                  <text x="26" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">BLE GATT</text>
-                  <text x="26" y="114" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Runtime transport-</text>
-                  <text x="26" y="128" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">family probing</text>
-                  <text x="24" y="152" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8">Bounds-checked frames</text>
-
-                  <!-- Center node: 10-Module Core -->
-                  <rect x="156" y="46" width="168" height="130" rx="6" fill="#121A25" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
-                  <rect x="156" y="46" width="168" height="24" rx="6" fill="#16263A"/>
-                  <text x="240" y="62" text-anchor="middle" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">CONTRACT-DRIVEN CORE</text>
-                  <text x="168" y="88" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">main.cpp: 755 → 112 LOC</text>
-                  <text x="168" y="106" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">· Mutex config snapshots</text>
-                  <text x="168" y="122" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">· Per-key NVS verification</text>
-                  <text x="168" y="138" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">· Log-ring spinlocks</text>
-                  <text x="168" y="158" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">−48 B RAM · +1.170% flash</text>
-
-                  <!-- Right node: Local Clients -->
-                  <rect x="350" y="54" width="114" height="114" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
-                  <rect x="350" y="54" width="114" height="22" rx="6" fill="#172334"/>
-                  <text x="407" y="69" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">LOCAL CLIENTS</text>
-                  <text x="362" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">MQTT / HA</text>
-                  <text x="362" y="114" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">HTTP Control</text>
-                  <text x="362" y="132" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">WebSocket UI</text>
-                  <text x="358" y="154" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8">Zero cloud dependency</text>
-
-                  <!-- Horizontal connectors -->
-                  <line x1="130" y1="111" x2="152" y2="111" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky)"/>
-                  <line x1="324" y1="111" x2="346" y2="111" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky)"/>
-
-                  <!-- Bottom verification plane -->
-                  <rect x="16" y="206" width="448" height="78" rx="6" fill="#111A1E" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.2"/>
-                  <line x1="240" y1="176" x2="240" y2="202" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-green)"/>
-
-                  <circle cx="30" cy="224" r="4" fill="#22C55E"/>
-                  <text x="42" y="227" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">HOST &amp; CI VERIFICATION PLANE</text>
-                  <text x="452" y="227" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">REPRODUCIBLE SHA-256</text>
-
-                  <rect x="28" y="240" width="204" height="32" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="38" y="254" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">435 ASan/UBSan checks (4 suites)</text>
-                  <text x="38" y="266" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">Host behavioral verification in CI</text>
-
-                  <rect x="244" y="240" width="208" height="32" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="254" y="254" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">3-variant PlatformIO cross-builds</text>
-                  <text x="254" y="266" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5">s3-devkit · wroom32 (82.7% slot)</text>
-
-                  <!-- Footer telemetry strip -->
-                  <rect x="0" y="294" width="480" height="26" fill="#0B1017"/>
-                  <line x1="0" y1="294" x2="480" y2="294" stroke="#1F2937" stroke-width="1"/>
-                  <text x="14" y="311" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">scope: host suites + cross-builds (no physical EVSE HIL claimed)</text>
-                </svg>
-              </div>
-              <figcaption class="media-caption mono">
-                Contract-driven 10-module layout with ASan/UBSan host suites and reproducible PlatformIO cross-builds.
-              </figcaption>
-            </figure>
-
             <p class="project-summary">
-              Local, cloud-free bridge between EV charging points and Home Assistant / HTTP / WebSocket clients. Designed around runtime BLE transport-family probing and a contract-driven 10-module architecture.
+              Local, cloud-free bridge between EV charging points and Home Assistant / HTTP / WebSocket clients, built around runtime BLE transport-family probing and a contract-driven 10-module architecture.
             </p>
 
-            <ul class="fact-list">
-              <li>
-                Refactored <code>main.cpp</code> <strong>755 → 112 lines</strong> across 10 explicit PlatformIO build units (<code>40 .cpp / 38 .h</code>).
-              </li>
-              <li>
-                Added mutex-guarded config snapshots, per-key NVS write verification, protocol bounds checks, and log-ring spinlocks: <strong>−48 B static RAM, +1.170% (+17,504 B) net flash</strong> on <code>s3-devkit</code>; <code>wroom32</code> tracked at <strong>82.7%</strong> of its 1.875 MB slot.
-              </li>
-              <li>
-                Resolved a 48 B clean-tree version-drift bug to restore identical <code>sha256</code> digests across consecutive builds.
-              </li>
-              <li>
-                <strong>435 ASan/UBSan host behavioral checks</strong> (4 suites) + ESP32-S3 firmware build running in GitHub Actions CI.
-              </li>
-            </ul>
+            <div class="kpi-strip mono">
+              <div class="kpi-box">
+                <span class="kpi-val">755 → 112</span>
+                <span class="kpi-lbl">main.cpp LOC refactor</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">435 Checks</span>
+                <span class="kpi-lbl">4 ASan/UBSan suites</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">−48 B RAM</span>
+                <span class="kpi-lbl">+1.170% s3-devkit flash</span>
+              </div>
+            </div>
 
-            <p class="scope-note">
-              <span class="scope-label mono">VERIFICATION SCOPE</span>
+            <p class="scope-strip">
+              <strong>Scope</strong>
               Verified via ASan/UBSan host suites and 3-variant PlatformIO cross-builds; hardware-coupled BLE/HTTP/MQTT paths are not claimed as physical EVSE HIL tested.
             </p>
 
-            <div class="project-links">
-              <a
-                class="card-link card-link-primary"
-                href="https://github.com/zijueyi1/evse-ble-gateway"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Source on GitHub <span aria-hidden="true">↗</span></a>
-              <a
-                class="card-link"
-                href="https://github.com/zijueyi1/evse-ble-gateway/blob/main/docs/flash-budget.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Read Flash Budget <span aria-hidden="true">↗</span></a>
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-xs" type="button" data-open-drawer="evse-ble-gateway">
+                Inspect Case Study <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="card-ext-links">
+                <a class="inline-link" href="https://github.com/zijueyi1/evse-ble-gateway" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="inline-link" href="https://github.com/zijueyi1/evse-ble-gateway/blob/main/docs/flash-budget.md" target="_blank" rel="noopener noreferrer">Flash Budget ↗</a>
+              </div>
             </div>
+
+            <template class="project-details-template">
+              <ul>
+                <li>Refactored <code>main.cpp</code> <strong>755 → 112 lines</strong> across 10 explicit PlatformIO build units (<code>40 .cpp / 38 .h</code>).</li>
+                <li>Added mutex-guarded config snapshots, per-key NVS write verification, protocol bounds checks, and log-ring spinlocks: <strong>−48 B static RAM, +1.170% (+17,504 B) net flash</strong> on <code>s3-devkit</code>; <code>wroom32</code> tracked at <strong>82.7%</strong> of its 1.875 MB slot.</li>
+                <li>Resolved a 48 B clean-tree version-drift bug to restore identical <code>sha256</code> digests across consecutive builds.</li>
+                <li><strong>435 ASan/UBSan host behavioral checks</strong> (4 suites) + ESP32-S3 firmware build running in GitHub Actions CI.</li>
+              </ul>
+            </template>
           </article>
 
-          <!-- Project Card 2: lvgl-pagekit -->
-          <article class="project-card">
-            <div class="project-top">
-              <div>
-                <h3 class="project-name mono">
-                  <a
-                    href="https://github.com/zijueyi1/lvgl-pagekit"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >lvgl-pagekit</a>
-                </h3>
-                <p class="project-tagline">Deterministic Page Navigation Kernel for LVGL 8.3</p>
+          <!-- ============================================================
+               Project 02: lvgl-pagekit
+               ============================================================ -->
+          <article class="project-card reveal" data-project-id="lvgl-pagekit" data-category="mcu">
+            <div class="card-meta-bar">
+              <div class="card-index-group mono">
+                <span class="card-index">02</span>
+                <span>MCU &amp; Firmware</span>
               </div>
               <a
                 class="ci-badge-link"
@@ -341,7 +537,39 @@
               </a>
             </div>
 
-            <ul class="tag-list mono" aria-label="Technologies used in lvgl-pagekit">
+            <figure class="card-visual">
+              <button
+                class="visual-trigger visual-trigger--dark"
+                type="button"
+                data-lightbox-src="assets/lvgl-pagekit-home.png"
+                data-lightbox-title="lvgl-pagekit · 480×320 native frame"
+                data-lightbox-alt="Pixel-exact 480x320 LVGL frame flushed directly under headless SDL_VIDEODRIVER=dummy"
+                aria-label="Inspect full-size 480x320 lvgl-pagekit headless render"
+              >
+                <div class="visual-stage-box">
+                  <img
+                    src="assets/lvgl-pagekit-home.png"
+                    width="480"
+                    height="320"
+                    alt="Pixel-exact 480x320 frame flushed directly from LVGL under headless SDL_VIDEODRIVER=dummy"
+                    decoding="async"
+                  >
+                </div>
+              </button>
+              <figcaption class="visual-caption mono">
+                <span class="visual-caption-text">Pixel-exact 480×320 frame flushed directly from LVGL under headless <code>SDL_VIDEODRIVER=dummy</code>.</span>
+                <span class="visual-zoom-pill mono" aria-hidden="true">480×320 · zoom</span>
+              </figcaption>
+            </figure>
+
+            <div class="project-head">
+              <h3 class="project-name mono">
+                <a href="https://github.com/zijueyi1/lvgl-pagekit" target="_blank" rel="noopener noreferrer">lvgl-pagekit</a>
+              </h3>
+              <p class="project-tagline">Deterministic Page Navigation Kernel for LVGL 8.3</p>
+            </div>
+
+            <ul class="tag-row mono" aria-label="Technologies used in lvgl-pagekit">
               <li>C++17</li>
               <li>LVGL 8.3</li>
               <li>ARM Cortex-M4</li>
@@ -349,81 +577,58 @@
               <li>MIT</li>
             </ul>
 
-            <figure class="project-media">
-              <button
-                class="media-frame media-frame-button"
-                type="button"
-                data-lightbox-src="assets/lvgl-pagekit-home.png"
-                data-lightbox-title="lvgl-pagekit · 480×320 native frame"
-                data-lightbox-alt="Pixel-exact 480x320 LVGL frame flushed directly under headless SDL_VIDEODRIVER=dummy"
-                aria-label="Inspect full-size 480x320 lvgl-pagekit headless render"
-              >
-                <img
-                  src="assets/lvgl-pagekit-home.png"
-                  width="480"
-                  height="320"
-                  alt="Pixel-exact 480x320 frame flushed directly from LVGL under headless SDL_VIDEODRIVER=dummy"
-                  decoding="async"
-                >
-                <span class="media-zoom-hint mono" aria-hidden="true">480×320 · inspect</span>
-              </button>
-              <figcaption class="media-caption mono">
-                Pixel-exact 480×320 frame flushed directly from LVGL under headless <code>SDL_VIDEODRIVER=dummy</code>.
-              </figcaption>
-            </figure>
-
             <p class="project-summary">
               Standalone C++17 navigation kernel owning page lifecycle, history stack, transitions, swipe-back gestures, and bounded snapshot handoff behind a minimal 3-type API (<code>Navigator</code>, <code>PageNode</code>, <code>Snapshot</code>).
             </p>
 
-            <ul class="fact-list">
-              <li>
-                <strong>6-phase lifecycle machine</strong> (<code>Dormant → Loading → Visible → Idle → Hiding → Released</code>) bounded by <code>kAdvanceBudget = 12</code>, eliminating redundant will/did animation state sync bugs.
-              </li>
-              <li>
-                <strong>Zero dynamic allocation on the route path</strong>: 11 <code>constexpr</code> limits + 8 <code>static_assert</code> guards in <code>nav_conf.h</code>, plus a fixed 4×4 KiB zero-on-release snapshot arena with observable drop counters.
-              </li>
-              <li>
-                Custom <strong>341-line SDL2 backend</strong> (zero <code>lv_drivers</code>) enabling unattended headless walkthroughs (<code>4 routes / 19 steps / 0 drops / 0 budget hits</code>) and 7 <code>#error</code> layout guards.
-              </li>
-              <li>
-                <strong>6 standalone host behavioral suites</strong> (<code>clang++</code> + UBSan) + <strong><code>arm-none-eabi</code> Cortex-M4 cross-build</strong> (<strong>8,815 B / 8.6 KiB</strong> <code>text+data</code> in <code>libpagekit.a</code>) passing in CI.
-              </li>
-            </ul>
+            <div class="kpi-strip mono">
+              <div class="kpi-box">
+                <span class="kpi-val">8.6 KiB</span>
+                <span class="kpi-lbl">Cortex-M4 text+data</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">0 Heap</span>
+                <span class="kpi-lbl">Route-path allocations</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">6 Suites</span>
+                <span class="kpi-lbl">clang++ UBSan + ARM CI</span>
+              </div>
+            </div>
 
-            <p class="scope-note">
-              <span class="scope-label mono">VERIFICATION SCOPE</span>
+            <p class="scope-strip">
+              <strong>Scope</strong>
               Verified via stubbed host suites, headless SDL2 walkthroughs, and Cortex-M4 static archive cross-builds; no linked board executable or physical panel HIL claimed.
             </p>
 
-            <div class="project-links">
-              <a
-                class="card-link card-link-primary"
-                href="https://github.com/zijueyi1/lvgl-pagekit"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Source on GitHub <span aria-hidden="true">↗</span></a>
-              <a
-                class="card-link"
-                href="https://github.com/zijueyi1/lvgl-pagekit/blob/main/docs/design-qa.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Read Design Q&amp;A <span aria-hidden="true">↗</span></a>
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-xs" type="button" data-open-drawer="lvgl-pagekit">
+                Inspect Case Study <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="card-ext-links">
+                <a class="inline-link" href="https://github.com/zijueyi1/lvgl-pagekit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="inline-link" href="https://github.com/zijueyi1/lvgl-pagekit/blob/main/docs/design-qa.md" target="_blank" rel="noopener noreferrer">Design Q&amp;A ↗</a>
+              </div>
             </div>
+
+            <template class="project-details-template">
+              <ul>
+                <li><strong>6-phase lifecycle machine</strong> (<code>Dormant → Loading → Visible → Idle → Hiding → Released</code>) bounded by <code>kAdvanceBudget = 12</code>, eliminating redundant will/did animation state sync bugs.</li>
+                <li><strong>Zero dynamic allocation on the route path</strong>: 11 <code>constexpr</code> limits + 8 <code>static_assert</code> guards in <code>nav_conf.h</code>, plus a fixed 4×4 KiB zero-on-release snapshot arena with observable drop counters.</li>
+                <li>Custom <strong>341-line SDL2 backend</strong> (zero <code>lv_drivers</code>) enabling unattended headless walkthroughs (<code>4 routes / 19 steps / 0 drops / 0 budget hits</code>) and 7 <code>#error</code> layout guards.</li>
+                <li><strong>6 standalone host behavioral suites</strong> (<code>clang++</code> + UBSan) + <strong><code>arm-none-eabi</code> Cortex-M4 cross-build</strong> (<strong>8,815 B / 8.6 KiB</strong> <code>text+data</code> in <code>libpagekit.a</code>) passing in CI.</li>
+              </ul>
+            </template>
           </article>
 
-          <!-- Project Card 3: rtsp-from-scratch -->
-          <article class="project-card">
-            <div class="project-top">
-              <div>
-                <h3 class="project-name mono">
-                  <a
-                    href="https://github.com/zijueyi1/rtsp-from-scratch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >rtsp-from-scratch</a>
-                </h3>
-                <p class="project-tagline">Clean-Room C11 RTSP Control Server &amp; H.264 RTP Packetizer</p>
+          <!-- ============================================================
+               Project 03: rtsp-from-scratch
+               ============================================================ -->
+          <article class="project-card reveal" data-project-id="rtsp-from-scratch" data-category="linux">
+            <div class="card-meta-bar">
+              <div class="card-index-group mono">
+                <span class="card-index">03</span>
+                <span>Linux &amp; Media</span>
               </div>
               <a
                 class="ci-badge-link"
@@ -441,7 +646,39 @@
               </a>
             </div>
 
-            <ul class="tag-list mono" aria-label="Technologies used in rtsp-from-scratch">
+            <figure class="card-visual">
+              <button
+                class="visual-trigger visual-trigger--dark"
+                type="button"
+                data-lightbox-src="assets/rtsp-playback-720p.png"
+                data-lightbox-title="rtsp-from-scratch · 1280×720 loopback decode"
+                data-lightbox-alt="Clean 1280x720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP."
+                aria-label="Inspect full-size 1280x720 rtsp-from-scratch loopback decode frame"
+              >
+                <div class="visual-stage-box">
+                  <img
+                    src="assets/rtsp-playback-720p.png"
+                    width="1280"
+                    height="720"
+                    alt="Clean 1280x720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP."
+                    decoding="async"
+                  >
+                </div>
+              </button>
+              <figcaption class="visual-caption mono">
+                <span class="visual-caption-text">Clean 1280×720 H.264 frame decoded by <code>ffplay</code> over loopback RTP/UDP from dynamically parsed SPS/PPS SDP.</span>
+                <span class="visual-zoom-pill mono" aria-hidden="true">1280×720 · zoom</span>
+              </figcaption>
+            </figure>
+
+            <div class="project-head">
+              <h3 class="project-name mono">
+                <a href="https://github.com/zijueyi1/rtsp-from-scratch" target="_blank" rel="noopener noreferrer">rtsp-from-scratch</a>
+              </h3>
+              <p class="project-tagline">Clean-Room C11 RTSP Control Server &amp; H.264 RTP Packetizer</p>
+            </div>
+
+            <ul class="tag-row mono" aria-label="Technologies used in rtsp-from-scratch">
               <li>C11</li>
               <li>POSIX / pthreads</li>
               <li>RTSP / RFC 2326</li>
@@ -449,82 +686,58 @@
               <li>MIT</li>
             </ul>
 
-            <figure class="project-media">
-              <button
-                class="media-frame media-frame-button"
-                type="button"
-                data-lightbox-src="assets/rtsp-playback-720p.png"
-                data-lightbox-title="rtsp-from-scratch · 1280×720 loopback decode"
-                data-lightbox-alt="Clean 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP."
-                aria-label="Inspect full-size 1280x720 rtsp-from-scratch loopback decode frame"
-              >
-                <img
-                  src="assets/rtsp-playback-720p.png"
-                  width="1280"
-                  height="720"
-                  alt="Clean 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP."
-                  loading="lazy"
-                  decoding="async"
-                >
-                <span class="media-zoom-hint mono" aria-hidden="true">1280×720 · inspect</span>
-              </button>
-              <figcaption class="media-caption mono">
-                Clean 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP.
-              </figcaption>
-            </figure>
-
             <p class="project-summary">
-              Hand-written POSIX C11 RTSP/RTP streaming server in plain user space (libc + pthreads only) — eliminating proprietary vendor media SDK dependencies so protocol behavior, packetization, and session lifecycle can be built, audited, and tested cleanly on any host.
+              Hand-written POSIX C11 RTSP/RTP streaming server in plain user space (libc + pthreads only) — eliminating proprietary vendor media SDK dependencies so protocol behavior and session lifecycle test cleanly on any host.
             </p>
 
-            <ul class="fact-list">
-              <li>
-                Replaced a 3,050-line monolithic vendor-coupled reference with <strong>19 modular C11 files</strong> (<code>rtsp/</code>, <code>rtp/</code>, <code>media/</code>, <code>util/</code>, <strong>≤ 400 lines/file</strong>, max 372 lines); release binary <strong><code>rtspd</code> = 89,928 B</strong> (<code>librtspcore.a</code> = 64,400 B), compiling with <strong>0 warnings</strong> (<code>-Wall -Wextra -Wpedantic</code>).
-              </li>
-              <li>
-                Full 6-method RFC 2326 control plane (<code>OPTIONS</code> / <code>DESCRIBE</code> / <code>SETUP</code> / <code>PLAY</code> / <code>PAUSE</code> / <code>TEARDOWN</code>), stream-derived SDP (<code>profile-level-id</code> <code>4D401F</code>, 346 B SDP), <strong>1,400 B</strong> FU-A fragmentation, <code>CLOCK_MONOTONIC</code> pacing, and independent per-client cursors.
-              </li>
-              <li>
-                Automated <strong>CTest suite (8 cases in debug/release incl. ASan+UBSan, 7 in full-tree ASan)</strong> covering <code>PAUSE</code>/<code>PLAY</code> live <code>seq</code>/<code>rtptime</code> continuity, 10 pipelined race cycles, dual concurrent clients (<code>&lt; 5%</code> frame delta), and 63 s passive playback past the 60 s timeout.
-              </li>
-              <li>
-                Verified across <strong><code>debug</code>, <code>release</code>, and <code>asan</code></strong> matrix jobs in GitHub Actions CI, plus lossless NAL reassembly and live <code>ffplay</code> 720p loopback decoding.
-              </li>
-            </ul>
-
-            <p class="scope-note">
-              <span class="scope-label mono">VERIFICATION SCOPE</span>
-              Verified in plain host user space against file-backed H.264 Annex-B streams (no vendor media SDK, physical camera capture, or HIL claimed); RTCP, interleaved RTP/TCP (returns 461), auth, and seeking are explicitly out of scope.
-            </p>
-
-            <div class="project-links">
-              <a
-                class="card-link card-link-primary"
-                href="https://github.com/zijueyi1/rtsp-from-scratch"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Source on GitHub <span aria-hidden="true">↗</span></a>
-              <a
-                class="card-link"
-                href="https://github.com/zijueyi1/rtsp-from-scratch/blob/main/docs/BUILD-NOTES.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Read Protocol &amp; Build Notes <span aria-hidden="true">↗</span></a>
+            <div class="kpi-strip mono">
+              <div class="kpi-box">
+                <span class="kpi-val">89.9 KB</span>
+                <span class="kpi-lbl">Release rtspd binary</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">8 CTest</span>
+                <span class="kpi-lbl">Debug/Release/ASan CI</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">1,400 B</span>
+                <span class="kpi-lbl">RFC 6184 FU-A MTU</span>
+              </div>
             </div>
+
+            <p class="scope-strip">
+              <strong>Scope</strong>
+              Verified in plain host user space against file-backed H.264 Annex-B streams (no vendor media SDK, physical camera capture, or HIL claimed); RTCP, interleaved RTP/TCP (returns 461), auth, and seeking are out of scope.
+            </p>
+
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-xs" type="button" data-open-drawer="rtsp-from-scratch">
+                Inspect Case Study <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="card-ext-links">
+                <a class="inline-link" href="https://github.com/zijueyi1/rtsp-from-scratch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="inline-link" href="https://github.com/zijueyi1/rtsp-from-scratch/blob/main/docs/BUILD-NOTES.md" target="_blank" rel="noopener noreferrer">Build Notes ↗</a>
+              </div>
+            </div>
+
+            <template class="project-details-template">
+              <ul>
+                <li>Replaced a 3,050-line monolithic vendor-coupled reference with <strong>19 modular C11 files</strong> (<code>rtsp/</code>, <code>rtp/</code>, <code>media/</code>, <code>util/</code>, <strong>≤ 400 lines/file</strong>, max 372 lines); release binary <strong><code>rtspd</code> = 89,928 B</strong> (<code>librtspcore.a</code> = 64,400 B), compiling with <strong>0 warnings</strong> (<code>-Wall -Wextra -Wpedantic</code>).</li>
+                <li>Full 6-method RFC 2326 control plane (<code>OPTIONS</code> / <code>DESCRIBE</code> / <code>SETUP</code> / <code>PLAY</code> / <code>PAUSE</code> / <code>TEARDOWN</code>), stream-derived SDP (<code>profile-level-id</code> <code>4D401F</code>, 346 B SDP), <strong>1,400 B</strong> FU-A fragmentation, <code>CLOCK_MONOTONIC</code> pacing, and independent per-client cursors.</li>
+                <li>Automated <strong>CTest suite (8 cases in debug/release incl. ASan+UBSan, 7 in full-tree ASan)</strong> covering <code>PAUSE</code>/<code>PLAY</code> live <code>seq</code>/<code>rtptime</code> continuity, 10 pipelined race cycles, dual concurrent clients (<code>&lt; 5%</code> frame delta), and 63 s passive playback past the 60 s timeout.</li>
+                <li>Verified across <strong><code>debug</code>, <code>release</code>, and <code>asan</code></strong> matrix jobs in GitHub Actions CI, plus lossless NAL reassembly and live <code>ffplay</code> 720p loopback decoding.</li>
+              </ul>
+            </template>
           </article>
 
-          <!-- Project Card 4: autosar-os-port -->
-          <article class="project-card">
-            <div class="project-top">
-              <div>
-                <h3 class="project-name mono">
-                  <a
-                    href="https://github.com/zijueyi1/autosar-os-port"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >autosar-os-port</a>
-                </h3>
-                <p class="project-tagline">AUTOSAR CP Compatibility Layer Restructuring &amp; Host Selftest Workshop</p>
+          <!-- ============================================================
+               Project 04: autosar-os-port
+               ============================================================ -->
+          <article class="project-card reveal" data-project-id="autosar-os-port" data-category="automotive">
+            <div class="card-meta-bar">
+              <div class="card-index-group mono">
+                <span class="card-index">04</span>
+                <span>Automotive &amp; Robotics</span>
               </div>
               <a
                 class="ci-badge-link"
@@ -542,7 +755,92 @@
               </a>
             </div>
 
-            <ul class="tag-list mono" aria-label="Technologies used in autosar-os-port">
+            <figure class="card-visual">
+              <button
+                class="visual-trigger"
+                type="button"
+                data-open-drawer="autosar-os-port"
+                aria-label="Inspect autosar-os-port verification boundary diagram and specifications"
+              >
+                <div class="visual-stage-box">
+                  <svg viewBox="0 0 640 400" width="640" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="autosar-os-port verification boundary diagram">
+                    <defs>
+                      <pattern id="autosar-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#EBEBF0" stroke-width="0.8"/>
+                      </pattern>
+                      <marker id="autosar-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+                      </marker>
+                    </defs>
+
+                    <rect width="640" height="400" fill="#F8F8FA"/>
+                    <rect width="640" height="400" fill="url(#autosar-grid-pattern)"/>
+
+                    <!-- Header Bar -->
+                    <rect x="0" y="0" width="640" height="34" fill="#FFFFFF"/>
+                    <line x1="0" y1="34" x2="640" y2="34" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="21" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">autosar-os-port · verification boundary</text>
+                    <text x="622" y="21" text-anchor="end" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">95 files · 7 layers · 0 errors</text>
+
+                    <!-- Left Box: Host-Verified Pure C11 (Obsidian focus) -->
+                    <rect x="20" y="54" width="290" height="170" rx="10" fill="#1D1D1F"/>
+                    <text x="165" y="78" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">HOST-VERIFIED PURE C11 · ONE COPY</text>
+                    <line x1="36" y1="90" x2="294" y2="90" stroke="#3A3A3D" stroke-width="1"/>
+                    <text x="36" y="114" fill="#F5F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">· inc/hkos_arith.h · hkos_mempool_core.h</text>
+                    <text x="36" y="136" fill="#F5F5F7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">· hkos_list.h · hkos_types.h · schedtable</text>
+                    <text x="36" y="158" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">· 4-thread C11 atomics · offsetof recovery</text>
+                    <text x="36" y="180" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">· libhk_core.a = 15,212 B __text</text>
+                    <text x="36" y="208" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">7 / 7 suites · 259 HK_CHECK · -Werror</text>
+
+                    <!-- Right Box: Statically Audited 7-Module Layer (Dashed Target Boundary) -->
+                    <rect x="330" y="54" width="290" height="170" rx="10" fill="#FFFFFF" stroke="#8E8E93" stroke-dasharray="5 3" stroke-width="1.3"/>
+                    <rect x="330" y="54" width="290" height="30" rx="10" fill="#F0F0F2"/>
+                    <text x="475" y="73" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">STATICALLY AUDITED 7-MODULE LAYER</text>
+                    <text x="346" y="114" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">29 .c (10,509 LOC) + 66 .h</text>
+                    <text x="346" y="136" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">core/ · sched/ (5-way) · sync/ · ipc/</text>
+                    <text x="346" y="158" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">mem/ · syscall/ (5-way) · trap/</text>
+                    <text x="346" y="182" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6">Target NuttX + *_cfg.h boundary</text>
+                    <text x="346" y="206" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">Logged in docs/host-build-matrix.md</text>
+
+                    <!-- Connectors -->
+                    <line x1="165" y1="224" x2="165" y2="250" stroke="#15803D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#autosar-arrow-green)"/>
+                    <line x1="475" y1="224" x2="475" y2="250" stroke="#15803D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#autosar-arrow-green)"/>
+
+                    <!-- Bottom Audit Plane -->
+                    <rect x="20" y="256" width="600" height="98" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-opacity="0.4" stroke-width="1.2"/>
+                    <circle cx="38" cy="278" r="4.5" fill="#16A34A"/>
+                    <text x="52" y="282" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">CI STATIC AUDIT &amp; HOST SELFTEST PLANE</text>
+                    <text x="604" y="282" text-anchor="end" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">APACHE-2.0 · 0 WARNINGS</text>
+
+                    <rect x="34" y="296" width="278" height="44" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="48" y="314" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">tools/check_includes.py</text>
+                    <text x="48" y="330" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">95 files audited · 0 include problems</text>
+
+                    <rect x="328" y="296" width="278" height="44" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="342" y="314" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">tools/build_matrix.py --check</text>
+                    <text x="342" y="330" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">29 src/ TUs + 42 headers first-blocker log</text>
+
+                    <!-- Footer Strip -->
+                    <rect x="0" y="370" width="640" height="30" fill="#F0F0F2"/>
+                    <line x1="0" y1="370" x2="640" y2="370" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="389" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">scope: compatibility-layer structural study &amp; host workshop (not a commercial AUTOSAR OS)</text>
+                  </svg>
+                </div>
+              </button>
+              <figcaption class="visual-caption mono">
+                <span class="visual-caption-text">Mechanically audited boundary between host-verified pure-C11 helpers and target-only NuttX kernel units.</span>
+                <span class="visual-zoom-pill mono" aria-hidden="true">Boundary →</span>
+              </figcaption>
+            </figure>
+
+            <div class="project-head">
+              <h3 class="project-name mono">
+                <a href="https://github.com/zijueyi1/autosar-os-port" target="_blank" rel="noopener noreferrer">autosar-os-port</a>
+              </h3>
+              <p class="project-tagline">AUTOSAR CP Compatibility Layer Structural Study &amp; Host Workshop</p>
+            </div>
+
+            <ul class="tag-row mono" aria-label="Technologies used in autosar-os-port">
               <li>C11</li>
               <li>AUTOSAR CP Layer</li>
               <li>CMake / Ninja</li>
@@ -550,128 +848,58 @@
               <li>Apache-2.0</li>
             </ul>
 
-            <figure class="project-media">
-              <div class="media-frame media-frame-svg" role="img" aria-label="autosar-os-port verification boundary diagram separating host-verified pure-C11 helpers under the one copy rule from the statically audited 7-module target NuttX layer">
-                <svg viewBox="0 0 640 360" width="640" height="360" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="grid-bg-autosar" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#182230" stroke-width="0.75"/>
-                    </pattern>
-                    <marker id="arrow-green-autosar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
-                    </marker>
-                  </defs>
-
-                  <rect width="640" height="360" fill="#0E141D"/>
-                  <rect width="640" height="360" fill="url(#grid-bg-autosar)"/>
-
-                  <!-- Top bar -->
-                  <rect x="0" y="0" width="640" height="30" fill="#131B27"/>
-                  <line x1="0" y1="30" x2="640" y2="30" stroke="#1F2937" stroke-width="1"/>
-                  <text x="16" y="19" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">autosar-os-port · verification boundary</text>
-                  <text x="624" y="19" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">95 files · 7 layers · 0 errors</text>
-
-                  <!-- Left box: Host-verified pure C11 -->
-                  <rect x="18" y="48" width="292" height="162" rx="6" fill="#121A25" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.3"/>
-                  <rect x="18" y="48" width="292" height="26" rx="6" fill="#16263A"/>
-                  <text x="164" y="65" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">HOST-VERIFIED PURE C11 · ONE COPY RULE</text>
-                  <text x="32" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">· inc/hkos_arith.h · hkos_mempool_core.h</text>
-                  <text x="32" y="118" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">· hkos_list.h · hkos_types.h · schedtable</text>
-                  <text x="32" y="140" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">· 4-thread C11 atomics · offsetof recovery</text>
-                  <text x="32" y="162" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">· libhk_core.a = 15,212 B __text</text>
-                  <text x="32" y="192" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">7 / 7 suites · 259 HK_CHECK · 0 warnings</text>
-
-                  <!-- Right box: Statically audited 7-module layer -->
-                  <rect x="330" y="48" width="292" height="162" rx="6" fill="#121A25" stroke="#475569" stroke-dasharray="5 3" stroke-width="1.3"/>
-                  <rect x="330" y="48" width="292" height="26" rx="6" fill="#17202D"/>
-                  <text x="476" y="65" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">STATICALLY AUDITED 7-MODULE LAYER</text>
-                  <text x="344" y="96" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">29 .c (10,509 LOC) + 66 .h</text>
-                  <text x="344" y="118" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">core/ · sched/ (5-way) · sync/ · ipc/</text>
-                  <text x="344" y="140" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">mem/ · syscall/ (5-way) · trap/</text>
-                  <text x="344" y="164" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Target NuttX + *_cfg.h boundary</text>
-                  <text x="344" y="192" fill="#7B8798" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Documented in docs/host-build-matrix.md</text>
-
-                  <!-- Connectors to CI plane -->
-                  <line x1="164" y1="210" x2="164" y2="234" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-green-autosar)"/>
-                  <line x1="476" y1="210" x2="476" y2="234" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#arrow-green-autosar)"/>
-
-                  <!-- Bottom CI verification plane -->
-                  <rect x="18" y="238" width="604" height="80" rx="6" fill="#111A1E" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.2"/>
-                  <circle cx="34" cy="257" r="4.2" fill="#22C55E"/>
-                  <text x="48" y="261" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">CI STATIC AUDIT &amp; HOST SELFTEST PLANE</text>
-                  <text x="608" y="261" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">APACHE-2.0 · -Werror</text>
-
-                  <rect x="32" y="274" width="280" height="34" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="44" y="289" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">tools/check_includes.py</text>
-                  <text x="44" y="302" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">95 files audited · 0 include problems</text>
-
-                  <rect x="328" y="274" width="280" height="34" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="340" y="289" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">tools/build_matrix.py --check</text>
-                  <text x="340" y="302" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">29 src/ TUs + 42 headers first-blocker log</text>
-
-                  <!-- Footer scope strip -->
-                  <rect x="0" y="332" width="640" height="28" fill="#0B1017"/>
-                  <line x1="0" y1="332" x2="640" y2="332" stroke="#1F2937" stroke-width="1"/>
-                  <text x="16" y="350" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">scope: structural workshop &amp; host selftest (not an OS / not TÜV/ASIL / no HIL)</text>
-                </svg>
-              </div>
-              <figcaption class="media-caption mono">
-                Mechanically audited boundary between host-verified pure-C11 helpers and target-only NuttX kernel units.
-              </figcaption>
-            </figure>
-
             <p class="project-summary">
-              Responsibility-based 7-module re-layering and host-testable C11 primitive extraction around an Apache-2.0 AUTOSAR Classic Platform compatibility layer — drawing a mechanically audited line between OS-free logic verified on host and target-only NuttX kernel units.
+              Responsibility-based 7-module re-layering and host-testable C11 primitive extraction around an Apache-2.0 AUTOSAR Classic Platform compatibility layer — separating OS-free host-tested primitives from target-only NuttX units.
             </p>
 
-            <ul class="fact-list">
-              <li>
-                Reorganized <strong>95 kernel files</strong> (29 <code>.c</code> / 10,509 lines + 66 <code>.h</code>) into <strong>7 responsibility layers</strong> (<code>core</code>, <code>sched</code>, <code>sync</code>, <code>ipc</code>, <code>mem</code>, <code>syscall</code>, <code>trap</code>), decomposing monolithic schedule-table and syscall wrapper sources into <strong>5 focused units each</strong>.
-              </li>
-              <li>
-                Enforced a <strong>"one copy rule"</strong>: shared pure-C11 helpers (<code>inc/hkos_arith.h</code>, <code>inc/hkos_mempool_core.h</code>) and direct-included headers (<code>hkos_list.h</code>, <code>hkos_types.h</code>, <code>hkos_schedtable.h</code>) are compiled and tested identically on host without faking NuttX.
-              </li>
-              <li>
-                <strong>7 / 7 host self-test suites passing (<code>259</code> <code>HK_CHECK</code> assertions, 0 warnings under <code>-Werror</code>)</strong>: intrusive lists, packed status algebra, 4-thread C11 atomics, <code>offsetof</code> container recovery, 32-bit counter wraparound / deviation clamping, and lock-free mempool double-free/bounds guards (<code>libhk_core.a</code> = 15,212 B <code>__text</code>).
-              </li>
-              <li>
-                Mechanical static verification in CI: <code>tools/check_includes.py</code> (<strong>95 files, 0 problems</strong>) and <code>tools/build_matrix.py --check</code> recording the exact first blocker for all 29 target-only <code>src/</code> TUs and 42 blocked headers.
-              </li>
-            </ul>
-
-            <p class="scope-note">
-              <span class="scope-label mono">VERIFICATION SCOPE</span>
-              Explicitly a structural workshop and host-testable primitive extraction — not an operating system and not TÜV/ASIL certified. Target NuttX compilation, ISR latency, and hardware MPU traps require a NuttX + Cortex-R/QEMU environment (no HIL claimed).
-            </p>
-
-            <div class="project-links">
-              <a
-                class="card-link card-link-primary"
-                href="https://github.com/zijueyi1/autosar-os-port"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Source on GitHub <span aria-hidden="true">↗</span></a>
-              <a
-                class="card-link"
-                href="https://github.com/zijueyi1/autosar-os-port/blob/main/docs/host-build-matrix.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Read Host Build Matrix <span aria-hidden="true">↗</span></a>
+            <div class="kpi-strip mono">
+              <div class="kpi-box">
+                <span class="kpi-val">7 / 7 Pass</span>
+                <span class="kpi-lbl">259 HK_CHECK · -Werror</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">95 Files</span>
+                <span class="kpi-lbl">7 layers · 0 audit errors</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">5 + 5 Split</span>
+                <span class="kpi-lbl">Schedtable &amp; syscall units</span>
+              </div>
             </div>
+
+            <p class="scope-strip">
+              <strong>Scope</strong>
+              Explicitly a compatibility-layer architectural study and host-testable primitive workshop — NOT a full commercial AUTOSAR OS kernel and NOT TÜV/ASIL certified. Target NuttX compilation, ISR latency, and MPU traps require NuttX + Cortex-R/QEMU (no HIL claimed).
+            </p>
+
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-xs" type="button" data-open-drawer="autosar-os-port">
+                Inspect Case Study <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="card-ext-links">
+                <a class="inline-link" href="https://github.com/zijueyi1/autosar-os-port" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="inline-link" href="https://github.com/zijueyi1/autosar-os-port/blob/main/docs/host-build-matrix.md" target="_blank" rel="noopener noreferrer">Host Build Matrix ↗</a>
+              </div>
+            </div>
+
+            <template class="project-details-template">
+              <ul>
+                <li>Reorganized <strong>95 kernel files</strong> (29 <code>.c</code> / 10,509 lines + 66 <code>.h</code>) into <strong>7 responsibility layers</strong> (<code>core</code>, <code>sched</code>, <code>sync</code>, <code>ipc</code>, <code>mem</code>, <code>syscall</code>, <code>trap</code>), decomposing monolithic schedule-table and syscall wrapper sources into <strong>5 focused units each</strong>.</li>
+                <li>Enforced a <strong>"one copy rule"</strong>: shared pure-C11 helpers (<code>inc/hkos_arith.h</code>, <code>inc/hkos_mempool_core.h</code>) and direct-included headers (<code>hkos_list.h</code>, <code>hkos_types.h</code>, <code>hkos_schedtable.h</code>) are compiled and tested identically on host without faking NuttX.</li>
+                <li><strong>7 / 7 host self-test suites passing (<code>259</code> <code>HK_CHECK</code> assertions, 0 warnings under <code>-Werror</code>)</strong>: intrusive lists, packed status algebra, 4-thread C11 atomics, <code>offsetof</code> container recovery, 32-bit counter wraparound / deviation clamping, and lock-free mempool double-free/bounds guards (<code>libhk_core.a</code> = 15,212 B <code>__text</code>).</li>
+                <li>Mechanical static verification in CI: <code>tools/check_includes.py</code> (<strong>95 files, 0 problems</strong>) and <code>tools/build_matrix.py --check</code> recording the exact first blocker for all 29 target-only <code>src/</code> TUs and 42 blocked headers.</li>
+              </ul>
+            </template>
           </article>
 
-          <!-- Project Card 5: usb-pm -->
-          <article class="project-card">
-            <div class="project-top">
-              <div>
-                <h3 class="project-name mono">
-                  <a
-                    href="https://github.com/zijueyi1/usb-pm"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >usb-pm</a>
-                </h3>
-                <p class="project-tagline">Three-Range STM32F411 USB Power Meter Firmware &amp; Ymodem Bootloader</p>
+          <!-- ============================================================
+               Project 05: usb-pm
+               ============================================================ -->
+          <article class="project-card reveal" data-project-id="usb-pm" data-category="mcu">
+            <div class="card-meta-bar">
+              <div class="card-index-group mono">
+                <span class="card-index">05</span>
+                <span>MCU &amp; Firmware</span>
               </div>
               <a
                 class="ci-badge-link"
@@ -689,156 +917,167 @@
               </a>
             </div>
 
-            <ul class="tag-list mono" aria-label="Technologies used in usb-pm">
-              <li>STM32F411</li>
-              <li>C11 / FreeRTOS</li>
-              <li>LVGL 9.2</li>
-              <li>Dual-Image CMake</li>
-              <li>Apache-2.0</li>
-            </ul>
+            <figure class="card-visual">
+              <button
+                class="visual-trigger"
+                type="button"
+                data-open-drawer="usb-pm"
+                aria-label="Inspect usb-pm shunt pipeline and dual-image memory budget diagram"
+              >
+                <div class="visual-stage-box">
+                  <svg viewBox="0 0 640 400" width="640" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="usb-pm shunt hysteresis pipeline and dual-image memory budget diagram">
+                    <defs>
+                      <pattern id="usbpm-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#EBEBF0" stroke-width="0.8"/>
+                      </pattern>
+                      <marker id="usbpm-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D1D1F"/>
+                      </marker>
+                    </defs>
 
-            <figure class="project-media">
-              <div class="media-frame media-frame-svg" role="img" aria-label="usb-pm dual-track architecture and memory budget diagram showing the 3-shunt raw-ADC hysteresis pipeline (50 ohm, 500 milliohm, 5 milliohm with 4 up / 10 down hysteresis, 5-block cooldown, and USB CDC framing) alongside dual-image Flash and RAM budget bars for usb_pm_app.elf (87.80% Flash) and usb_pm_boot.elf (81.35% Flash)">
-                <svg viewBox="0 0 640 360" width="640" height="360" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="grid-bg-usbpm" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#182230" stroke-width="0.75"/>
-                    </pattern>
-                    <marker id="arrow-sky-usbpm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
-                    </marker>
-                  </defs>
+                    <rect width="640" height="400" fill="#F8F8FA"/>
+                    <rect width="640" height="400" fill="url(#usbpm-grid-pattern)"/>
 
-                  <rect width="640" height="360" fill="#0E141D"/>
-                  <rect width="640" height="360" fill="url(#grid-bg-usbpm)"/>
+                    <!-- Header -->
+                    <rect x="0" y="0" width="640" height="34" fill="#FFFFFF"/>
+                    <line x1="0" y1="34" x2="640" y2="34" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="21" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">usb-pm · shunt pipeline &amp; dual-image ledger</text>
+                    <text x="622" y="21" text-anchor="end" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">STM32F411 · Apache-2.0</text>
 
-                  <!-- Top bar -->
-                  <rect x="0" y="0" width="640" height="30" fill="#131B27"/>
-                  <line x1="0" y1="30" x2="640" y2="30" stroke="#1F2937" stroke-width="1"/>
-                  <text x="16" y="19" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">usb-pm · shunt pipeline &amp; dual-image budget</text>
-                  <text x="624" y="19" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">STM32F411 · Apache-2.0 · 4 suites</text>
+                    <!-- Stage 1 -->
+                    <rect x="20" y="52" width="176" height="122" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <rect x="20" y="52" width="176" height="26" rx="10" fill="#F0F0F2"/>
+                    <text x="108" y="69" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">3-SHUNT INPUTS</text>
+                    <text x="32" y="100" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">50 Ω / 500 mΩ / 5 mΩ</text>
+                    <text x="32" y="122" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Pre-EEPROM raw ADC</text>
+                    <text x="32" y="140" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Direct range switching</text>
+                    <text x="32" y="160" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">No cal-drift coupling</text>
 
-                  <!-- Upper Track: 3-Shunt Raw-ADC Hysteresis Pipeline -->
-                  <!-- Stage 1: 3 Shunts -->
-                  <rect x="18" y="46" width="178" height="116" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
-                  <rect x="18" y="46" width="178" height="24" rx="6" fill="#172334"/>
-                  <text x="107" y="62" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">3-SHUNT INPUTS</text>
-                  <text x="30" y="92" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">50 Ω / 500 mΩ / 5 mΩ</text>
-                  <text x="30" y="112" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Pre-EEPROM raw ADC</text>
-                  <text x="30" y="130" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Direct range switching</text>
-                  <text x="30" y="150" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">No cal-drift coupling</text>
+                    <line x1="196" y1="113" x2="213" y2="113" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#usbpm-arrow-ink)"/>
 
-                  <!-- Arrow 1 -->
-                  <line x1="196" y1="104" x2="212" y2="104" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky-usbpm)"/>
+                    <!-- Stage 2 (Obsidian focus) -->
+                    <rect x="218" y="52" width="204" height="122" rx="10" fill="#1D1D1F"/>
+                    <text x="320" y="73" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">RAW-ADC HYSTERESIS</text>
+                    <line x1="232" y1="83" x2="408" y2="83" stroke="#3A3A3D" stroke-width="1"/>
+                    <text x="232" y="104" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">4 Up / 10 Down Samples</text>
+                    <text x="232" y="124" fill="#D1D1D6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">+ 5-blk cooldown guard</text>
+                    <text x="232" y="142" fill="#D1D1D6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Stale/settling frame drop</text>
+                    <text x="232" y="162" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">6,000-blk fuzz verified</text>
 
-                  <!-- Stage 2: Raw-ADC Hysteresis -->
-                  <rect x="216" y="46" width="208" height="116" rx="6" fill="#121A25" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.3"/>
-                  <rect x="216" y="46" width="208" height="24" rx="6" fill="#16263A"/>
-                  <text x="320" y="62" text-anchor="middle" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">RAW-ADC HYSTERESIS</text>
-                  <text x="228" y="92" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">4 Up / 10 Down Samples</text>
-                  <text x="228" y="112" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">+ 5-Blk Cooldown guard</text>
-                  <text x="228" y="130" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Stale/settling drops</text>
-                  <text x="228" y="150" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">6,000-blk fuzz verified</text>
+                    <line x1="422" y1="113" x2="439" y2="113" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#usbpm-arrow-ink)"/>
 
-                  <!-- Arrow 2 -->
-                  <line x1="424" y1="104" x2="440" y2="104" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky-usbpm)"/>
+                    <!-- Stage 3 -->
+                    <rect x="444" y="52" width="176" height="122" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <rect x="444" y="52" width="176" height="26" rx="10" fill="#F0F0F2"/>
+                    <text x="532" y="69" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">USB CDC FRAMING</text>
+                    <text x="456" y="100" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">Cmd &gt; ADC Priority</text>
+                    <text x="456" y="122" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">USBD_BUSY retry queue</text>
+                    <text x="456" y="140" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Drop-oldest backpressure</text>
+                    <text x="456" y="160" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">814 USB TX checks</text>
 
-                  <!-- Stage 3: USB CDC Framing -->
-                  <rect x="444" y="46" width="178" height="116" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
-                  <rect x="444" y="46" width="178" height="24" rx="6" fill="#172334"/>
-                  <text x="533" y="62" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">USB CDC FRAMING</text>
-                  <text x="456" y="92" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">Cmd &gt; ADC TX Priority</text>
-                  <text x="456" y="112" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">USBD_BUSY retry queue</text>
-                  <text x="456" y="130" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Drop-oldest backpress.</text>
-                  <text x="456" y="150" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">814 USB TX host checks</text>
+                    <!-- Lower Dual-Image Memory Ledger -->
+                    <rect x="20" y="194" width="600" height="158" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <circle cx="38" cy="216" r="4.5" fill="#16A34A"/>
+                    <text x="52" y="220" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">DUAL-IMAGE FLASH &amp; RAM BUDGET (-Os -DNDEBUG)</text>
+                    <text x="604" y="220" text-anchor="end" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">arm-none-eabi CI</text>
 
-                  <!-- Lower Track: Dual-Image Memory Budget Bars -->
-                  <rect x="18" y="182" width="604" height="136" rx="6" fill="#111A1E" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.2"/>
-                  <circle cx="34" cy="200" r="4" fill="#22C55E"/>
-                  <text x="46" y="204" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">DUAL-IMAGE FLASH &amp; RAM BUDGET (-Os -DNDEBUG)</text>
-                  <text x="608" y="204" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">arm-none-eabi CI</text>
+                    <!-- App ELF -->
+                    <rect x="34" y="234" width="572" height="42" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="46" y="251" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">usb_pm_app.elf</text>
+                    <text x="594" y="251" text-anchor="end" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">402,788 B / 448 KB · 87.80% FLASH · 85.72% RAM</text>
+                    <rect x="46" y="261" width="548" height="7" rx="3.5" fill="#E5E5EA"/>
+                    <rect x="46" y="261" width="481" height="7" rx="3.5" fill="#1D1D1F"/>
 
-                  <!-- App ELF bar -->
-                  <rect x="32" y="216" width="576" height="36" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="44" y="231" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">usb_pm_app.elf</text>
-                  <text x="596" y="231" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">402,788 B / 448 KB · 87.80% FLASH · 85.72% RAM</text>
-                  <rect x="44" y="239" width="552" height="7" rx="3.5" fill="#182230"/>
-                  <rect x="44" y="239" width="485" height="7" rx="3.5" fill="#38BDF8"/>
+                    <!-- Boot ELF -->
+                    <rect x="34" y="284" width="572" height="42" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="46" y="301" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="600">usb_pm_boot.elf</text>
+                    <text x="594" y="301" text-anchor="end" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8">39,984 B / 48 KB · 81.35% FLASH · 11.94% RAM</text>
+                    <rect x="46" y="311" width="548" height="7" rx="3.5" fill="#E5E5EA"/>
+                    <rect x="46" y="311" width="446" height="7" rx="3.5" fill="#16A34A"/>
 
-                  <!-- Boot ELF bar -->
-                  <rect x="32" y="258" width="576" height="36" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="44" y="273" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">usb_pm_boot.elf</text>
-                  <text x="596" y="273" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">39,984 B / 48 KB · 81.35% FLASH · 11.94% RAM</text>
-                  <rect x="44" y="281" width="552" height="7" rx="3.5" fill="#182230"/>
-                  <rect x="44" y="281" width="449" height="7" rx="3.5" fill="#22C55E"/>
+                    <text x="36" y="343" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Shared offline hal_gen/ · .map ledger audited</text>
+                    <text x="604" y="343" text-anchor="end" fill="#B45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">Reclaim lever: −10.8 KB printf_float</text>
 
-                  <!-- Shared HAL & reclaim note -->
-                  <text x="34" y="310" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Shared offline hal_gen/ · .map ledger audited</text>
-                  <text x="606" y="310" text-anchor="end" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Reclaim lever: −10.8 KB printf_float</text>
-
-                  <!-- Footer scope strip -->
-                  <rect x="0" y="332" width="640" height="28" fill="#0B1017"/>
-                  <line x1="0" y1="332" x2="640" y2="332" stroke="#1F2937" stroke-width="1"/>
-                  <text x="16" y="350" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">scope: 4 C11 host suites + dual-image ARM cross-builds (no STM32 board or shunt HIL)</text>
-                </svg>
-              </div>
-              <figcaption class="media-caption mono">
-                Raw-ADC three-shunt hysteresis pipeline paired with dual-image Flash/RAM budgets sharing one offline HAL tree.
+                    <!-- Footer -->
+                    <rect x="0" y="370" width="640" height="30" fill="#F0F0F2"/>
+                    <line x1="0" y1="370" x2="640" y2="370" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="389" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">scope: 4 C11 host suites + dual-image ARM cross-builds (no STM32 board or shunt HIL)</text>
+                  </svg>
+                </div>
+              </button>
+              <figcaption class="visual-caption mono">
+                <span class="visual-caption-text">Raw-ADC three-shunt hysteresis pipeline paired with dual-image Flash/RAM budgets sharing one offline HAL tree.</span>
+                <span class="visual-zoom-pill mono" aria-hidden="true">Ledger →</span>
               </figcaption>
             </figure>
 
-            <p class="project-summary">
-              Dual-image STM32F411CE firmware (application + Ymodem USB CDC bootloader) for a 3-shunt USB current/power meter engineered around tight 448 KB flash and 128 KB SRAM budgets, sharing one offline HAL tree with full .map accounting and host behavioral tests.
-            </p>
+            <div class="project-head">
+              <h3 class="project-name mono">
+                <a href="https://github.com/zijueyi1/usb-pm" target="_blank" rel="noopener noreferrer">usb-pm</a>
+              </h3>
+              <p class="project-tagline">Three-Range STM32F411 USB Power Meter Firmware &amp; Ymodem Bootloader</p>
+            </div>
 
-            <ul class="fact-list">
-              <li>
-                Two CMake <code>release</code> targets (<code>-Os -DNDEBUG</code>) sharing <code>hal_gen/</code>: <strong><code>usb_pm_app.elf</code></strong> = <strong>402,788 B FLASH (87.80% of 448 KB)</strong> &amp; <strong>112,360 B RAM (85.72% of 128 KB)</strong>; <strong><code>usb_pm_boot.elf</code></strong> = <strong>39,984 B FLASH (81.35% of 48 KB)</strong> &amp; <strong>15,656 B RAM (11.94%)</strong>.
-              </li>
-              <li>
-                Complete <code>.map</code> size ledger (<code>docs/size-ledger.md</code>) accounting for every linked group (LVGL &amp; display fonts = 170,209 B / 42.26%) and proving <strong>10,840 B</strong> reclaimable once 8 <code>%f</code> sites move off <code>-Wl,-u,_printf_float</code>.
-              </li>
-              <li>
-                Raw-ADC three-shunt switching (<code>50 Ω</code> / <code>500 mΩ</code> / <code>5 mΩ</code>) before EEPROM calibration, using <strong>asymmetric hysteresis (4 samples up / 10 down)</strong>, 5-block cooldown, and stale/settling-block drops to prevent range-tagging glitches.
-              </li>
-              <li>
-                <strong>4 standalone C11 host suites</strong> (incl. <strong>6,000-block pseudorandom fuzz run</strong> + <strong>814 USB TX checks</strong> for <code>USBD_BUSY</code> retries &amp; drop-oldest backpressure) plus dual-image <strong><code>arm-none-eabi</code> release builds</strong> passing in GitHub Actions CI.
-              </li>
+            <ul class="tag-row mono" aria-label="Technologies used in usb-pm">
+              <li>STM32F411</li>
+              <li>C11 / FreeRTOS</li>
+              <li>LVGL 9.2</li>
+              <li>Ymodem Boot</li>
+              <li>Apache-2.0</li>
             </ul>
 
-            <p class="scope-note">
-              <span class="scope-label mono">VERIFICATION SCOPE</span>
-              Verified via 4 stubbed C11 host suites and dual-image arm-none-eabi release cross-compilation in CI; no physical STM32F411 board or shunt hardware-in-the-loop (HIL) rig claimed. Vendor HAL/CMSIS/FreeRTOS/LVGL keep their original notices in NOTICE.
+            <p class="project-summary">
+              Dual-image STM32F411CE firmware (application + Ymodem USB CDC bootloader) for a 3-shunt USB current/power meter engineered around tight 448 KB flash and 128 KB SRAM budgets with full <code>.map</code> accounting.
             </p>
 
-            <div class="project-links">
-              <a
-                class="card-link card-link-primary"
-                href="https://github.com/zijueyi1/usb-pm"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Source on GitHub <span aria-hidden="true">↗</span></a>
-              <a
-                class="card-link"
-                href="https://github.com/zijueyi1/usb-pm/blob/main/docs/size-ledger.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Read Size Ledger <span aria-hidden="true">↗</span></a>
+            <div class="kpi-strip mono">
+              <div class="kpi-box">
+                <span class="kpi-val">87.80%</span>
+                <span class="kpi-lbl">App Flash (402.8 KB)</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">4 Up / 10 Dn</span>
+                <span class="kpi-lbl">Raw-ADC hysteresis</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">6K + 814</span>
+                <span class="kpi-lbl">Fuzz &amp; USB TX checks</span>
+              </div>
             </div>
+
+            <p class="scope-strip">
+              <strong>Scope</strong>
+              Verified via 4 stubbed C11 host suites and dual-image <code>arm-none-eabi</code> release cross-compilation in CI; no physical STM32F411 board or shunt HIL rig claimed. Vendor HAL/CMSIS/FreeRTOS/LVGL keep notices in <code>NOTICE</code>.
+            </p>
+
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-xs" type="button" data-open-drawer="usb-pm">
+                Inspect Case Study <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="card-ext-links">
+                <a class="inline-link" href="https://github.com/zijueyi1/usb-pm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="inline-link" href="https://github.com/zijueyi1/usb-pm/blob/main/docs/size-ledger.md" target="_blank" rel="noopener noreferrer">Size Ledger ↗</a>
+              </div>
+            </div>
+
+            <template class="project-details-template">
+              <ul>
+                <li>Two CMake <code>release</code> targets (<code>-Os -DNDEBUG</code>) sharing <code>hal_gen/</code>: <strong><code>usb_pm_app.elf</code></strong> = <strong>402,788 B FLASH (87.80% of 448 KB)</strong> &amp; <strong>112,360 B RAM (85.72% of 128 KB)</strong>; <strong><code>usb_pm_boot.elf</code></strong> = <strong>39,984 B FLASH (81.35% of 48 KB)</strong> &amp; <strong>15,656 B RAM (11.94%)</strong>.</li>
+                <li>Complete <code>.map</code> size ledger (<code>docs/size-ledger.md</code>) accounting for every linked group (LVGL &amp; display fonts = 170,209 B / 42.26%) and proving <strong>10,840 B</strong> reclaimable once 8 <code>%f</code> sites move off <code>-Wl,-u,_printf_float</code>.</li>
+                <li>Raw-ADC three-shunt switching (<code>50 Ω</code> / <code>500 mΩ</code> / <code>5 mΩ</code>) before EEPROM calibration, using <strong>asymmetric hysteresis (4 samples up / 10 down)</strong>, 5-block cooldown, and stale/settling-block drops to prevent range-tagging glitches.</li>
+                <li><strong>4 standalone C11 host suites</strong> (incl. <strong>6,000-block pseudorandom fuzz run</strong> + <strong>814 USB TX checks</strong> for <code>USBD_BUSY</code> retries &amp; drop-oldest backpressure) plus dual-image <strong><code>arm-none-eabi</code> release builds</strong> passing in GitHub Actions CI.</li>
+              </ul>
+            </template>
           </article>
 
-          <!-- Project Card 6: arm6-stack -->
-          <article class="project-card">
-            <div class="project-top">
-              <div>
-                <h3 class="project-name mono">
-                  <a
-                    href="https://github.com/zijueyi1/arm6-stack"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >arm6-stack</a>
-                </h3>
-                <p class="project-tagline">Two-Generation 6-Axis Robot Arm Control Stack (ROS 2 &amp; CAN-FD)</p>
+          <!-- ============================================================
+               Project 06: arm6-stack
+               ============================================================ -->
+          <article class="project-card reveal" data-project-id="arm6-stack" data-category="automotive">
+            <div class="card-meta-bar">
+              <div class="card-index-group mono">
+                <span class="card-index">06</span>
+                <span>Automotive &amp; Robotics</span>
               </div>
               <a
                 class="ci-badge-link"
@@ -856,296 +1095,378 @@
               </a>
             </div>
 
-            <ul class="tag-list mono" aria-label="Technologies used in arm6-stack">
-              <li>ROS 2 Humble</li>
-              <li>C++ / Python</li>
-              <li>SocketCAN CAN-FD</li>
-              <li>ros2_control</li>
-              <li>MIT</li>
-            </ul>
+            <figure class="card-visual">
+              <button
+                class="visual-trigger"
+                type="button"
+                data-open-drawer="arm6-stack"
+                aria-label="Inspect arm6-stack ROS 2 control architecture and fault timeline diagram"
+              >
+                <div class="visual-stage-box">
+                  <svg viewBox="0 0 640 400" width="640" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="arm6-stack ROS 2 architecture and ordered fault timeline">
+                    <defs>
+                      <pattern id="arm6-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#EBEBF0" stroke-width="0.8"/>
+                      </pattern>
+                      <marker id="arm6-arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D1D1F"/>
+                      </marker>
+                    </defs>
 
-            <figure class="project-media">
-              <div class="media-frame media-frame-svg" role="img" aria-label="arm6-stack architecture and ordered fault timeline diagram showing ROS 2 control layers (arm6_ctrl and arm6_dyn to arm6_hw ros2_control to ROS-free SocketCAN CanFdTransport to vendored third-party Apache-2.0 mjbots::moteus API) and the ordered 50 ms to 250 ms fault staleness timeline leading to Safe Stop">
-                <svg viewBox="0 0 640 360" width="640" height="360" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="grid-bg-arm6" width="20" height="20" patternUnits="userSpaceOnUse">
-                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#182230" stroke-width="0.75"/>
-                    </pattern>
-                    <marker id="arrow-sky-arm6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
-                    </marker>
-                  </defs>
+                    <rect width="640" height="400" fill="#F8F8FA"/>
+                    <rect width="640" height="400" fill="url(#arm6-grid-pattern)"/>
 
-                  <rect width="640" height="360" fill="#0E141D"/>
-                  <rect width="640" height="360" fill="url(#grid-bg-arm6)"/>
+                    <!-- Header -->
+                    <rect x="0" y="0" width="640" height="34" fill="#FFFFFF"/>
+                    <line x1="0" y1="34" x2="640" y2="34" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="21" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">arm6-stack · ROS 2 control &amp; fault timeline</text>
+                    <text x="622" y="21" text-anchor="end" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">7 pkgs · 5 CI stages · ≤ 700 LOC</text>
 
-                  <!-- Top bar -->
-                  <rect x="0" y="0" width="640" height="30" fill="#131B27"/>
-                  <line x1="0" y1="30" x2="640" y2="30" stroke="#1F2937" stroke-width="1"/>
-                  <text x="16" y="19" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">arm6-stack · ROS 2 control &amp; fault timeline</text>
-                  <text x="624" y="19" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">7 pkgs · 5 CI stages · ≤ 700 LOC</text>
+                    <!-- Layer 1 -->
+                    <rect x="20" y="52" width="134" height="122" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <rect x="20" y="52" width="134" height="26" rx="10" fill="#F0F0F2"/>
+                    <text x="87" y="69" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="600">CTRL &amp; MOVEIT</text>
+                    <text x="30" y="98" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">arm6_ctrl</text>
+                    <text x="30" y="114" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Servo / TCP / IK</text>
+                    <text x="30" y="138" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">arm6_dyn</text>
+                    <text x="30" y="154" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Pinocchio layer</text>
 
-                  <!-- Upper Section: Architecture Flow -->
-                  <!-- Layer 1: arm6_ctrl / arm6_dyn -->
-                  <rect x="18" y="46" width="136" height="116" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
-                  <rect x="18" y="46" width="136" height="24" rx="6" fill="#172334"/>
-                  <text x="86" y="62" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">CTRL &amp; DYN</text>
-                  <text x="28" y="90" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">arm6_ctrl</text>
-                  <text x="28" y="106" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Servo / TCP / IK</text>
-                  <text x="28" y="128" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">arm6_dyn</text>
-                  <text x="28" y="144" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Pinocchio layer</text>
+                    <line x1="154" y1="113" x2="167" y2="113" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#arm6-arrow-ink)"/>
 
-                  <!-- Arrow 1 -->
-                  <line x1="154" y1="104" x2="168" y2="104" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky-arm6)"/>
+                    <!-- Layer 2 -->
+                    <rect x="170" y="52" width="134" height="122" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <rect x="170" y="52" width="134" height="26" rx="10" fill="#F0F0F2"/>
+                    <text x="237" y="69" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="600">ROS2_CONTROL</text>
+                    <text x="180" y="98" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">arm6_hw</text>
+                    <text x="180" y="118" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">MoteusJointSys</text>
+                    <text x="180" y="136" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Lifecycle guards</text>
+                    <text x="180" y="158" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Gen-1 + Gen-2</text>
 
-                  <!-- Layer 2: arm6_hw (ros2_control) -->
-                  <rect x="170" y="46" width="136" height="116" rx="6" fill="#121A25" stroke="#283548" stroke-width="1.2"/>
-                  <rect x="170" y="46" width="136" height="24" rx="6" fill="#172334"/>
-                  <text x="238" y="62" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">ROS2_CONTROL</text>
-                  <text x="180" y="90" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">arm6_hw</text>
-                  <text x="180" y="108" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">MoteusJointSys</text>
-                  <text x="180" y="126" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Lifecycle guards</text>
-                  <text x="180" y="146" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">Gen-1 + Gen-2</text>
+                    <line x1="304" y1="113" x2="317" y2="113" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#arm6-arrow-ink)"/>
 
-                  <!-- Arrow 2 -->
-                  <line x1="306" y1="104" x2="320" y2="104" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky-arm6)"/>
+                    <!-- Layer 3 (Obsidian Focus) -->
+                    <rect x="320" y="52" width="144" height="122" rx="10" fill="#1D1D1F"/>
+                    <text x="392" y="73" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="600">CANFDTRANSPORT</text>
+                    <line x1="332" y1="83" x2="452" y2="83" stroke="#3A3A3D" stroke-width="1"/>
+                    <text x="332" y="102" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">Raw SocketCAN</text>
+                    <text x="332" y="120" fill="#D1D1D6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Bounded ppoll</text>
+                    <text x="332" y="138" fill="#4ADE80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600">ROS-header-free</text>
+                    <text x="332" y="158" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">CAN_ERR rate-lim</text>
 
-                  <!-- Layer 3: CanFdTransport (ROS-Free SocketCAN) -->
-                  <rect x="322" y="46" width="144" height="116" rx="6" fill="#121A25" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.3"/>
-                  <rect x="322" y="46" width="144" height="24" rx="6" fill="#16263A"/>
-                  <text x="394" y="62" text-anchor="middle" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">CANFDTRANSPORT</text>
-                  <text x="332" y="90" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">Raw SocketCAN</text>
-                  <text x="332" y="108" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Bounded ppoll</text>
-                  <text x="332" y="126" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">ROS-header-free</text>
-                  <text x="332" y="146" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">CAN_ERR rate-lim</text>
+                    <line x1="464" y1="113" x2="477" y2="113" stroke="#1D1D1F" stroke-width="1.5" marker-end="url(#arm6-arrow-ink)"/>
 
-                  <!-- Arrow 3 -->
-                  <line x1="466" y1="104" x2="480" y2="104" stroke="#38BDF8" stroke-width="1.5" marker-end="url(#arrow-sky-arm6)"/>
+                    <!-- Layer 4 (3rd Party Dashed Boundary) -->
+                    <rect x="480" y="52" width="140" height="122" rx="10" fill="#FFFFFF" stroke="#8E8E93" stroke-dasharray="5 3" stroke-width="1.3"/>
+                    <rect x="480" y="52" width="140" height="26" rx="10" fill="#F0F0F2"/>
+                    <text x="550" y="69" text-anchor="middle" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.6" font-weight="600">3RD-PARTY DEP</text>
+                    <text x="490" y="98" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">mjbots::moteus</text>
+                    <text x="490" y="118" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Vendored headers</text>
+                    <text x="490" y="136" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">29-bit CAN-FD</text>
+                    <text x="490" y="158" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600">Apache-2.0 dep</text>
 
-                  <!-- Layer 4: mjbots::moteus (3rd-party Apache-2.0) -->
-                  <rect x="482" y="46" width="140" height="116" rx="6" fill="#121A25" stroke="#475569" stroke-dasharray="5 3" stroke-width="1.3"/>
-                  <rect x="482" y="46" width="140" height="24" rx="6" fill="#17202D"/>
-                  <text x="552" y="62" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">3RD-PARTY API</text>
-                  <text x="492" y="90" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" font-weight="600">mjbots::moteus</text>
-                  <text x="492" y="108" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Vendored headers</text>
-                  <text x="492" y="126" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">29-bit CAN-FD</text>
-                  <text x="492" y="146" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">Apache-2.0 dep</text>
+                    <!-- Lower Ordered Fault Timeline -->
+                    <rect x="20" y="194" width="600" height="158" rx="10" fill="#FFFFFF" stroke="#D1D1D6" stroke-width="1.2"/>
+                    <circle cx="38" cy="216" r="4.5" fill="#16A34A"/>
+                    <text x="52" y="220" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.8" font-weight="600">ORDERED FAULT &amp; STALENESS TIMELINE</text>
+                    <text x="604" y="220" text-anchor="end" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="600">Safe Stop before poll loss</text>
 
-                  <!-- Lower Section: Ordered Fault & Staleness Timeline -->
-                  <rect x="18" y="182" width="604" height="136" rx="6" fill="#111A1E" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.2"/>
-                  <circle cx="34" cy="200" r="4" fill="#22C55E"/>
-                  <text x="46" y="204" fill="#F3F4F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">ORDERED FAULT &amp; STALENESS TIMELINE</text>
-                  <text x="608" y="204" text-anchor="end" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Safe Stop before poll loss</text>
+                    <!-- Timeline Track -->
+                    <line x1="100" y1="246" x2="248" y2="246" stroke="#1D1D1F" stroke-width="2.2"/>
+                    <line x1="248" y1="246" x2="394" y2="246" stroke="#16A34A" stroke-width="2.2"/>
+                    <line x1="394" y1="246" x2="540" y2="246" stroke="#B45309" stroke-width="2.2"/>
 
-                  <!-- Timeline rail & segments -->
-                  <line x1="98" y1="228" x2="246" y2="228" stroke="#38BDF8" stroke-width="2.4"/>
-                  <line x1="246" y1="228" x2="394" y2="228" stroke="#22C55E" stroke-width="2.4"/>
-                  <line x1="394" y1="228" x2="542" y2="228" stroke="#F59E0B" stroke-width="2.4"/>
+                    <circle cx="100" cy="246" r="5" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.2"/>
+                    <circle cx="248" cy="246" r="5" fill="#FFFFFF" stroke="#1D1D1F" stroke-width="2.2"/>
+                    <circle cx="394" cy="246" r="5" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.2"/>
+                    <circle cx="540" cy="246" r="5.5" fill="#B45309"/>
 
-                  <circle cx="98" cy="228" r="5" fill="#0E141D" stroke="#38BDF8" stroke-width="2.2"/>
-                  <circle cx="246" cy="228" r="5" fill="#0E141D" stroke="#38BDF8" stroke-width="2.2"/>
-                  <circle cx="394" cy="228" r="5" fill="#0E141D" stroke="#22C55E" stroke-width="2.2"/>
-                  <circle cx="542" cy="228" r="5.5" fill="#F59E0B" stroke="#0E141D" stroke-width="1.5"/>
+                    <!-- Milestones -->
+                    <rect x="34" y="264" width="132" height="72" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="100" y="286" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">50 ms</text>
+                    <text x="100" y="304" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">read_timeout</text>
+                    <text x="100" y="322" text-anchor="middle" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">Bounded ppoll</text>
 
-                  <!-- Milestone 1: 50 ms -->
-                  <rect x="30" y="244" width="136" height="62" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="98" y="263" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">50 ms</text>
-                  <text x="98" y="279" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">read_timeout</text>
-                  <text x="98" y="295" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6">Bounded ppoll</text>
+                    <rect x="182" y="264" width="132" height="72" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="248" y="286" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">100 ms</text>
+                    <text x="248" y="304" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">Moteus watchdog</text>
+                    <text x="248" y="322" text-anchor="middle" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">Drive guard limit</text>
 
-                  <!-- Milestone 2: 100 ms -->
-                  <rect x="178" y="244" width="136" height="62" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="246" y="263" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">100 ms</text>
-                  <text x="246" y="279" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">Moteus watchdog</text>
-                  <text x="246" y="295" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6">Drive guard limit</text>
+                    <rect x="328" y="264" width="132" height="72" rx="6" fill="#F5F5F7" stroke="#E5E5EA"/>
+                    <text x="394" y="286" text-anchor="middle" fill="#15803D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">200 ms</text>
+                    <text x="394" y="304" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">stale_after</text>
+                    <text x="394" y="322" text-anchor="middle" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.8">State marked stale</text>
 
-                  <!-- Milestone 3: 200 ms -->
-                  <rect x="326" y="244" width="136" height="62" rx="4" fill="#0C1319" stroke="#1F2937"/>
-                  <text x="394" y="263" text-anchor="middle" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">200 ms</text>
-                  <text x="394" y="279" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">stale_after</text>
-                  <text x="394" y="295" text-anchor="middle" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6">State marked stale</text>
+                    <rect x="474" y="264" width="132" height="72" rx="6" fill="#FEF3C7" fill-opacity="0.45" stroke="#B45309" stroke-opacity="0.45"/>
+                    <text x="540" y="286" text-anchor="middle" fill="#B45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">250 ms</text>
+                    <text x="540" y="304" text-anchor="middle" fill="#1D1D1F" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.4">5-poll loss</text>
+                    <text x="540" y="322" text-anchor="middle" fill="#B45309" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2" font-weight="600">→ Safe Stop</text>
 
-                  <!-- Milestone 4: 250 ms -->
-                  <rect x="474" y="244" width="136" height="62" rx="4" fill="#0C1319" stroke="#F59E0B" stroke-opacity="0.55"/>
-                  <text x="542" y="263" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">250 ms</text>
-                  <text x="542" y="279" text-anchor="middle" fill="#E5E7EB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.2">5-poll loss</text>
-                  <text x="542" y="295" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="600">→ Safe Stop</text>
-
-                  <!-- Footer scope strip -->
-                  <rect x="0" y="332" width="640" height="28" fill="#0B1017"/>
-                  <line x1="0" y1="332" x2="640" y2="332" stroke="#1F2937" stroke-width="1"/>
-                  <text x="16" y="350" fill="#6B7280" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2">scope: 5 host stub CI stages + Humble build (no physical 6-axis arm or CAN-FD HIL)</text>
-                </svg>
-              </div>
-              <figcaption class="media-caption mono">
-                ROS-header-free SocketCAN transport beneath ros2_control with an ordered 50→250 ms fault &amp; staleness guard.
+                    <!-- Footer -->
+                    <rect x="0" y="370" width="640" height="30" fill="#F0F0F2"/>
+                    <line x1="0" y1="370" x2="640" y2="370" stroke="#E5E5EA" stroke-width="1"/>
+                    <text x="18" y="389" fill="#6E6E73" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">scope: 5 host stub CI stages + Humble build (no arm HIL; mjbots::moteus is Apache-2.0)</text>
+                  </svg>
+                </div>
+              </button>
+              <figcaption class="visual-caption mono">
+                <span class="visual-caption-text">ROS-header-free SocketCAN transport beneath <code>ros2_control</code> with an ordered 50→250 ms fault guard.</span>
+                <span class="visual-zoom-pill mono" aria-hidden="true">Timeline →</span>
               </figcaption>
             </figure>
 
-            <p class="project-summary">
-              Unified host-side control stack for a 6-axis robotic arm plus gripper across 7 ROS 2 packages — contrasting gen-1 11-bit USB2CAN addressing and gen-2 29-bit multiplexed CAN-FD over the vendored Apache-2.0 mjbots::moteus API.
-            </p>
+            <div class="project-head">
+              <h3 class="project-name mono">
+                <a href="https://github.com/zijueyi1/arm6-stack" target="_blank" rel="noopener noreferrer">arm6-stack</a>
+              </h3>
+              <p class="project-tagline">Two-Generation 6-DOF Robot Arm Stack (ROS 2, SocketCAN CAN-FD &amp; MoveIt)</p>
+            </div>
 
-            <ul class="fact-list">
-              <li>
-                Implemented synchronous <strong><code>CanFdTransport</code></strong> directly over raw Linux SocketCAN (<code>BlockingCycle</code> with bounded <code>ppoll</code> and rate-limited <code>CAN_ERR_FLAG</code> counting), keeping <code>transport/</code> strictly ROS-header-free (<code>tools/check_transport.sh</code>).
-              </li>
-              <li>
-                Engineered an <strong>ordered fault &amp; staleness timeline</strong> (<code>50 ms</code> read timeout → <code>100 ms</code> Moteus watchdog → <code>200 ms</code> stale threshold → <code>250 ms</code> 5-poll loss limit) so joints enter safe state before poll-loss escalation.
-              </li>
-              <li>
-                Refactored monolithic <code>moteus_system.cpp</code> (1,245 LOC) and <code>joy_stick_controller2.cpp</code> (1,106 LOC) into responsibility layers keeping every C++ unit <strong>≤ 700 LOC</strong> (max 650 lines); <strong>7 / 7 packages</strong> build cleanly in <code>arm6-build:humble</code> container in <strong>26.1 s</strong> (<code>110 MB</code> vs. <code>&lt; 200 MB</code> budget).
-              </li>
-              <li>
-                <strong>5 host behavioral CI stages passing</strong> with zero ROS 2/pip host installs (<strong>10 Python <code>unittest</code> cases</strong> verifying startup abort safety + <strong>4 standalone C++ binaries</strong> testing CAN-FD deadlines, <code>MoteusJointSystem</code> lifecycle cleanup, and TCP IK/parameter guards).
-              </li>
+            <ul class="tag-row mono" aria-label="Technologies used in arm6-stack">
+              <li>ROS 2 Humble</li>
+              <li>C++ / Python</li>
+              <li>SocketCAN CAN-FD</li>
+              <li>ros2_control / MoveIt</li>
+              <li>MIT</li>
             </ul>
 
-            <p class="scope-note">
-              <span class="scope-label mono">VERIFICATION SCOPE</span>
-              Verified via 5 stubbed host behavioral stages in GitHub Actions CI and offline ROS 2 Humble container compilation (7/7 packages); no physical 6-axis arm, live CAN-FD bus, or Pinocchio runtime HIL claimed. Third-party mjbots::moteus headers stay Apache-2.0.
+            <p class="project-summary">
+              Unified host-side control stack for a 6-DOF robotic arm plus gripper across 7 ROS 2 packages — contrasting gen-1 11-bit USB2CAN addressing and gen-2 29-bit multiplexed CAN-FD over the vendored third-party Apache-2.0 <code>mjbots::moteus</code> API.
             </p>
 
-            <div class="project-links">
-              <a
-                class="card-link card-link-primary"
-                href="https://github.com/zijueyi1/arm6-stack"
-                target="_blank"
-                rel="noopener noreferrer"
-              >View Source on GitHub <span aria-hidden="true">↗</span></a>
-              <a
-                class="card-link"
-                href="https://github.com/zijueyi1/arm6-stack/blob/main/docs/BUILD-NOTES.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Read Build Notes &amp; Layering <span aria-hidden="true">↗</span></a>
+            <div class="kpi-strip mono">
+              <div class="kpi-box">
+                <span class="kpi-val">7 / 7 Pkgs</span>
+                <span class="kpi-lbl">Humble build in 26.1 s</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">5 Stages</span>
+                <span class="kpi-lbl">Zero-ROS host CI</span>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-val">50→250 ms</span>
+                <span class="kpi-lbl">Ordered fault guard</span>
+              </div>
             </div>
+
+            <p class="scope-strip">
+              <strong>Scope</strong>
+              Verified via 5 stubbed host behavioral CI stages and offline ROS 2 Humble container builds (7/7 packages); no physical 6-DOF arm, live CAN-FD bus, or Pinocchio runtime HIL claimed. Third-party <code>mjbots::moteus</code> headers remain Apache-2.0.
+            </p>
+
+            <div class="card-footer-actions">
+              <button class="btn btn-primary btn-xs" type="button" data-open-drawer="arm6-stack">
+                Inspect Case Study <span class="arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="card-ext-links">
+                <a class="inline-link" href="https://github.com/zijueyi1/arm6-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="inline-link" href="https://github.com/zijueyi1/arm6-stack/blob/main/docs/BUILD-NOTES.md" target="_blank" rel="noopener noreferrer">Build Notes ↗</a>
+              </div>
+            </div>
+
+            <template class="project-details-template">
+              <ul>
+                <li>Implemented synchronous <strong><code>CanFdTransport</code></strong> directly over raw Linux SocketCAN (<code>BlockingCycle</code> with bounded <code>ppoll</code> and rate-limited <code>CAN_ERR_FLAG</code> counting), keeping <code>transport/</code> strictly ROS-header-free (<code>tools/check_transport.sh</code>).</li>
+                <li>Engineered an <strong>ordered fault &amp; staleness timeline</strong> (<code>50 ms</code> read timeout → <code>100 ms</code> Moteus watchdog → <code>200 ms</code> stale threshold → <code>250 ms</code> 5-poll loss limit) so joints enter safe state before poll-loss escalation.</li>
+                <li>Refactored monolithic <code>moteus_system.cpp</code> (1,245 LOC) and <code>joy_stick_controller2.cpp</code> (1,106 LOC) into responsibility layers keeping every C++ unit <strong>≤ 700 LOC</strong> (max 650 lines); <strong>7 / 7 packages</strong> build cleanly in <code>arm6-build:humble</code> container in <strong>26.1 s</strong> (<code>110 MB</code> vs. <code>&lt; 200 MB</code> budget).</li>
+                <li><strong>5 host behavioral CI stages passing</strong> with zero ROS 2/pip host installs (<strong>10 Python <code>unittest</code> cases</strong> verifying startup abort safety + <strong>4 standalone C++ binaries</strong> testing CAN-FD deadlines, <code>MoteusJointSystem</code> lifecycle cleanup, and TCP IK/parameter guards).</li>
+              </ul>
+            </template>
           </article>
         </div>
 
-        <!-- Additional Engineering Work Strip -->
-        <aside class="pipeline-panel" aria-labelledby="pipeline-title">
-          <div class="pipeline-header">
-            <h3 class="pipeline-title" id="pipeline-title">Additional Engineering Work</h3>
-            <span class="pipeline-badge mono">Available to Discuss / Publishing Soon</span>
+        <!-- Additional Pipeline Note -->
+        <aside class="pipeline-bar reveal" aria-label="Additional engineering work available to discuss">
+          <div class="pipeline-left">
+            <span class="pipeline-tag mono">In Pipeline · Available to Discuss</span>
+            <span class="pipeline-item">STM32H7 Oscilloscope DMA / D-Cache Coherency</span>
           </div>
-          <ul class="pipeline-list">
-            <li>
-              <span class="pipeline-index mono">01</span>
-              <span>STM32H7 Oscilloscope DMA/D-Cache Coherency <span class="pipeline-meta mono">(STM32H7, DMA / Cache Maintenance)</span></span>
-            </li>
-          </ul>
+          <span class="pipeline-meta mono">STM32H7 · DMA · Cache Maintenance</span>
         </aside>
       </div>
     </section>
 
-    <!-- Section 3: Capabilities -->
-    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+    <!-- Section 3: Obsidian Studio Contrast Band — Engineering Standards -->
+    <section class="studio-dark" id="standards" aria-labelledby="standards-title">
       <div class="container">
-        <div class="section-header">
-          <p class="section-kicker mono">02 // ENGAGEMENT SCOPE</p>
-          <h2 class="section-title" id="capabilities-title">Capabilities</h2>
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-kicker mono">02 // ENGINEERING DISCIPLINE</p>
+            <h2 class="section-title" id="standards-title">
+              How firmware stays <span class="paren-motif"><span class="paren">(</span>reliable<span class="paren">)</span></span>
+            </h2>
+          </div>
+          <p class="section-intro">
+            Clean firmware is not an aesthetic afterthought — it is a measurable engineering discipline built on compiler evidence, host-side fault injection, and unambiguous hardware boundaries.
+          </p>
         </div>
 
-        <div class="capabilities-grid">
+        <div class="pillars-grid reveal">
+          <article class="pillar-cell">
+            <span class="pillar-num mono">01</span>
+            <h3>Measured, Not Guessed</h3>
+            <p>
+              Every structural refactor is paired with linker <code>.map</code> ledgers, flash/RAM slot tracking, deterministic trade-off logs, and SHA-256 reproducible build checks.
+            </p>
+          </article>
+
+          <article class="pillar-cell">
+            <span class="pillar-num mono">02</span>
+            <h3>Host-Testable by Design</h3>
+            <p>
+              Pure protocol parsers, state machines, hysteresis filters, and control policies are decoupled from vendor HALs so they run under ASan, UBSan, and fuzz harnesses in seconds before touching silicon.
+            </p>
+          </article>
+
+          <article class="pillar-cell">
+            <span class="pillar-num mono">03</span>
+            <h3>Transparent Scope Boundaries</h3>
+            <p>
+              Host behavioral verification and cross-compilation are explicitly separated from physical board HIL testing — so your hardware team never inherits silent or unverified assumptions.
+            </p>
+          </article>
+        </div>
+
+        <div class="boundary-plate reveal" aria-label="Verification boundary contract">
+          <div class="boundary-col boundary-col--verified">
+            <h4 class="mono">● Verified in Public CI (Host &amp; Cross-Build)</h4>
+            <ul>
+              <li>ASan / UBSan behavioral suites, fuzz runs, CTest protocol races, and static include audits running on every push.</li>
+              <li>Offline &amp; CI cross-builds across ESP32-S3, WROOM-32, ARM Cortex-M4, STM32F411 dual-image ELF, and ROS 2 Humble containers.</li>
+              <li>Headless SDL2 LVGL framebuffers and loopback <code>ffplay</code> H.264 stream decoding without vendor SDK lock-in.</li>
+            </ul>
+          </div>
+          <div class="boundary-col boundary-col--hil">
+            <h4 class="mono">◌ Hardware-in-the-Loop (Customer Target Scope)</h4>
+            <ul>
+              <li>Physical board bring-up, RF/BLE radio tuning, analog shunt calibration, and real actuator CAN-FD bus timing require target hardware or remote lab access.</li>
+              <li>Every engagement defines clear host-verified milestones upfront alongside an explicit on-target HIL validation checklist for your hardware bench.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Capabilities & Desensitized Background -->
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div>
+            <p class="section-kicker mono">03 // ENGAGEMENT SCOPE</p>
+            <h2 class="section-title" id="capabilities-title">
+              Core <span class="paren-motif"><span class="paren">(</span>capabilities<span class="paren">)</span></span>
+            </h2>
+          </div>
+          <p class="section-intro">
+            Focused embedded engineering across bare-metal MCUs, RTOS, Embedded Linux, automotive middleware patterns, and disciplined AI-augmented verification workflows.
+          </p>
+        </div>
+
+        <div class="capabilities-grid reveal">
           <article class="capability-card">
             <p class="capability-index mono">CAP-01</p>
             <h3>MCU &amp; RTOS Firmware (C / C++17)</h3>
             <p>
-              Layered architecture refactoring, FreeRTOS task/synchronization design, deterministic state machines, flash/RAM budgeting, and bring-up on ESP32 and STM32.
+              Layered architecture refactoring, FreeRTOS task and synchronization design, deterministic state machines, flash/RAM budgeting, bootloader partitioning, and bring-up on ESP32 and STM32.
             </p>
+            <div class="capability-tags mono">
+              <span>ESP32 / STM32</span>
+              <span>FreeRTOS</span>
+              <span>Ymodem Boot</span>
+              <span>.map Audits</span>
+            </div>
           </article>
 
           <article class="capability-card">
             <p class="capability-index mono">CAP-02</p>
             <h3>IoT Connectivity &amp; Industrial Protocols</h3>
             <p>
-              BLE GATT transport abstraction, MQTT + Home Assistant discovery, CAN / CAN-FD bridges, UART/SPI/I2C drivers, and resilient local HTTP/WebSocket control interfaces.
+              BLE GATT transport abstraction, MQTT + Home Assistant discovery, SocketCAN / CAN-FD bridges, UART/SPI/I2C drivers, RTSP/RTP packetizers, and resilient local HTTP/WebSocket control planes.
             </p>
+            <div class="capability-tags mono">
+              <span>BLE GATT</span>
+              <span>MQTT / HA</span>
+              <span>SocketCAN / CAN-FD</span>
+              <span>RTSP / RTP</span>
+            </div>
           </article>
 
           <article class="capability-card">
             <p class="capability-index mono">CAP-03</p>
             <h3>Embedded GUI &amp; Host Simulation (LVGL)</h3>
             <p>
-              Modular LVGL navigation kernels, resolution-independent transitions, zero-allocator payload routing, and headless SDL2 simulators for rapid desktop iteration.
+              Modular LVGL navigation kernels, resolution-independent transitions, zero-allocator payload routing, and headless SDL2 simulators for rapid, deterministic desktop iteration.
             </p>
+            <div class="capability-tags mono">
+              <span>LVGL 8.3 / 9.2</span>
+              <span>Zero-Alloc Routes</span>
+              <span>Headless SDL2</span>
+            </div>
           </article>
 
           <article class="capability-card">
             <p class="capability-index mono">CAP-04</p>
-            <h3>Embedded Linux, Automotive &amp; Verification</h3>
+            <h3>Embedded Linux, AUTOSAR &amp; Verification</h3>
             <p>
-              Linux device drivers, device-tree integration, AUTOSAR-aligned modular design, ASan/UBSan host behavioral test harnesses, CI cross-builds, and Python/Bash test automation.
+              Linux device drivers, device-tree integration, ROS 2 <code>ros2_control</code> stacks, AUTOSAR CP-aligned modular layering, ASan/UBSan host behavioral harnesses, and reproducible CI cross-builds.
             </p>
+            <div class="capability-tags mono">
+              <span>Linux Drivers</span>
+              <span>ROS 2 Humble</span>
+              <span>AUTOSAR CP Patterns</span>
+              <span>ASan / UBSan CI</span>
+            </div>
+          </article>
+
+          <article class="capability-card capability-card--wide">
+            <div>
+              <p class="capability-index mono">CAP-05 // EDGE AI &amp; ENGINEERING WORKFLOWS</p>
+              <h3>Edge AI Integration &amp; Engineering AI Workflows</h3>
+              <p>
+                Integrating deterministic edge inference pipelines on resource-constrained Linux and MCU targets alongside structured AI-assisted firmware engineering workflows — accelerating static boundary audits, host test harness coverage, and reproducible CI validation while keeping every line compiler-checked, sanitizer-verified, and human-reviewed.
+              </p>
+            </div>
+            <div class="capability-tags mono">
+              <span>Edge Inference Pipelines</span>
+              <span>Host Harness Automation</span>
+              <span>Static Audit Tooling</span>
+              <span>CI Verification Gates</span>
+            </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 4: Engineering Principles & Background -->
-    <section class="section" id="background" aria-labelledby="background-title">
-      <div class="container">
-        <div class="section-header">
-          <p class="section-kicker mono">03 // ENGINEERING DISCIPLINE</p>
-          <h2 class="section-title" id="background-title">Engineering Principles &amp; Background</h2>
-        </div>
-
-        <div class="principles-subsection">
-          <h3 class="subsection-title">How I Work</h3>
-          <div class="pillars-grid">
-            <article class="pillar-card">
-              <span class="pillar-num mono">01</span>
-              <h4>Measured, Not Guessed</h4>
-              <p>
-                Every structural refactor is paired with compiler/linker size tracking, clear trade-off logs, and reproducible build scripts.
-              </p>
-            </article>
-
-            <article class="pillar-card">
-              <span class="pillar-num mono">02</span>
-              <h4>Host-Testable by Design</h4>
-              <p>
-                Pure protocol, state-machine, and policy code is decoupled from vendor HALs so it runs under ASan/UBSan in seconds before touching hardware.
-              </p>
-            </article>
-
-            <article class="pillar-card">
-              <span class="pillar-num mono">03</span>
-              <h4>Transparent Scope Boundaries</h4>
-              <p>
-                I explicitly separate host-verified and cross-compiled claims from on-target hardware validation so your team never inherits hidden assumptions.
-              </p>
-            </article>
+        <!-- Background Subsection -->
+        <div class="background-block reveal" id="background">
+          <div class="section-header-row">
+            <div>
+              <p class="section-kicker mono">04 // BACKGROUND</p>
+              <h2 class="section-title">Experience &amp; Education</h2>
+            </div>
           </div>
-        </div>
 
-        <div class="background-subsection">
-          <h3 class="subsection-title">Background</h3>
-          <ol class="timeline">
-            <li class="timeline-item">
-              <div class="timeline-meta mono">February 2026 – October 2026</div>
-              <div class="timeline-content">
-                <h4>Automotive Embedded Software Intern</h4>
+          <ol class="timeline-ledger">
+            <li class="timeline-row">
+              <div class="timeline-period mono">February 2026 – October 2026</div>
+              <div class="timeline-body">
+                <h3>Automotive Embedded Software Intern</h3>
                 <p class="timeline-org">Automotive Technology Company (NDA)</p>
                 <p class="timeline-desc">
-                  Developed automotive embedded middleware in C (multicore communication, fault management, RTOS integration), performed memory and system-level root-cause debugging, and built Python/Bash validation tooling.
+                  Developed automotive embedded middleware in C covering multicore communication, fault management, and RTOS integration; performed memory and system-level root-cause debugging and built Python/Bash validation tooling.
                 </p>
               </div>
             </li>
 
-            <li class="timeline-item">
-              <div class="timeline-meta mono">2024 – 2027 (Expected)</div>
-              <div class="timeline-content">
-                <h4>M.Eng. in Vehicle Engineering</h4>
+            <li class="timeline-row">
+              <div class="timeline-period mono">2024 – 2027 (Expected)</div>
+              <div class="timeline-body">
+                <h3>M.Eng. in Vehicle Engineering</h3>
                 <p class="timeline-org">Wuhan University of Technology</p>
               </div>
             </li>
 
-            <li class="timeline-item">
-              <div class="timeline-meta mono">2020 – 2024</div>
-              <div class="timeline-content">
-                <h4>B.Eng. in Vehicle Engineering</h4>
+            <li class="timeline-row">
+              <div class="timeline-period mono">2020 – 2024</div>
+              <div class="timeline-body">
+                <h3>B.Eng. in Vehicle Engineering</h3>
                 <p class="timeline-org">Zhejiang University of Technology</p>
               </div>
             </li>
@@ -1154,67 +1475,125 @@
       </div>
     </section>
 
-    <!-- Section 5: Contact & Upwork CTA -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact-card">
-          <p class="section-kicker mono">04 // START A CONVERSATION</p>
-          <h2 class="contact-title" id="contact-title">Have a firmware challenge or refactoring project?</h2>
-          <p class="contact-body">
-            Share your target MCU/SoC, toolchain, and what needs to work reliably. I respond quickly with clear technical questions and a realistic milestone plan.
-          </p>
+    <!-- Section 5: Monumental Centered Contact CTA -->
+    <section class="closing-cta" id="contact" aria-labelledby="contact-title">
+      <div class="container reveal">
+        <p class="section-kicker mono">05 // START A CONVERSATION</p>
+        <h2 class="closing-headline" id="contact-title">
+          Have a firmware challenge? Let's make it <span class="paren-motif"><span class="paren">(</span>verified<span class="paren">)</span></span>
+        </h2>
+        <p class="closing-sub">
+          Share your target MCU or SoC, toolchain, and what needs to work reliably. I respond quickly with clear technical questions, explicit verification boundaries, and a realistic milestone plan.
+        </p>
 
-          <div class="contact-actions">
-            <a
-              class="btn btn-primary"
-              href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
-              target="_blank"
-              rel="noopener noreferrer"
-            >Message Me on Upwork <span aria-hidden="true">↗</span></a>
+        <div class="closing-actions">
+          <a
+            class="btn btn-primary"
+            href="https://www.upwork.com/freelancers/~014cf8c6523558d6de"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Message Me on Upwork <span class="arrow" aria-hidden="true">→</span></a>
 
-            <div class="btn-group">
-              <a
-                class="btn btn-secondary"
-                href="mailto:evan.xuyi1@gmail.com"
-              >Email evan.xuyi1@gmail.com</a>
-              <button
-                class="btn btn-ghost mono"
-                type="button"
-                data-copy-email="evan.xuyi1@gmail.com"
-                aria-label="Copy email address evan.xuyi1@gmail.com"
-              >Copy</button>
-            </div>
+          <a
+            class="btn btn-secondary"
+            href="mailto:evan.xuyi1@gmail.com"
+          >Email evan.xuyi1@gmail.com</a>
 
-            <a
-              class="btn btn-ghost"
-              href="https://github.com/zijueyi1"
-              target="_blank"
-              rel="noopener noreferrer"
-            >GitHub @zijueyi1 <span aria-hidden="true">↗</span></a>
-          </div>
+          <button
+            class="btn btn-ghost mono"
+            type="button"
+            data-copy-email="evan.xuyi1@gmail.com"
+            aria-label="Copy email address evan.xuyi1@gmail.com"
+          >Copy Email</button>
+        </div>
+
+        <div class="closing-meta mono">
+          <a class="inline-link" href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">GitHub @zijueyi1 ↗</a>
+          <span aria-hidden="true">·</span>
+          <span>Host-Tested · Reproducible CI · Transparent HIL Boundaries</span>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Pure Black Monumental Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner mono">
-      <p>© 2026 Evan Yi · Built as a static site on GitHub Pages · No trackers, no cookies.</p>
-      <a class="footer-top-link" href="#top">Back to top ↑</a>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-wordmark">Evan Yi</p>
+          <p class="footer-tagline mono">Embedded Systems &amp; Edge AI Software Engineer · zijueyi1</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#projects">Projects</a>
+          <a href="#standards">Standards</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#background">Background</a>
+          <a href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.upwork.com/freelancers/~014cf8c6523558d6de" target="_blank" rel="noopener noreferrer">Upwork ↗</a>
+          <a href="mailto:evan.xuyi1@gmail.com">Email</a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom mono">
+        <span>© 2026 Evan Yi · Pure static HTML/CSS/JS on GitHub Pages · No trackers, no cookies.</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <!-- Minimal accessible lightbox for full-resolution pixel inspection -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+  <!-- Interactive Case Study Detail Drawer -->
+  <div class="drawer" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div class="drawer-header-meta mono">
+          <span class="card-index" id="drawer-index">01</span>
+          <span id="drawer-category">MCU &amp; Firmware</span>
+        </div>
+        <div class="drawer-nav-btns mono">
+          <button class="drawer-icon-btn" type="button" id="drawer-prev" aria-label="Previous project">← Prev</button>
+          <button class="drawer-icon-btn" type="button" id="drawer-next" aria-label="Next project">Next →</button>
+          <button class="drawer-icon-btn" type="button" data-drawer-close aria-label="Close case study drawer">ESC ×</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="drawer-body">
+        <div class="drawer-title-row">
+          <h2 class="drawer-title mono" id="drawer-title">Project</h2>
+          <div id="drawer-ci-slot"></div>
+        </div>
+        <p class="drawer-tagline" id="drawer-tagline"></p>
+        <ul class="tag-row mono" id="drawer-tags"></ul>
+        <div class="drawer-media-box" id="drawer-media-box">
+          <div id="drawer-media-slot"></div>
+          <div class="drawer-media-caption mono">
+            <span id="drawer-media-caption"></span>
+            <button class="drawer-icon-btn" type="button" id="drawer-zoom-btn">Full Screen ⤢</button>
+          </div>
+        </div>
+        <p class="project-summary" id="drawer-summary"></p>
+        <h3 class="drawer-section-label mono">Measured Engineering Facts</h3>
+        <ul class="drawer-facts" id="drawer-facts"></ul>
+        <div class="drawer-scope" id="drawer-scope"></div>
+        <div class="drawer-actions" id="drawer-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Resolution Lightbox (Images & Enlarged Architecture Diagrams) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-backdrop" data-lightbox-close></div>
     <div class="lightbox-dialog">
       <div class="lightbox-bar mono">
-        <span id="lightbox-title">Image preview</span>
-        <button class="lightbox-close mono" type="button" data-lightbox-close aria-label="Close image preview">ESC / Close ×</button>
+        <span id="lightbox-title">Visual preview</span>
+        <button class="lightbox-close mono" type="button" data-lightbox-close aria-label="Close full-size preview">ESC / Close ×</button>
       </div>
-      <img class="lightbox-img" id="lightbox-img" alt="">
+      <div class="lightbox-stage" id="lightbox-stage"></div>
     </div>
   </div>
+
+  <!-- Subtle Floating Monochrome Toast -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js" defer></script>
 </body>
