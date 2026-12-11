@@ -57,11 +57,20 @@
 
       let copied = false;
       if (navigator.clipboard && window.isSecureContext) {
+        let clipTimeoutId = null;
         try {
-          await navigator.clipboard.writeText(email);
-          copied = true;
+          const writePromise = Promise.resolve(navigator.clipboard.writeText(email)).then(
+            () => true,
+            () => false
+          );
+          const timeoutPromise = new Promise((resolve) => {
+            clipTimeoutId = window.setTimeout(() => resolve(false), 250);
+          });
+          copied = await Promise.race([writePromise, timeoutPromise]);
         } catch {
           copied = false;
+        } finally {
+          if (clipTimeoutId !== null) window.clearTimeout(clipTimeoutId);
         }
       }
 
