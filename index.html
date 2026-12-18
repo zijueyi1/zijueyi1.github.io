@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" data-wallpaper="meadow">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evan Yi — Embedded &amp; Video Systems Engineer // Desktop OS</title>
-  <meta name="description" content="Evan Yi — Embedded, RTOS, Video/RTSP, Linux, Robotics, and Local AI Systems Engineer. Interactive Desktop OS portfolio featuring 6 verified MIT/Apache-2.0 repositories, LocalAlly on-device Mac translator, and passing GitHub Actions CI.">
+  <title>Evan Yi — Embedded &amp; Video Systems Engineer</title>
+  <meta name="description" content="Evan Yi — Embedded, RTOS, Video/RTSP, Linux, Robotics, and On-Device AI Systems Engineer. Interactive Liquid Glass Desktop OS portfolio featuring 6 CI-verified MIT/Apache-2.0 repositories, LocalAlly on-device Mac translator, and 3 Batch-4 archive repos.">
   <meta name="author" content="Evan Yi">
   <meta name="theme-color" content="#1A72C6">
   <link rel="canonical" href="https://zijueyi1.github.io/">
@@ -14,131 +14,244 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://zijueyi1.github.io/">
   <meta property="og:title" content="Evan Yi — Embedded &amp; Video Systems Engineer">
-  <meta property="og:description" content="An embedded &amp; video systems engineer building reliable software from metal to cloud. 6 verified MIT/Apache-2.0 repositories + LocalAlly on-device Mac translator.">
+  <meta property="og:description" content="Embedded C/C++, RTOS, RTSP/H.264, ROS 2 CAN-FD, and On-Device AI systems built to be measured, tested, and verified.">
   <meta property="og:image" content="https://zijueyi1.github.io/assets/wallpaper-meadow.jpg">
-  <meta property="og:image:width" content="1344">
-  <meta property="og:image:height" content="756">
-  <meta property="og:image:alt" content="Evan Yi Desktop OS engineering portfolio">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Evan Yi Liquid Glass Desktop OS engineering portfolio">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Evan Yi — Embedded &amp; Video Systems Engineer">
-  <meta name="twitter:description" content="Embedded C/C++, RTOS, RTSP/H.264, ROS 2, and Local AI systems built to be measured, tested, and verified.">
+  <meta name="twitter:description" content="6 verified MIT/Apache-2.0 repositories, LocalAlly on-device Mac translator, and passing GitHub Actions CI.">
   <meta name="twitter:image" content="https://zijueyi1.github.io/assets/wallpaper-meadow.jpg">
 
-  <!-- Open Typography with Crisp System Fallbacks -->
+  <!-- Open Geometric Grotesque & Monospace Typography with System Fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#window-workspace">Skip to workspace</a>
 
+  <!-- ======================================================================
+       Shared SVG 3D Liquid Glass Gradients (Theme-Adaptive via CSS vars)
+       ====================================================================== -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="glass-back" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--ico-back-1)"/>
+        <stop offset="100%" stop-color="var(--ico-back-2)"/>
+      </linearGradient>
+      <linearGradient id="glass-front" x1="15%" y1="0%" x2="85%" y2="100%">
+        <stop offset="0%" stop-color="var(--ico-front-1)"/>
+        <stop offset="48%" stop-color="var(--ico-front-2)"/>
+        <stop offset="100%" stop-color="var(--ico-front-3)"/>
+      </linearGradient>
+      <linearGradient id="glass-shine" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
+        <stop offset="55%" stop-color="rgba(255,255,255,0.12)"/>
+        <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      </linearGradient>
+      <linearGradient id="glass-paper" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="rgba(255,255,255,0.96)"/>
+        <stop offset="100%" stop-color="rgba(226,245,255,0.78)"/>
+      </linearGradient>
+      <filter id="glass-drop" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="6" stdDeviation="4.5" flood-color="rgba(0,0,0,0.28)"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       CRT Scanline Boot Preloader (~600ms, click/key skippable, reduced-motion safe)
+       ====================================================================== -->
+  <div class="crt-preloader" id="crt-preloader" role="presentation" aria-hidden="true">
+    <div class="crt-scanline" id="crt-scanline"></div>
+  </div>
+
+  <!-- Diagonal Dither-Block Theme Transition Overlay -->
+  <canvas class="dither-wipe-canvas" id="dither-wipe-canvas" aria-hidden="true"></canvas>
+
+  <!-- ======================================================================
+       Desktop OS Shell
+       ====================================================================== -->
   <div class="os-desktop" id="os-desktop">
-    <!-- ====================================================================
-         Original Landscape Wallpaper Layer (Switchable in Start Menu)
-         ==================================================================== -->
+
+    <!-- Wallpaper & Cobalt Blueprint Backdrop Layer -->
     <div class="wallpaper-layer" aria-hidden="true">
-      <img
-        class="wallpaper-img is-active"
-        id="wp-meadow"
-        src="assets/wallpaper-meadow.jpg"
-        width="1344"
-        height="756"
-        alt=""
-        decoding="async"
-      >
-      <img
-        class="wallpaper-img"
-        id="wp-coast"
-        src="assets/wallpaper-coast.jpg"
-        width="1344"
-        height="756"
-        alt=""
-        decoding="async"
-      >
+      <img class="wallpaper-img is-active" id="wp-meadow" src="assets/wallpaper-meadow.jpg" width="1600" height="900" alt="" decoding="async">
+      <img class="wallpaper-img" id="wp-dark-botanical" src="assets/wallpaper-dark-botanical.jpg" width="1600" height="900" alt="" decoding="async">
+      <img class="wallpaper-img" id="wp-coast" src="assets/wallpaper-coast.jpg" width="1600" height="900" alt="" decoding="async">
+      <img class="wallpaper-img" id="wp-alpine-dusk" src="assets/wallpaper-alpine-dusk.jpg" width="1600" height="900" alt="" decoding="async">
+      <div class="blueprint-grid-layer"></div>
       <div class="wallpaper-scrim"></div>
     </div>
 
     <!-- ====================================================================
-         7 Glassmorphic Desktop Icons (Left Column)
+         Mobile Top Announcement & Header Bar (Visible <= 768px)
+         ==================================================================== -->
+    <div class="mobile-chrome" id="mobile-chrome">
+      <div class="mobile-announce">
+        <span>AVAILABLE 30+ HRS/WK · 9/9 CI PASSING</span>
+        <button class="mobile-announce-cta" type="button" data-open-app="contact">CONTACT</button>
+      </div>
+      <header class="mobile-topbar">
+        <button class="mobile-brand" type="button" data-open-app="home" aria-label="Return to Home">
+          <svg class="px-asterisk" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <g fill="currentColor">
+              <rect x="11" y="2" width="2" height="4"/><rect x="11" y="18" width="2" height="4"/>
+              <rect x="2" y="11" width="4" height="2"/><rect x="18" y="11" width="4" height="2"/>
+              <rect x="4.5" y="4.5" width="2.5" height="2.5"/><rect x="17" y="4.5" width="2.5" height="2.5"/>
+              <rect x="4.5" y="17" width="2.5" height="2.5"/><rect x="17" y="17" width="2.5" height="2.5"/>
+              <rect x="8" y="8" width="2" height="2"/><rect x="14" y="8" width="2" height="2"/>
+              <rect x="8" y="14" width="2" height="2"/><rect x="14" y="14" width="2" height="2"/>
+              <rect x="11" y="11" width="2" height="2"/>
+            </g>
+          </svg>
+          <span class="mobile-brand-name">EVAN YI</span>
+        </button>
+        <div class="mobile-topbar-actions">
+          <span class="mobile-active-view mono" id="mobile-active-view">HOME</span>
+          <button class="mobile-menu-trigger" id="mobile-menu-trigger" type="button" aria-expanded="false" aria-controls="mobile-menu-sheet" aria-label="Open application menu">
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="5" height="5" fill="currentColor"/>
+              <rect x="9" y="2" width="5" height="5" fill="currentColor"/>
+              <rect x="2" y="9" width="5" height="5" fill="currentColor"/>
+              <rect x="9" y="9" width="5" height="5" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- ====================================================================
+         Left 2-Column Floating 3D Translucent Frosted Glass Desktop Icons
          ==================================================================== -->
     <nav class="desktop-icons" aria-label="Desktop applications">
+      <!-- 1. Home -->
       <button class="desktop-icon is-open is-active" type="button" data-open-app="home" aria-label="Open Home window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <path d="M5 17.5L18 7L31 17.5V29.5C31 30.6 30.1 31.5 29 31.5H7C5.9 31.5 5 30.6 5 29.5V17.5Z" fill="#E0F7FF" fill-opacity="0.92" stroke="#083B66" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M14 31.5V21.5H22V31.5" fill="#7DD3FC" stroke="#083B66" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="24.5" cy="12.5" r="3" fill="#D4FF00" stroke="#083B66" stroke-width="1.5"/>
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M8 17C8 13.7 10.7 11 14 11H26.5C28.4 11 30.2 11.9 31.3 13.4L33.8 16.8C34.4 17.6 35.3 18 36.2 18H50C53.3 18 56 20.7 56 24V47C56 50.3 53.3 53 50 53H14C10.7 53 8 50.3 8 47V17Z" fill="url(#glass-back)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <rect x="14" y="19" width="36" height="22" rx="4" fill="url(#glass-paper)" fill-opacity="0.72"/>
+            <path d="M7 26C7 22.7 9.7 20 13 20H51C54.3 20 57 22.7 57 26L55.2 47.6C54.9 50.7 52.3 53 49.2 53H14.8C11.7 53 9.1 50.7 8.8 47.6L7 26Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M10 23.5H54C54 23.5 52.5 31 32 31C11.5 31 10 23.5 10 23.5Z" fill="url(#glass-shine)"/>
           </svg>
         </span>
         <span class="desktop-icon-label">Home</span>
       </button>
 
-      <button class="desktop-icon" type="button" data-open-app="projects" aria-label="Open Projects window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <path d="M4.5 11.5C4.5 9.8 5.8 8.5 7.5 8.5H14.5L17.5 11.5H28.5C30.2 11.5 31.5 12.8 31.5 14.5V27.5C31.5 29.2 30.2 30.5 28.5 30.5H7.5C5.8 30.5 4.5 29.2 4.5 27.5V11.5Z" fill="#BAE6FD" stroke="#083B66" stroke-width="1.8"/>
-            <rect x="8.5" y="15.5" width="19" height="11" rx="2" fill="#FFFFFF" fill-opacity="0.92" stroke="#083B66" stroke-width="1.4"/>
-            <path d="M12 21L15 18.5L12 23.5M18 23.5H24" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- 2. Work -->
+      <button class="desktop-icon" type="button" data-open-app="work" aria-label="Open Work window">
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M8 18C8 14.7 10.7 12 14 12H26L30.5 17H50C53.3 17 56 19.7 56 23V47C56 50.3 53.3 53 50 53H14C10.7 53 8 50.3 8 47V18Z" fill="url(#glass-back)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <rect x="15" y="10" width="22" height="24" rx="3" transform="rotate(-7 15 10)" fill="url(#glass-paper)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+            <rect x="27" y="11" width="21" height="22" rx="3" transform="rotate(6 27 11)" fill="var(--ico-accent)" fill-opacity="0.88" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+            <path d="M7 27C7 23.7 9.7 21 13 21H51C54.3 21 57 23.7 57 27L55.2 47.6C54.9 50.7 52.3 53 49.2 53H14.8C11.7 53 9.1 50.7 8.8 47.6L7 27Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M10 24.5H54C54 24.5 52 32 32 32C12 32 10 24.5 10 24.5Z" fill="url(#glass-shine)"/>
           </svg>
         </span>
-        <span class="desktop-icon-label">Projects</span>
+        <span class="desktop-icon-label">Work</span>
       </button>
 
-      <button class="desktop-icon" type="button" data-open-app="localally" aria-label="Open LocalAlly window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <rect x="5" y="5" width="26" height="26" rx="8" fill="#0F172A" stroke="#D4FF00" stroke-width="1.8"/>
-            <path d="M10.5 18V18.01M14.5 13V23M18.5 10V26M22.5 14V22M26.5 17V19" stroke="#D4FF00" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="desktop-icon-label">LocalAlly</span>
-      </button>
-
+      <!-- 3. About -->
       <button class="desktop-icon" type="button" data-open-app="about" aria-label="Open About window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <rect x="6" y="5.5" width="24" height="25" rx="4" fill="#E0F2FE" stroke="#083B66" stroke-width="1.8"/>
-            <rect x="10" y="9.5" width="16" height="7" rx="2" fill="#3532D6"/>
-            <circle cx="14.5" cy="13" r="1.8" fill="#D4FF00"/>
-            <path d="M18.5 13H23.5" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M10.5 21H25.5M10.5 25H21" stroke="#083B66" stroke-width="1.8" stroke-linecap="round"/>
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M8 17C8 13.7 10.7 11 14 11H26.5L31.5 17H50C53.3 17 56 19.7 56 23V47C56 50.3 53.3 53 50 53H14C10.7 53 8 50.3 8 47V17Z" fill="url(#glass-back)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M7 25C7 21.7 9.7 19 13 19H51C54.3 19 57 21.7 57 25L55.2 47.6C54.9 50.7 52.3 53 49.2 53H14.8C11.7 53 9.1 50.7 8.8 47.6L7 25Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <circle cx="32" cy="31" r="5.5" fill="rgba(255,255,255,0.82)"/>
+            <path d="M22.5 45.5C23.6 40.5 27.4 38 32 38C36.6 38 40.4 40.5 41.5 45.5" stroke="rgba(255,255,255,0.88)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M10 22.5H54C54 22.5 52 29.5 32 29.5C12 29.5 10 22.5 10 22.5Z" fill="url(#glass-shine)"/>
           </svg>
         </span>
         <span class="desktop-icon-label">About</span>
       </button>
 
+      <!-- 4. Stack (Lab Standup 4.0) -->
       <button class="desktop-icon" type="button" data-open-app="stack" aria-label="Open Stack window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <rect x="10" y="10" width="16" height="16" rx="3" fill="#FFFFFF" stroke="#083B66" stroke-width="1.8"/>
-            <rect x="14" y="14" width="8" height="8" rx="1.5" fill="#0EA5E9"/>
-            <path d="M14 5.5V10M22 5.5V10M14 26V30.5M22 26V30.5M5.5 14H10M5.5 22H10M26 14H30.5M26 22H30.5" stroke="#083B66" stroke-width="1.8" stroke-linecap="round"/>
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M12 20C12 13.4 18.8 9 27.5 9C36.2 9 43 13.4 43 20C43 26.6 36.2 31 27.5 31C24.8 31 22.3 30.5 20.1 29.7L13 33.5L15.4 27.4C13.3 25.4 12 22.9 12 20Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M23 36C23 29.8 29.5 25.5 37.5 25.5C45.5 25.5 52 29.8 52 36C52 38.7 50.8 41.1 48.8 43L51 49L44.2 45.4C42.1 46.1 39.9 46.5 37.5 46.5C29.5 46.5 23 42.2 23 36Z" fill="url(#glass-paper)" fill-opacity="0.88" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <circle cx="22.5" cy="20" r="2.2" fill="rgba(255,255,255,0.92)"/>
+            <circle cx="28" cy="20" r="2.2" fill="rgba(255,255,255,0.92)"/>
+            <circle cx="33.5" cy="20" r="2.2" fill="rgba(255,255,255,0.92)"/>
           </svg>
         </span>
         <span class="desktop-icon-label">Stack</span>
       </button>
 
+      <!-- 5. Proof / CI Ledger -->
+      <button class="desktop-icon" type="button" data-open-app="proof" aria-label="Open Proof and CI Ledger window">
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M8 17C8 13.7 10.7 11 14 11H26.5L31.5 17H50C53.3 17 56 19.7 56 23V47C56 50.3 53.3 53 50 53H14C10.7 53 8 50.3 8 47V17Z" fill="url(#glass-back)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M7 25C7 21.7 9.7 19 13 19H51C54.3 19 57 21.7 57 25L55.2 47.6C54.9 50.7 52.3 53 49.2 53H14.8C11.7 53 9.1 50.7 8.8 47.6L7 25Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M23 36.5L29.5 42.5L42 29.5" stroke="rgba(255,255,255,0.94)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 22.5H54C54 22.5 52 29.5 32 29.5C12 29.5 10 22.5 10 22.5Z" fill="url(#glass-shine)"/>
+          </svg>
+        </span>
+        <span class="desktop-icon-label">CI Proof</span>
+      </button>
+
+      <!-- 6. Contact -->
       <button class="desktop-icon" type="button" data-open-app="contact" aria-label="Open Contact window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <rect x="4.5" y="9" width="27" height="19" rx="4" fill="#F0F9FF" stroke="#083B66" stroke-width="1.8"/>
-            <path d="M6 11L18 20L30 11" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="28" cy="10" r="3.5" fill="#D4FF00" stroke="#083B66" stroke-width="1.4"/>
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M16 26C16 19.4 21.4 14 28 14H44C50.6 14 56 19.4 56 26V44C56 46.8 53.8 49 51 49H16V26Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <rect x="44" y="8" width="4" height="14" rx="2" fill="var(--ico-accent)"/>
+            <rect x="44" y="8" width="11" height="5" rx="2" fill="var(--ico-accent)"/>
+            <rect x="8" y="27" width="28" height="19" rx="3.5" fill="url(#glass-paper)" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/>
+            <path d="M10 29.5L22 38L34 29.5" stroke="var(--ico-back-2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
         <span class="desktop-icon-label">Contact</span>
       </button>
 
+      <!-- 7. Showcase (3D Cylindrical Ring Carousel) -->
+      <button class="desktop-icon" type="button" data-open-app="showcase" aria-label="Open Showcase 3D Gallery window">
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <rect x="11" y="13" width="32" height="40" rx="5" transform="rotate(-10 11 13)" fill="url(#glass-back)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <rect x="21" y="11" width="32" height="40" rx="5" transform="rotate(7 21 11)" fill="url(#glass-paper)" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/>
+            <rect x="16" y="12" width="32" height="40" rx="5" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <circle cx="26" cy="24" r="4" fill="var(--ico-accent)"/>
+            <path d="M19 44L27.5 33.5L34 40L39.5 34.5L45 44H19Z" fill="rgba(255,255,255,0.85)"/>
+            <rect x="18" y="14" width="28" height="11" rx="3" fill="url(#glass-shine)"/>
+          </svg>
+        </span>
+        <span class="desktop-icon-label">Showcase</span>
+      </button>
+
+      <!-- 8. LocalAlly Studio Player -->
+      <button class="desktop-icon" type="button" data-open-app="localally" aria-label="Open LocalAlly Studio window">
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <path d="M23 11L31 19M43 9L34 19" stroke="var(--ico-stroke)" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="8" y="18" width="48" height="35" rx="9" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <rect x="13" y="23" width="29" height="25" rx="5" fill="rgba(12,18,32,0.52)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+            <path d="M19 35.5V35.51M23.5 30V41M28 27V44M32.5 31V40M37 34V37" stroke="#D1FA17" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="48.5" cy="29" r="3" fill="rgba(255,255,255,0.86)"/>
+            <circle cx="48.5" cy="38" r="3" fill="rgba(255,255,255,0.62)"/>
+            <rect x="11" y="20" width="42" height="10" rx="5" fill="url(#glass-shine)"/>
+          </svg>
+        </span>
+        <span class="desktop-icon-label">LocalAlly</span>
+      </button>
+
+      <!-- 9. Archive -->
       <button class="desktop-icon" type="button" data-open-app="archive" aria-label="Open Archive window">
-        <span class="desktop-icon-glyph" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none">
-            <rect x="5" y="7" width="26" height="6.5" rx="2" fill="#BAE6FD" stroke="#083B66" stroke-width="1.8"/>
-            <path d="M7.5 13.5H28.5V27.5C28.5 29.2 27.2 30.5 25.5 30.5H10.5C8.8 30.5 7.5 29.2 7.5 27.5V13.5Z" fill="#E0F7FF" stroke="#083B66" stroke-width="1.8"/>
-            <rect x="14" y="18" width="8" height="3.2" rx="1.2" fill="#083B66"/>
+        <span class="desktop-icon-svg" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" filter="url(#glass-drop)">
+            <rect x="12" y="13" width="40" height="8" rx="3" fill="url(#glass-back)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M16 21H48L45.2 50C44.9 52.3 43 54 40.7 54H23.3C21 54 19.1 52.3 18.8 50L16 21Z" fill="url(#glass-front)" stroke="var(--ico-stroke)" stroke-width="1.2"/>
+            <path d="M24 30L25.5 46M32 30V46M40 30L38.5 46" stroke="rgba(255,255,255,0.75)" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="14" y="14.5" width="36" height="3.5" rx="1.75" fill="url(#glass-shine)"/>
           </svg>
         </span>
         <span class="desktop-icon-label">Archive</span>
@@ -146,154 +259,118 @@
     </nav>
 
     <!-- ====================================================================
-         Mobile Single-Window App Switcher Strip (Visible <= 768px)
-         ==================================================================== -->
-    <nav class="mobile-app-strip" aria-label="Quick app switcher">
-      <button class="mobile-app-pill is-active" type="button" data-open-app="home">Home</button>
-      <button class="mobile-app-pill" type="button" data-open-app="projects">Projects</button>
-      <button class="mobile-app-pill" type="button" data-open-app="localally">LocalAlly</button>
-      <button class="mobile-app-pill" type="button" data-open-app="about">About</button>
-      <button class="mobile-app-pill" type="button" data-open-app="stack">Stack</button>
-      <button class="mobile-app-pill" type="button" data-open-app="contact">Contact</button>
-      <button class="mobile-app-pill" type="button" data-open-app="archive">Archive</button>
-    </nav>
-
-    <!-- ====================================================================
-         Multi-Window Workspace (7 Draggable / Stackable OS Windows)
+         Multi-Window Workspace (9 Genuine Apple Liquid Glass OS Windows)
          ==================================================================== -->
     <main class="window-workspace" id="window-workspace">
 
       <!-- ******************************************************************
-           WINDOW 1: HOME (Default Open)
+           WINDOW 1: HOME (Default Open Editorial Flagship)
            ****************************************************************** -->
-      <section
-        class="os-window is-visible is-active"
-        id="win-home"
-        data-window="home"
-        role="dialog"
-        aria-labelledby="win-title-home"
-      >
+      <section class="os-window is-visible is-active" id="win-home" data-window="home" role="dialog" aria-labelledby="win-title-home">
         <header class="os-window-titlebar" data-drag-handle="home">
           <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <path d="M2.5 8.5L9 3L15.5 8.5V15H11V10.8H7V15H2.5V8.5Z" fill="currentColor"/>
-              </svg>
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg>
             </span>
             <span class="os-window-title" id="win-title-home">Home</span>
-            <span class="os-window-subtitle">// zijueyi1.github.io</span>
           </div>
           <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="home" aria-label="Minimize Home">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="home" aria-label="Minimize Home">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="home" aria-label="Maximize Home">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="home" aria-label="Maximize Home">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </button>
             <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="home" aria-label="Close Home">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
 
-        <div class="os-window-body" id="home-scroll-body">
-          <!-- Monospace Telemetry Bar -->
-          <div class="telemetry-bar" aria-label="Live telemetry">
-            <div class="telemetry-col">
-              <div><span class="telemetry-k">LOCATION :</span> <span class="telemetry-v">SHANGHAI, CN</span></div>
-              <div><span class="telemetry-k">STATUS :</span> <span class="telemetry-v telemetry-v--ok">AVAILABLE 30+ HRS/WK</span></div>
-            </div>
-            <div class="telemetry-col telemetry-col--center">
-              <svg class="telemetry-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <g fill="#090D16">
-                  <rect x="11" y="2" width="2" height="4"/>
-                  <rect x="11" y="18" width="2" height="4"/>
-                  <rect x="2" y="11" width="4" height="2"/>
-                  <rect x="18" y="11" width="4" height="2"/>
-                  <rect x="4.5" y="4.5" width="2.4" height="2.4"/>
-                  <rect x="17.1" y="4.5" width="2.4" height="2.4"/>
-                  <rect x="4.5" y="17.1" width="2.4" height="2.4"/>
-                  <rect x="17.1" y="17.1" width="2.4" height="2.4"/>
-                  <rect x="7.5" y="7.5" width="2.2" height="2.2"/>
-                  <rect x="14.3" y="7.5" width="2.2" height="2.2"/>
-                  <rect x="7.5" y="14.3" width="2.2" height="2.2"/>
-                  <rect x="14.3" y="14.3" width="2.2" height="2.2"/>
-                  <rect x="10.8" y="10.8" width="2.4" height="2.4"/>
-                </g>
-              </svg>
-              <div>
-                <div><span class="telemetry-k">TIME ZONE :</span> <span class="telemetry-v">CST (UTC+8)</span></div>
-                <div><span class="telemetry-k">LOCAL TIME :</span> <span class="telemetry-v tabular" data-live-clock>--:--:--</span></div>
-              </div>
-            </div>
-            <div class="telemetry-col telemetry-col--right">
-              <div><span class="telemetry-k">CONNECTION :</span> <span class="telemetry-v">SECURE</span></div>
-              <div><span class="telemetry-k">GITHUB CI :</span> <span class="telemetry-v telemetry-v--ok">ALL GREEN (6/6)</span></div>
-            </div>
-          </div>
-
-          <!-- Hero Section with 60fps Procedural Cyan-Blue Dot-Matrix Wave Canvas -->
+        <div class="os-window-body" id="home-scroll-body" data-smooth-scroll>
+          <!-- Hero Stage: Integrated Telemetry Strip + Kinetic ASCII/Dot-Matrix Canvas + Editorial Display -->
           <section class="home-hero" id="home-hero" aria-labelledby="home-hero-h1">
             <canvas class="wave-canvas" id="home-wave-canvas" aria-hidden="true"></canvas>
 
-            <div class="home-hero-content">
+            <div class="telemetry-strip" aria-label="Live telemetry">
+              <div class="telemetry-col">
+                <div><span class="telemetry-k">LOCATION :</span> <span class="telemetry-v" data-scramble="SHANGHAI, CN">SHANGHAI, CN</span></div>
+                <div><span class="telemetry-k">STATUS :</span> <span class="telemetry-v" data-scramble="AVAILABLE 30+ HRS/WK">AVAILABLE 30+ HRS/WK</span></div>
+              </div>
+              <div class="telemetry-col telemetry-col--center">
+                <svg class="telemetry-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <g fill="currentColor">
+                    <rect x="11" y="2" width="2" height="4"/><rect x="11" y="18" width="2" height="4"/>
+                    <rect x="2" y="11" width="4" height="2"/><rect x="18" y="11" width="4" height="2"/>
+                    <rect x="4.5" y="4.5" width="2.4" height="2.4"/><rect x="17.1" y="4.5" width="2.4" height="2.4"/>
+                    <rect x="4.5" y="17.1" width="2.4" height="2.4"/><rect x="17.1" y="17.1" width="2.4" height="2.4"/>
+                    <rect x="7.5" y="7.5" width="2.2" height="2.2"/><rect x="14.3" y="7.5" width="2.2" height="2.2"/>
+                    <rect x="7.5" y="14.3" width="2.2" height="2.2"/><rect x="14.3" y="14.3" width="2.2" height="2.2"/>
+                    <rect x="10.8" y="10.8" width="2.4" height="2.4"/>
+                  </g>
+                </svg>
+                <div>
+                  <div><span class="telemetry-k">TIME ZONE :</span> <span class="telemetry-v" data-scramble="CHINA STANDARD TIME (UTC+8)">CHINA STANDARD TIME (UTC+8)</span></div>
+                  <div><span class="telemetry-k">LOCAL TIME :</span> <span class="telemetry-v tabular" data-live-clock>--:--:--</span></div>
+                </div>
+              </div>
+              <div class="telemetry-col telemetry-col--right">
+                <div><span class="telemetry-k">CONNECTION :</span> <span class="telemetry-v" data-scramble="SECURE // 0 TRACKERS">SECURE // 0 TRACKERS</span></div>
+                <div><span class="telemetry-k">GITHUB CI :</span> <span class="telemetry-v" data-scramble="ALL GREEN (9/9)">ALL GREEN (9/9)</span></div>
+              </div>
+            </div>
+
+            <div class="home-hero-inner">
               <div class="encrypted-meta">
-                <div>ENCRYPTED MESSAGE : <strong>TRUE</strong></div>
-                <div>FROM : <mark class="hl-lime-sm">EVAN YI</mark></div>
+                <div>ENCRYPTED MESSAGE : <span data-scramble="TRUE">TRUE</span></div>
+                <div>FROM : <mark class="hl-inline" data-scramble="EVAN YI // SYSTEMS ENGINEER">EVAN YI // SYSTEMS ENGINEER</mark></div>
               </div>
 
               <h1 class="home-headline" id="home-hero-h1">
-                An <mark class="hl-lime">embedded &amp; video</mark> systems engineer building <mark class="hl-lime">reliable software</mark> from <mark class="hl-lime">metal to cloud</mark>
+                An <mark class="hl-word">embedded &amp; video</mark><br>
+                systems engineer building<br>
+                <mark class="hl-word">reliable</mark> <mark class="hl-word">software</mark> from <mark class="hl-word">metal to cloud</mark>
               </h1>
 
-              <div class="home-hero-bottom">
-                <div class="transcript-end">
-                  <div>--- END OF TRANSMISSION ---</div>
-                  <div><mark class="hl-lime-sm">HOST-TESTED · ASAN/UBSAN · GITHUB ACTIONS CI</mark></div>
+              <div class="home-hero-foot">
+                <div class="transcript-meta">
+                  <div>--- END OF TRANSCRIPT ---</div>
+                  <div><mark class="hl-inline">HOST-TESTED · ASAN/UBSAN · GITHUB ACTIONS CI</mark></div>
                 </div>
-
-                <div class="hero-actions">
-                  <a class="btn btn-lime" href="#home-work">Explore The Work ↓</a>
-                  <button class="btn btn-ink" type="button" data-open-app="contact">Hire / Contact →</button>
-                  <button class="btn btn-outline" type="button" data-open-app="localally">LocalAlly App ↗</button>
+                <div class="editorial-actions">
+                  <button class="ed-btn ed-btn--solid" type="button" data-open-app="work">OPEN WORK INDEX</button>
+                  <button class="ed-btn ed-btn--ghost" type="button" data-open-app="contact">CONTACT →</button>
+                  <button class="ed-btn ed-btn--ghost" type="button" data-open-app="localally">LOCALALLY ↗</button>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- The Work ✳ Section -->
-          <section class="work-section" id="home-work" aria-labelledby="the-work-heading">
-            <div class="work-header">
-              <h2 class="work-title" id="the-work-heading">
+          <!-- The Work ✳ Borderless 2-Column Editorial Showcase -->
+          <section class="editorial-section" id="home-work" aria-labelledby="the-work-heading">
+            <div class="section-head-row">
+              <h2 class="section-display-title" id="the-work-heading">
                 <span>The Work</span>
-                <svg class="work-asterisk" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                  <g fill="#090D16">
-                    <rect x="12" y="1" width="4" height="4"/>
-                    <rect x="12" y="6" width="4" height="4"/>
-                    <rect x="12" y="18" width="4" height="4"/>
-                    <rect x="12" y="23" width="4" height="4"/>
-                    <rect x="1" y="12" width="4" height="4"/>
-                    <rect x="6" y="12" width="4" height="4"/>
-                    <rect x="18" y="12" width="4" height="4"/>
-                    <rect x="23" y="12" width="4" height="4"/>
-                    <rect x="4" y="4" width="4" height="4"/>
-                    <rect x="8" y="8" width="4" height="4"/>
-                    <rect x="20" y="4" width="4" height="4"/>
-                    <rect x="16" y="8" width="4" height="4"/>
-                    <rect x="4" y="20" width="4" height="4"/>
-                    <rect x="8" y="16" width="4" height="4"/>
-                    <rect x="20" y="20" width="4" height="4"/>
-                    <rect x="16" y="16" width="4" height="4"/>
-                    <rect x="12" y="12" width="4" height="4" fill="#0EA5E9"/>
+                <svg class="title-asterisk" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <g fill="currentColor">
+                    <rect x="12" y="1" width="4" height="4"/><rect x="12" y="6" width="4" height="4"/>
+                    <rect x="12" y="18" width="4" height="4"/><rect x="12" y="23" width="4" height="4"/>
+                    <rect x="1" y="12" width="4" height="4"/><rect x="6" y="12" width="4" height="4"/>
+                    <rect x="18" y="12" width="4" height="4"/><rect x="23" y="12" width="4" height="4"/>
+                    <rect x="4" y="4" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/>
+                    <rect x="20" y="4" width="4" height="4"/><rect x="16" y="8" width="4" height="4"/>
+                    <rect x="4" y="20" width="4" height="4"/><rect x="8" y="16" width="4" height="4"/>
+                    <rect x="20" y="20" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/>
+                    <rect x="12" y="12" width="4" height="4"/>
                   </g>
                 </svg>
               </h2>
-              <button class="btn btn-outline btn-sm" type="button" data-open-app="archive">Open Archive (3 Showcase Repos) ↗</button>
+              <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button" data-open-app="showcase">3D SHOWCASE ↗</button>
             </div>
 
-            <div class="work-filter-bar" role="region" aria-label="Filter featured work">
+            <div class="editorial-filter-bar" role="region" aria-label="Filter featured work">
               <div class="filter-group" data-filter-group="home">
-                <span class="filter-label">AREAS</span>
+                <span class="filter-box-label">AREAS</span>
                 <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">ALL</button>
                 <span class="filter-slash" aria-hidden="true">/</span>
                 <button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">EMBEDDED</button>
@@ -307,722 +384,184 @@
               <div class="filter-counter tabular" id="home-filter-counter" aria-live="polite">SHOWING [7] OF [7] ITEMS</div>
             </div>
 
-            <!-- 7 Featured Work Cards (6 Tier-1 Repos + LocalAlly) -->
-            <div class="work-grid" id="home-work-grid">
-
-              <!-- 01: evse-ble-gateway -->
-              <article class="work-card" data-category="embedded" data-project="evse-ble-gateway">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">01</span> EMBEDDED</span>
-                  <a href="https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="evse-ble-gateway CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml/badge.svg" alt="evse-ble-gateway CI" height="19">
-                  </a>
-                </div>
-                <button class="card-visual-btn card-visual-btn--light" type="button" data-inspect="evse-ble-gateway" aria-label="Inspect evse-ble-gateway specs">
-                  <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="evse-ble-gateway 10-module architecture diagram">
-                    <rect width="640" height="376" fill="#F8FAFC"/>
-                    <g stroke="#E2E8F0" stroke-width="1">
-                      <line x1="0" y1="36" x2="640" y2="36"/>
-                      <line x1="0" y1="340" x2="640" y2="340"/>
-                    </g>
-                    <text x="18" y="22" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">EVSE-BLE-GATEWAY // 10-UNIT CONTRACT CORE</text>
-                    <text x="622" y="22" text-anchor="end" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">40 .cpp / 38 .h</text>
-
-                    <rect x="24" y="64" width="150" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <rect x="24" y="64" width="150" height="28" rx="10" fill="#E0F2FE"/>
-                    <text x="99" y="82" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">EVSE BLE NODES</text>
-                    <text x="38" y="118" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BLE GATT</text>
-                    <text x="38" y="138" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">Runtime transport</text>
-                    <text x="38" y="154" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">family probing</text>
-                    <text x="38" y="186" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Bounds-checked</text>
-
-                    <rect x="206" y="54" width="228" height="162" rx="12" fill="#090D16"/>
-                    <text x="320" y="79" text-anchor="middle" fill="#D4FF00" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">ESP32-S3 / WROOM-32 CORE</text>
-                    <line x1="224" y1="90" x2="416" y2="90" stroke="#334155"/>
-                    <text x="226" y="114" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">main.cpp: 755 → 112 LOC</text>
-                    <text x="226" y="136" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10">· Mutex config snapshots</text>
-                    <text x="226" y="155" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10">· Per-key NVS verify</text>
-                    <text x="226" y="174" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10">· Log-ring spinlocks</text>
-                    <text x="226" y="200" fill="#4ADE80" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">−48 B RAM · +1.170% flash</text>
-
-                    <rect x="466" y="64" width="150" height="142" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <rect x="466" y="64" width="150" height="28" rx="10" fill="#E0F2FE"/>
-                    <text x="541" y="82" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">LOCAL CLIENTS</text>
-                    <text x="480" y="118" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MQTT / HA</text>
-                    <text x="480" y="140" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5">HTTP Control</text>
-                    <text x="480" y="160" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5">WebSocket UI</text>
-                    <text x="480" y="186" fill="#15803D" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="600">Zero cloud dep</text>
-
-                    <path d="M174 135H202M434 135H462" stroke="#090D16" stroke-width="2"/>
-                    <rect x="24" y="238" width="592" height="84" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-opacity="0.45" stroke-width="1.4"/>
-                    <circle cx="44" cy="260" r="4.5" fill="#16A34A"/>
-                    <text x="58" y="264" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">HOST ASAN/UBSAN + 3-VARIANT PLATFORMIO CI</text>
-                    <text x="598" y="264" text-anchor="end" fill="#15803D" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">SHA-256 PARITY</text>
-                    <text x="44" y="294" fill="#334155" font-family="ui-monospace, Menlo, monospace" font-size="10.5">435 host behavioral checks (4 suites) · wroom32 tracked at 82.7% of 1.875 MB slot</text>
-                    <text x="18" y="362" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10">scope: host ASan/UBSan + cross-builds (no physical EVSE HIL claimed)</text>
-                  </svg>
-                  <span class="visual-pill-overlay">Inspect Specs →</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://github.com/zijueyi1/evse-ble-gateway" target="_blank" rel="noopener noreferrer">evse-ble-gateway</a></h3>
-                    <span class="card-license">MIT</span>
-                  </div>
-                  <p class="card-tagline">ESP32 BLE-to-MQTT EVSE Aggregation Gateway</p>
-                  <p class="card-desc">Local, cloud-free bridge between EV charging nodes and Home Assistant / HTTP / WebSocket clients built on a 10-module contract architecture.</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">755 → 112</span><span class="kpi-lbl">main.cpp LOC</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">435 Checks</span><span class="kpi-lbl">ASan/UBSan CI</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">−48 B RAM</span><span class="kpi-lbl">+1.170% flash</span></div>
-                  </div>
-                  <p class="scope-note"><strong>Scope</strong> Verified via 4 ASan/UBSan host suites and 3-variant PlatformIO cross-builds; no physical EVSE radio HIL claimed.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-inspect="evse-ble-gateway">Inspect Specs</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://github.com/zijueyi1/evse-ble-gateway" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a class="text-link" href="https://github.com/zijueyi1/evse-ble-gateway/blob/main/docs/flash-budget.md" target="_blank" rel="noopener noreferrer">Flash Budget ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 02: lvgl-pagekit (Real Framebuffer PNG) -->
-              <article class="work-card" data-category="embedded" data-project="lvgl-pagekit">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">02</span> EMBEDDED</span>
-                  <a href="https://github.com/zijueyi1/lvgl-pagekit/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="lvgl-pagekit CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/lvgl-pagekit/actions/workflows/ci.yml/badge.svg" alt="lvgl-pagekit CI" height="19">
-                  </a>
-                </div>
-                <button class="card-visual-btn card-visual-btn--contain" type="button" data-inspect="lvgl-pagekit" aria-label="Inspect lvgl-pagekit real 480x320 framebuffer render">
-                  <img src="assets/lvgl-pagekit-home.png" width="480" height="320" alt="Real 480x320 frame flushed directly from LVGL under headless SDL_VIDEODRIVER=dummy" decoding="async">
-                  <span class="visual-pill-overlay">480×320 Real Frame ⤢</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://github.com/zijueyi1/lvgl-pagekit" target="_blank" rel="noopener noreferrer">lvgl-pagekit</a></h3>
-                    <span class="card-license">MIT</span>
-                  </div>
-                  <p class="card-tagline">Deterministic Page Navigation Kernel for LVGL 8.3</p>
-                  <p class="card-desc">Standalone C++17 navigation kernel owning 6-phase lifecycle, history stack, swipe-back gestures, and bounded snapshot handoff with zero route-path heap allocation.</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">8.6 KiB</span><span class="kpi-lbl">Cortex-M4 size</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">0 Heap</span><span class="kpi-lbl">Route allocs</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">6 Suites</span><span class="kpi-lbl">UBSan + ARM CI</span></div>
-                  </div>
-                  <p class="scope-note"><strong>Scope</strong> Verified via 6 host suites, headless SDL2 walkthroughs, and Cortex-M4 static archive cross-builds; no physical panel HIL claimed.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-inspect="lvgl-pagekit">Inspect Specs</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://github.com/zijueyi1/lvgl-pagekit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a class="text-link" href="https://github.com/zijueyi1/lvgl-pagekit/blob/main/docs/design-qa.md" target="_blank" rel="noopener noreferrer">Design Q&amp;A ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 03: rtsp-from-scratch (Real 720p Decode PNG) -->
-              <article class="work-card" data-category="video" data-project="rtsp-from-scratch">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">03</span> VIDEO &amp; RTSP</span>
-                  <a href="https://github.com/zijueyi1/rtsp-from-scratch/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="rtsp-from-scratch CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/rtsp-from-scratch/actions/workflows/ci.yml/badge.svg" alt="rtsp-from-scratch CI" height="19">
-                  </a>
-                </div>
-                <button class="card-visual-btn card-visual-btn--contain" type="button" data-inspect="rtsp-from-scratch" aria-label="Inspect rtsp-from-scratch real 1280x720 decode">
-                  <img src="assets/rtsp-playback-720p.png" width="1280" height="720" alt="Real 1280x720 H.264 frame decoded by ffplay over loopback RTP/UDP" decoding="async">
-                  <span class="visual-pill-overlay">720p Loopback Decode ⤢</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://github.com/zijueyi1/rtsp-from-scratch" target="_blank" rel="noopener noreferrer">rtsp-from-scratch</a></h3>
-                    <span class="card-license">MIT</span>
-                  </div>
-                  <p class="card-tagline">Clean-Room C11 RTSP Control Server &amp; H.264 RTP Packetizer</p>
-                  <p class="card-desc">Hand-written POSIX C11 RTSP/RTP streaming server (libc + pthreads only, 19 modular files) with RFC 6184 FU-A packetization and CLOCK_MONOTONIC pacing.</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">89.9 KB</span><span class="kpi-lbl">Release rtspd</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">8 CTest</span><span class="kpi-lbl">Debug/Rel/ASan</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">1,400 B</span><span class="kpi-lbl">FU-A MTU</span></div>
-                  </div>
-                  <p class="scope-note"><strong>Scope</strong> Verified in host user space against file-backed H.264 Annex-B streams with ffplay loopback decode; RTCP, RTP/TCP (461), and camera HIL out of scope.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-inspect="rtsp-from-scratch">Inspect Specs</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://github.com/zijueyi1/rtsp-from-scratch" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a class="text-link" href="https://github.com/zijueyi1/rtsp-from-scratch/blob/main/docs/BUILD-NOTES.md" target="_blank" rel="noopener noreferrer">Build Notes ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 04: autosar-os-port -->
-              <article class="work-card" data-category="embedded" data-project="autosar-os-port">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">04</span> EMBEDDED</span>
-                  <a href="https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="autosar-os-port CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml/badge.svg" alt="autosar-os-port CI" height="19">
-                  </a>
-                </div>
-                <button class="card-visual-btn card-visual-btn--light" type="button" data-inspect="autosar-os-port" aria-label="Inspect autosar-os-port verification boundary">
-                  <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="autosar-os-port compatibility layer boundary diagram">
-                    <rect width="640" height="376" fill="#F8FAFC"/>
-                    <g stroke="#E2E8F0" stroke-width="1">
-                      <line x1="0" y1="36" x2="640" y2="36"/>
-                      <line x1="0" y1="340" x2="640" y2="340"/>
-                    </g>
-                    <text x="18" y="22" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">AUTOSAR-OS-PORT // COMPATIBILITY-LAYER WORKSHOP</text>
-                    <text x="622" y="22" text-anchor="end" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">95 files · 0 errors</text>
-
-                    <rect x="24" y="56" width="286" height="162" rx="12" fill="#090D16"/>
-                    <text x="167" y="80" text-anchor="middle" fill="#D4FF00" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">HOST-VERIFIED PURE C11</text>
-                    <line x1="40" y1="92" x2="294" y2="92" stroke="#334155"/>
-                    <text x="40" y="116" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10.5">· hkos_arith.h / mempool_core.h</text>
-                    <text x="40" y="138" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10.5">· hkos_list.h / schedtable</text>
-                    <text x="40" y="160" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10">· 4-thread C11 atomics</text>
-                    <text x="40" y="180" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="10">· libhk_core.a = 15,212 B</text>
-                    <text x="40" y="204" fill="#4ADE80" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">7/7 suites · 259 HK_CHECK</text>
-
-                    <rect x="330" y="56" width="286" height="162" rx="12" fill="#FFFFFF" stroke="#94A3B8" stroke-dasharray="6 4" stroke-width="1.5"/>
-                    <rect x="330" y="56" width="286" height="30" rx="12" fill="#FEF3C7"/>
-                    <text x="473" y="75" text-anchor="middle" fill="#92400E" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">TARGET NUTTX BOUNDARY</text>
-                    <text x="348" y="114" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">29 .c (10,509 LOC) + 66 .h</text>
-                    <text x="348" y="138" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">7 layers: core / sched / sync</text>
-                    <text x="348" y="156" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">ipc / mem / syscall / trap</text>
-                    <text x="348" y="182" fill="#92400E" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="600">NOT a commercial AUTOSAR OS</text>
-                    <text x="348" y="200" fill="#92400E" font-family="ui-monospace, Menlo, monospace" font-size="10">NOT TÜV / ASIL certified</text>
-
-                    <rect x="24" y="240" width="592" height="82" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-opacity="0.45" stroke-width="1.4"/>
-                    <circle cx="44" cy="262" r="4.5" fill="#16A34A"/>
-                    <text x="58" y="266" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MECHANICAL STATIC AUDIT IN CI</text>
-                    <text x="598" y="266" text-anchor="end" fill="#15803D" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">APACHE-2.0 · -Werror</text>
-                    <text x="44" y="296" fill="#334155" font-family="ui-monospace, Menlo, monospace" font-size="10.5">check_includes.py (95 files, 0 issues) · build_matrix.py logs first target blocker</text>
-                    <text x="18" y="362" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10">scope: structural compatibility-layer workshop (not TÜV/ASIL certified)</text>
-                  </svg>
-                  <span class="visual-pill-overlay">Inspect Boundary →</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://github.com/zijueyi1/autosar-os-port" target="_blank" rel="noopener noreferrer">autosar-os-port</a></h3>
-                    <span class="card-license">Apache-2.0</span>
-                  </div>
-                  <p class="card-tagline">AUTOSAR CP OS Compatibility-Layer Structural Workshop</p>
-                  <p class="card-desc">7-layer responsibility decomposition and host-testable pure-C11 primitive extraction isolating OS-free core logic from target-only NuttX units.</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">259 Checks</span><span class="kpi-lbl">7/7 host suites</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">95 Files</span><span class="kpi-lbl">0 include errs</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">5 + 5 Split</span><span class="kpi-lbl">Sched &amp; syscall</span></div>
-                  </div>
-                  <p class="scope-note scope-note--boundary"><strong>Scope</strong> Compatibility-layer structural workshop only — NOT a full commercial AUTOSAR OS kernel and NOT TÜV/ASIL certified. Target NuttX/MPU paths require target toolchain.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-inspect="autosar-os-port">Inspect Specs</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://github.com/zijueyi1/autosar-os-port" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a class="text-link" href="https://github.com/zijueyi1/autosar-os-port/blob/main/docs/host-build-matrix.md" target="_blank" rel="noopener noreferrer">Build Matrix ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 05: usb-pm -->
-              <article class="work-card" data-category="embedded" data-project="usb-pm">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">05</span> EMBEDDED</span>
-                  <a href="https://github.com/zijueyi1/usb-pm/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="usb-pm CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/usb-pm/actions/workflows/ci.yml/badge.svg" alt="usb-pm CI" height="19">
-                  </a>
-                </div>
-                <button class="card-visual-btn card-visual-btn--light" type="button" data-inspect="usb-pm" aria-label="Inspect usb-pm shunt pipeline and memory ledger">
-                  <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="usb-pm shunt hysteresis and dual-image budget diagram">
-                    <rect width="640" height="376" fill="#F8FAFC"/>
-                    <g stroke="#E2E8F0" stroke-width="1">
-                      <line x1="0" y1="36" x2="640" y2="36"/>
-                      <line x1="0" y1="340" x2="640" y2="340"/>
-                    </g>
-                    <text x="18" y="22" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">USB-PM // STM32F411 DUAL-IMAGE &amp; 3-SHUNT PIPELINE</text>
-                    <text x="622" y="22" text-anchor="end" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">-Os -DNDEBUG</text>
-
-                    <rect x="24" y="54" width="176" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <text x="112" y="76" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">3-SHUNT INPUTS</text>
-                    <text x="38" y="104" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">50Ω / 500mΩ / 5mΩ</text>
-                    <text x="38" y="126" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.8">Pre-EEPROM raw ADC</text>
-                    <text x="38" y="146" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.8">No cal-drift coupling</text>
-
-                    <rect x="218" y="54" width="204" height="114" rx="10" fill="#090D16"/>
-                    <text x="320" y="76" text-anchor="middle" fill="#D4FF00" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">RAW-ADC HYSTERESIS</text>
-                    <text x="234" y="104" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">4 Up / 10 Down</text>
-                    <text x="234" y="126" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="9.8">+ 5-blk cooldown guard</text>
-                    <text x="234" y="148" fill="#4ADE80" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">6,000-blk fuzz verified</text>
-
-                    <rect x="440" y="54" width="176" height="114" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <text x="528" y="76" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">USB CDC TX</text>
-                    <text x="454" y="104" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">Cmd &gt; ADC Priority</text>
-                    <text x="454" y="126" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.8">USBD_BUSY retry queue</text>
-                    <text x="454" y="148" fill="#15803D" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">814 USB TX checks</text>
-
-                    <rect x="24" y="190" width="592" height="132" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <text x="42" y="214" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">DUAL-IMAGE .MAP LEDGER (arm-none-eabi CI)</text>
-                    <text x="42" y="242" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">usb_pm_app.elf</text>
-                    <text x="598" y="242" text-anchor="end" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10">402,788 B / 448 KB (87.80% FLASH · 85.72% RAM)</text>
-                    <rect x="42" y="250" width="556" height="8" rx="4" fill="#E2E8F0"/>
-                    <rect x="42" y="250" width="488" height="8" rx="4" fill="#090D16"/>
-
-                    <text x="42" y="284" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">usb_pm_boot.elf</text>
-                    <text x="598" y="284" text-anchor="end" fill="#15803D" font-family="ui-monospace, Menlo, monospace" font-size="10">39,984 B / 48 KB (81.35% FLASH · 11.94% RAM)</text>
-                    <rect x="42" y="292" width="556" height="8" rx="4" fill="#E2E8F0"/>
-                    <rect x="42" y="292" width="452" height="8" rx="4" fill="#16A34A"/>
-                    <text x="18" y="362" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10">scope: 4 C11 host suites + dual ARM cross-builds (no STM32F411 shunt HIL)</text>
-                  </svg>
-                  <span class="visual-pill-overlay">Inspect Ledger →</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://github.com/zijueyi1/usb-pm" target="_blank" rel="noopener noreferrer">usb-pm</a></h3>
-                    <span class="card-license">Apache-2.0</span>
-                  </div>
-                  <p class="card-tagline">Three-Range STM32F411 USB Power Meter &amp; Ymodem Bootloader</p>
-                  <p class="card-desc">Dual-image STM32F411CE firmware (FreeRTOS + LVGL 9.2 app + Ymodem CDC bootloader) engineered around tight 448 KB flash &amp; 128 KB SRAM budgets with full <code>.map</code> accounting.</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">87.80%</span><span class="kpi-lbl">App Flash</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">4 Up / 10 Dn</span><span class="kpi-lbl">Hysteresis</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">6K + 814</span><span class="kpi-lbl">Fuzz &amp; TX tests</span></div>
-                  </div>
-                  <p class="scope-note"><strong>Scope</strong> Verified via 4 stubbed C11 host suites and dual-image ARM cross-compilation in CI; no physical STM32F411 board or shunt HIL claimed.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-inspect="usb-pm">Inspect Specs</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://github.com/zijueyi1/usb-pm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a class="text-link" href="https://github.com/zijueyi1/usb-pm/blob/main/docs/size-ledger.md" target="_blank" rel="noopener noreferrer">Size Ledger ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 06: arm6-stack -->
-              <article class="work-card" data-category="robotics" data-project="arm6-stack">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">06</span> ROBOTICS</span>
-                  <a href="https://github.com/zijueyi1/arm6-stack/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="arm6-stack CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/arm6-stack/actions/workflows/ci.yml/badge.svg" alt="arm6-stack CI" height="19">
-                  </a>
-                </div>
-                <button class="card-visual-btn card-visual-btn--light" type="button" data-inspect="arm6-stack" aria-label="Inspect arm6-stack ROS 2 control and fault timeline">
-                  <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="arm6-stack ROS 2 CAN-FD architecture and ordered fault timeline">
-                    <rect width="640" height="376" fill="#F8FAFC"/>
-                    <g stroke="#E2E8F0" stroke-width="1">
-                      <line x1="0" y1="36" x2="640" y2="36"/>
-                      <line x1="0" y1="340" x2="640" y2="340"/>
-                    </g>
-                    <text x="18" y="22" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">ARM6-STACK // ROS 2 HUMBLE &amp; CAN-FD FAULT GUARD</text>
-                    <text x="622" y="22" text-anchor="end" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">7 pkgs · 26.1 s</text>
-
-                    <rect x="24" y="54" width="136" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <text x="92" y="76" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700">CTRL &amp; MOVEIT</text>
-                    <text x="36" y="104" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">arm6_ctrl / dyn</text>
-                    <text x="36" y="126" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Servo / TCP / IK</text>
-                    <text x="36" y="146" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.5">≤ 700 LOC/unit</text>
-
-                    <rect x="174" y="54" width="136" height="110" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <text x="242" y="76" text-anchor="middle" fill="#0369A1" font-family="ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700">ROS2_CONTROL</text>
-                    <text x="186" y="104" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">MoteusJointSys</text>
-                    <text x="186" y="126" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Lifecycle guards</text>
-                    <text x="186" y="146" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Gen-1 + Gen-2</text>
-
-                    <rect x="324" y="54" width="142" height="110" rx="10" fill="#090D16"/>
-                    <text x="395" y="76" text-anchor="middle" fill="#D4FF00" font-family="ui-monospace, Menlo, monospace" font-size="9.8" font-weight="700">CANFDTRANSPORT</text>
-                    <text x="336" y="104" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">Raw SocketCAN</text>
-                    <text x="336" y="126" fill="#CBD5E1" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Bounded ppoll</text>
-                    <text x="336" y="148" fill="#4ADE80" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">ROS-header-free</text>
-
-                    <rect x="480" y="54" width="136" height="110" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-dasharray="5 3" stroke-width="1.4"/>
-                    <text x="548" y="76" text-anchor="middle" fill="#92400E" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">3RD-PARTY DEP</text>
-                    <text x="492" y="104" fill="#0F172A" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">mjbots::moteus</text>
-                    <text x="492" y="126" fill="#78350F" font-family="ui-monospace, Menlo, monospace" font-size="9.5">29-bit CAN-FD</text>
-                    <text x="492" y="148" fill="#92400E" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">Apache-2.0 dep</text>
-
-                    <rect x="24" y="186" width="592" height="136" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
-                    <text x="42" y="210" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">ORDERED FAULT TIMELINE: SAFE STOP BEFORE POLL LOSS</text>
-                    <line x1="96" y1="238" x2="544" y2="238" stroke="#090D16" stroke-width="2.2"/>
-                    <circle cx="96" cy="238" r="5" fill="#FFFFFF" stroke="#090D16" stroke-width="2.2"/>
-                    <circle cx="245" cy="238" r="5" fill="#FFFFFF" stroke="#090D16" stroke-width="2.2"/>
-                    <circle cx="395" cy="238" r="5" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.2"/>
-                    <circle cx="544" cy="238" r="6" fill="#D97706"/>
-                    <text x="96" y="268" text-anchor="middle" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">50 ms</text>
-                    <text x="96" y="286" text-anchor="middle" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="9.5">read_timeout</text>
-                    <text x="245" y="268" text-anchor="middle" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">100 ms</text>
-                    <text x="245" y="286" text-anchor="middle" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="9.5">Moteus watchdog</text>
-                    <text x="395" y="268" text-anchor="middle" fill="#15803D" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">200 ms</text>
-                    <text x="395" y="286" text-anchor="middle" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="9.5">stale_after</text>
-                    <text x="544" y="268" text-anchor="middle" fill="#B45309" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">250 ms</text>
-                    <text x="544" y="286" text-anchor="middle" fill="#B45309" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="700">→ Safe Stop</text>
-                    <text x="18" y="362" fill="#64748B" font-family="ui-monospace, Menlo, monospace" font-size="10">scope: 5 host stub CI stages + Humble build (no arm HIL; mjbots::moteus Apache-2.0)</text>
-                  </svg>
-                  <span class="visual-pill-overlay">Inspect Timeline →</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://github.com/zijueyi1/arm6-stack" target="_blank" rel="noopener noreferrer">arm6-stack</a></h3>
-                    <span class="card-license">MIT + Apache-2.0 dep</span>
-                  </div>
-                  <p class="card-tagline">6-DOF Robot Arm ROS 2 Stack &amp; Synchronous CAN-FD Transport</p>
-                  <p class="card-desc">7-package ROS 2 Humble stack pairing a ROS-header-free Linux SocketCAN CAN-FD transport with an ordered 50→250 ms fault guard over vendored third-party <code>mjbots::moteus</code> (Apache-2.0).</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">7/7 Pkgs</span><span class="kpi-lbl">Humble 26.1 s</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">5 Stages</span><span class="kpi-lbl">Zero-ROS CI</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">50→250 ms</span><span class="kpi-lbl">Fault guard</span></div>
-                  </div>
-                  <p class="scope-note"><strong>Scope</strong> Verified via 5 stubbed host CI stages and offline ROS 2 Humble builds; no physical 6-DOF arm or live CAN-FD bus HIL claimed. Third-party <code>mjbots::moteus</code> headers remain Apache-2.0.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-inspect="arm6-stack">Inspect Specs</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://github.com/zijueyi1/arm6-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a class="text-link" href="https://github.com/zijueyi1/arm6-stack/blob/main/docs/BUILD-NOTES.md" target="_blank" rel="noopener noreferrer">Build Notes ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-              <!-- 07: LocalAlly (Featured Live Product) -->
-              <article class="work-card work-card--featured" data-category="local-ai" data-project="localally">
-                <div class="card-topbar">
-                  <span class="card-id-pill"><span class="card-num">07</span> LOCAL AI</span>
-                  <span class="live-app-badge"><span class="live-dot" aria-hidden="true"></span> APPLE SILICON MAC</span>
-                </div>
-                <button class="card-visual-btn" type="button" data-open-app="localally" aria-label="Open LocalAlly application window">
-                  <svg viewBox="0 0 640 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LocalAlly on-device Mac live voice translation preview">
-                    <defs>
-                      <linearGradient id="la-bg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#0B1120"/>
-                        <stop offset="60%" stop-color="#172554"/>
-                        <stop offset="100%" stop-color="#1E1B4B"/>
-                      </linearGradient>
-                    </defs>
-                    <rect width="640" height="376" fill="url(#la-bg)"/>
-                    <rect x="24" y="24" width="592" height="328" rx="14" fill="#0F172A" stroke="#334155" stroke-width="1.4"/>
-                    <rect x="24" y="24" width="592" height="38" rx="14" fill="#1E293B"/>
-                    <circle cx="46" cy="43" r="5" fill="#F87171"/>
-                    <circle cx="64" cy="43" r="5" fill="#FBBF24"/>
-                    <circle cx="82" cy="43" r="5" fill="#4ADE80"/>
-                    <text x="108" y="47" fill="#E2E8F0" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">LocalAlly — Product Sync (EN ↔ 中文)</text>
-                    <rect x="488" y="32" width="114" height="22" rx="11" fill="#D4FF00"/>
-                    <text x="545" y="47" text-anchor="middle" fill="#090D16" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">0 B UPLOADED</text>
-
-                    <rect x="44" y="84" width="356" height="102" rx="10" fill="#1E293B" stroke="#334155"/>
-                    <text x="60" y="106" fill="#38BDF8" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">LIVE CAPTIONS · TWO-WAY VOICE</text>
-                    <text x="60" y="132" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">"Can we ship the prototype this Friday?"</text>
-                    <text x="60" y="156" fill="#D4FF00" font-family="system-ui, sans-serif" font-size="13.5">"这周五能寄出样机吗？"</text>
-                    <text x="60" y="176" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="10">Virtual camera lip-sync · On-device Apple silicon</text>
-
-                    <rect x="44" y="200" width="356" height="128" rx="10" fill="#1E293B" stroke="#334155"/>
-                    <text x="60" y="224" fill="#D4FF00" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">YOUR VOICE · IN SYNC</text>
-                    <text x="60" y="250" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="600">"可以，周四就能测完。"</text>
-                    <text x="60" y="274" fill="#7DD3FC" font-family="system-ui, sans-serif" font-size="13.5">"Yes. We'll finish testing on Thursday."</text>
-                    <!-- Waveform -->
-                    <g fill="#D4FF00">
-                      <rect x="60" y="298" width="5" height="14" rx="2.5"/>
-                      <rect x="70" y="292" width="5" height="24" rx="2.5"/>
-                      <rect x="80" y="296" width="5" height="18" rx="2.5"/>
-                      <rect x="90" y="288" width="5" height="28" rx="2.5"/>
-                      <rect x="100" y="295" width="5" height="18" rx="2.5"/>
-                      <rect x="110" y="290" width="5" height="24" rx="2.5"/>
-                      <rect x="120" y="298" width="5" height="12" rx="2.5"/>
-                    </g>
-                    <text x="138" y="309" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="10">100% On-Device · Local Mode</text>
-
-                    <rect x="416" y="84" width="180" height="244" rx="10" fill="#111C34" stroke="#334155"/>
-                    <text x="432" y="108" fill="#D4FF00" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700">MEETING COMPANION</text>
-                    <text x="432" y="136" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Answers from</text>
-                    <text x="432" y="154" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="600">your local files</text>
-                    <rect x="432" y="172" width="148" height="62" rx="7" fill="#1E293B"/>
-                    <text x="442" y="192" fill="#38BDF8" font-family="ui-monospace, Menlo, monospace" font-size="10">Pilot brief.pdf</text>
-                    <text x="442" y="210" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">12 pilot devices.</text>
-                    <text x="442" y="224" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="11">Confirm ship addr.</text>
-                    <text x="432" y="264" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="9.5">MCP assistant links</text>
-                    <text x="432" y="279" fill="#94A3B8" font-family="ui-monospace, Menlo, monospace" font-size="9.5">planned · Free / Pro</text>
-                    <rect x="432" y="294" width="148" height="22" rx="5" fill="#3532D6"/>
-                    <text x="506" y="309" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">getlocalally.com ↗</text>
-                  </svg>
-                  <span class="visual-pill-overlay">Open LocalAlly App →</span>
-                </button>
-                <div class="card-body">
-                  <div class="card-heading-row">
-                    <h3 class="card-title"><a href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">LocalAlly</a></h3>
-                    <span class="card-license">Live Product</span>
-                  </div>
-                  <p class="card-tagline">100% On-Device Real-Time Voice Translator &amp; Copilot for Mac</p>
-                  <p class="card-desc">Translates live bilingual conversations in your own voice with captions, virtual camera lip-sync, and local file recall — running locally on Apple silicon with 0 B uploaded in local mode.</p>
-                  <div class="kpi-row">
-                    <div class="kpi-chip"><span class="kpi-val">0 B Sent</span><span class="kpi-lbl">Local mode</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">2-Way Voice</span><span class="kpi-lbl">+ Lip-sync cam</span></div>
-                    <div class="kpi-chip"><span class="kpi-val">Free / Pro</span><span class="kpi-lbl">BYOK Mac app</span></div>
-                  </div>
-                  <p class="scope-note"><strong>Product</strong> Built by Evan Yi for Apple silicon Macs. Early access live at <code>getlocalally.com</code>; MCP AI assistant connections planned.</p>
-                  <div class="card-actions">
-                    <button class="btn btn-lime btn-sm" type="button" data-open-app="localally">Open App Window</button>
-                    <div class="card-links">
-                      <a class="text-link" href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">getlocalally.com ↗</a>
-                    </div>
-                  </div>
-                </div>
-              </article>
-
-            </div>
-
-            <footer class="home-footer-strip">
-              <span>© 2026 Evan Yi · Pure static HTML/CSS/JS · Zero trackers, zero cookies.</span>
-              <div class="home-footer-links">
-                <button class="link-btn" type="button" data-open-app="projects">Projects</button>
-                <button class="link-btn" type="button" data-open-app="about">About</button>
-                <button class="link-btn" type="button" data-open-app="stack">Stack</button>
-                <button class="link-btn" type="button" data-open-app="archive">Archive</button>
-                <button class="link-btn" type="button" data-open-app="contact">Contact</button>
-              </div>
-            </footer>
+            <!-- Rendered cleanly from single source of truth in app.js with pixel-mosaic scroll reveal -->
+            <div class="editorial-work-grid" id="home-work-grid"></div>
           </section>
+
+          <!-- Engineering Capabilities Strip -->
+          <section class="editorial-section editorial-section--tight" aria-labelledby="cap-strip-heading">
+            <div class="mono-kicker-bar">
+              <span id="cap-strip-heading">DISCIPLINES // MEASURED ENGINEERING CAPABILITIES</span>
+              <button class="mono-inline-link" type="button" data-open-app="stack">INSPECT FULL STACK MATRIX →</button>
+            </div>
+            <div class="capability-strip">
+              <button class="cap-cell" type="button" data-open-app="stack">
+                <span class="cap-idx">01</span>
+                <span class="cap-name">MCU &amp; RTOS</span>
+                <span class="cap-sub">STM32 · ESP32 · FreeRTOS · .MAP</span>
+              </button>
+              <button class="cap-cell" type="button" data-open-app="work" data-open-case="rtsp-from-scratch">
+                <span class="cap-idx">02</span>
+                <span class="cap-name">RTSP &amp; Media</span>
+                <span class="cap-sub">POSIX C11 · RFC 2326 · H.264 FU-A</span>
+              </button>
+              <button class="cap-cell" type="button" data-open-app="work" data-open-case="lvgl-pagekit">
+                <span class="cap-idx">03</span>
+                <span class="cap-name">Embedded UI</span>
+                <span class="cap-sub">LVGL 8.3/9.2 · 0-Heap · Headless SDL2</span>
+              </button>
+              <button class="cap-cell" type="button" data-open-app="work" data-open-case="arm6-stack">
+                <span class="cap-idx">04</span>
+                <span class="cap-name">ROS 2 &amp; CAN-FD</span>
+                <span class="cap-sub">SocketCAN · Ordered Fault Guards</span>
+              </button>
+              <button class="cap-cell" type="button" data-open-app="localally">
+                <span class="cap-idx">05</span>
+                <span class="cap-name">On-Device AI</span>
+                <span class="cap-sub">Apple Silicon · 0 B Uploaded</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Engineering Ledger / Archive Hairline Table (Full-row #D1FA17 Light / #5236E8 Dark hover) -->
+          <section class="editorial-section" aria-labelledby="ledger-heading">
+            <div class="section-head-row">
+              <h2 class="section-display-title section-display-title--sm" id="ledger-heading">Engineering Ledger</h2>
+              <button class="mono-inline-link" type="button" data-open-app="archive">VIEW BATCH-4 ARCHIVE (3 REPOS) →</button>
+            </div>
+            <div class="ledger-table" id="home-ledger-table">
+              <!-- Populated from single source of truth by app.js -->
+            </div>
+          </section>
+
+          <!-- Giant Editorial Footer CTA -->
+          <footer class="editorial-giant-footer">
+            <p class="giant-cta-copy">
+              We don't guess.<br>
+              <mark class="hl-word">We measure and prove.</mark>
+            </p>
+            <div class="giant-cta-btn-wrap">
+              <button class="ed-btn ed-btn--solid ed-btn--lg" type="button" data-open-app="contact">CONTACT EVAN YI</button>
+            </div>
+            <div class="micro-footer-bar">
+              <div>
+                <div>--- END OF TRANSCRIPT ---</div>
+                <div>PURE STATIC HTML / CSS / JS · ZERO TRACKERS</div>
+              </div>
+              <div class="micro-footer-right">
+                <div>SIGNAL STRENGTH : STRONG</div>
+                <div>STATUS : COMPLETE · © 2026 EVAN YI</div>
+              </div>
+            </div>
+          </footer>
         </div>
       </section>
 
       <!-- ******************************************************************
-           WINDOW 2: PROJECTS (6 Tier-1 Production Repos Catalog)
+           WINDOW 2: WORK (Editorial Strips + In-Window Tabbed Case Studies)
            ****************************************************************** -->
-      <section
-        class="os-window"
-        id="win-projects"
-        data-window="projects"
-        role="dialog"
-        aria-labelledby="win-title-projects"
-        hidden
-      >
-        <header class="os-window-titlebar" data-drag-handle="projects">
-          <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <path d="M2 5C2 4.2 2.7 3.5 3.5 3.5H7.2L8.8 5H14.5C15.3 5 16 5.7 16 6.5V13.5C16 14.3 15.3 15 14.5 15H3.5C2.7 15 2 14.3 2 13.5V5Z" fill="currentColor"/>
-              </svg>
-            </span>
-            <span class="os-window-title" id="win-title-projects">Projects</span>
-            <span class="os-window-subtitle">// 6 Tier-1 Public MIT &amp; Apache-2.0 Repos</span>
+      <section class="os-window" id="win-work" data-window="work" role="dialog" aria-labelledby="win-title-work" hidden>
+        <header class="os-window-titlebar os-window-titlebar--tabbed" data-drag-handle="work">
+          <div class="win-tabs-rail" id="work-tabs-rail" role="tablist" aria-label="Work tabs">
+            <button class="win-tab is-active" type="button" role="tab" aria-selected="true" data-work-tab="index" id="win-title-work">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg>
+              <span>Work</span>
+            </button>
+            <!-- Dynamic case-study tabs inserted here by app.js -->
           </div>
           <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="projects" aria-label="Minimize Projects">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="work" aria-label="Minimize Work">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="projects" aria-label="Maximize Projects">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="work" aria-label="Maximize Work">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="projects" aria-label="Close Projects">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="work" aria-label="Close Work">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
 
-        <div class="os-window-body">
-          <div class="window-pad">
-            <div class="window-intro-header">
-              <p class="window-kicker">TIER-1 VERIFIED REPOSITORIES // GITHUB.COM/ZIJUEYI1</p>
-              <h2 class="window-h1">Six <mark class="hl-lime">CI-verified</mark> engineering repositories</h2>
-              <p class="window-lead">Every repository below ships measured Flash/RAM budgets, ASan/UBSan or CTest host behavioral suites, and explicit documentation separating host/CI verification from physical target HIL.</p>
-            </div>
-
-            <div class="work-filter-bar" role="region" aria-label="Filter Tier-1 repositories">
-              <div class="filter-group" data-filter-group="projects">
-                <span class="filter-label">FILTER</span>
-                <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">ALL</button>
-                <span class="filter-slash" aria-hidden="true">/</span>
-                <button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">EMBEDDED</button>
-                <span class="filter-slash" aria-hidden="true">/</span>
-                <button class="filter-btn" type="button" data-filter="video" aria-pressed="false">VIDEO &amp; RTSP</button>
-                <span class="filter-slash" aria-hidden="true">/</span>
-                <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">ROBOTICS</button>
+        <div class="os-window-body" id="work-scroll-body" data-smooth-scroll>
+          <!-- Catalog View -->
+          <div class="work-index-panel" id="work-index-panel">
+            <div class="editorial-section">
+              <div class="work-index-head">
+                <div>
+                  <div class="mono-kicker">TIER-1 VERIFIED REPOSITORIES // GITHUB.COM/ZIJUEYI1</div>
+                  <h2 class="section-display-title">Six <mark class="hl-word">CI-verified</mark> systems &amp; LocalAlly</h2>
+                </div>
+                <p class="work-index-lead">Measured Flash/RAM budgets, ASan/UBSan &amp; CTest host behavioral suites, and explicit documentation separating host/CI verification from physical target HIL.</p>
               </div>
-              <div class="filter-counter tabular" id="projects-filter-counter" aria-live="polite">SHOWING [6] OF [6] REPOS</div>
-            </div>
 
-            <div class="work-grid" id="projects-window-grid">
-              <!-- Populated cleanly from verified project catalog by app.js to keep single source of truth & zero duplicate IDs -->
-            </div>
+              <div class="editorial-filter-bar" role="region" aria-label="Filter work catalog">
+                <div class="filter-group" data-filter-group="work">
+                  <span class="filter-box-label">FILTER</span>
+                  <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">ALL</button>
+                  <span class="filter-slash" aria-hidden="true">/</span>
+                  <button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">EMBEDDED</button>
+                  <span class="filter-slash" aria-hidden="true">/</span>
+                  <button class="filter-btn" type="button" data-filter="video" aria-pressed="false">VIDEO &amp; RTSP</button>
+                  <span class="filter-slash" aria-hidden="true">/</span>
+                  <button class="filter-btn" type="button" data-filter="robotics" aria-pressed="false">ROBOTICS</button>
+                  <span class="filter-slash" aria-hidden="true">/</span>
+                  <button class="filter-btn" type="button" data-filter="local-ai" aria-pressed="false">LOCAL AI</button>
+                </div>
+                <div class="filter-counter tabular" id="work-filter-counter" aria-live="polite">SHOWING [7] OF [7] ITEMS</div>
+              </div>
 
-            <div class="home-footer-strip">
-              <span>Looking for Batch-4 showcase &amp; copyleft repos (<code>h7-scope</code>, <code>mqtt-gateway</code>, <code>split-brain-robot-stack</code>)?</span>
-              <button class="btn btn-outline btn-sm" type="button" data-open-app="archive">Open Archive Window ↗</button>
+              <!-- 3-Column Editorial Horizontal Strips -->
+              <div class="work-strips-list" id="work-strips-list"></div>
+
+              <div class="work-archive-callout">
+                <span>Looking for Batch-4 showcase &amp; copyleft repos (<code>h7-scope</code>, <code>mqtt-gateway</code> GPL-3.0, <code>split-brain-robot-stack</code>)?</span>
+                <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button" data-open-app="archive">OPEN ARCHIVE ↗</button>
+              </div>
             </div>
           </div>
+
+          <!-- In-Window Case Study View -->
+          <div class="work-case-panel" id="work-case-panel" hidden></div>
         </div>
       </section>
 
       <!-- ******************************************************************
-           WINDOW 3: LOCALALLY
+           WINDOW 3: ABOUT (Cobalt + Cyan/Chartreuse Radial Dot-Matrix Cutout)
            ****************************************************************** -->
-      <section
-        class="os-window"
-        id="win-localally"
-        data-window="localally"
-        role="dialog"
-        aria-labelledby="win-title-localally"
-        hidden
-      >
-        <header class="os-window-titlebar" data-drag-handle="localally">
-          <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <rect x="2" y="2" width="14" height="14" rx="4" fill="#090D16"/>
-                <path d="M5.5 9V9.01M7.5 6.5V11.5M9.5 5V13M11.5 7V11M13.5 8.5V9.5" stroke="#D4FF00" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="os-window-title" id="win-title-localally">LocalAlly</span>
-            <span class="os-window-subtitle">// getlocalally.com · 100% On-Device Mac AI</span>
-          </div>
-          <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="localally" aria-label="Minimize LocalAlly">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="localally" aria-label="Maximize LocalAlly">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
-            </button>
-            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="localally" aria-label="Close LocalAlly">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="os-window-body">
-          <div class="telemetry-bar">
-            <div class="telemetry-col">
-              <div><span class="telemetry-k">PRODUCT :</span> <span class="telemetry-v">LOCALALLY FOR MAC</span></div>
-              <div><span class="telemetry-k">TARGET :</span> <span class="telemetry-v">APPLE SILICON</span></div>
-            </div>
-            <div class="telemetry-col telemetry-col--center">
-              <div><span class="telemetry-k">LOCAL MODE UPLOAD :</span> <span class="telemetry-v telemetry-v--ok">0 B UPLOADED</span></div>
-            </div>
-            <div class="telemetry-col telemetry-col--right">
-              <div><span class="telemetry-k">STATUS :</span> <span class="telemetry-v">EARLY ACCESS</span></div>
-              <div><span class="telemetry-k">SITE :</span> <span class="telemetry-v">GETLOCALALLY.COM</span></div>
-            </div>
-          </div>
-
-          <div class="window-pad">
-            <div class="localally-hero">
-              <div class="localally-eyebrow">● 100% ON-DEVICE · BUILT BY EVAN YI</div>
-              <h2 class="localally-title">Your voice, in <mark class="hl-lime">their language.</mark></h2>
-              <p class="localally-sub">
-                LocalAlly translates live conversations in your own voice. Captions and virtual camera lip-sync run locally on your Apple silicon Mac — uploading zero bytes of meeting audio, video, or transcripts in local mode.
-              </p>
-              <div class="hero-actions">
-                <a class="btn btn-lime" href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">Visit getlocalally.com ↗</a>
-                <button class="btn btn-outline" type="button" data-open-app="contact">Discuss Local AI / Audio Eng →</button>
-              </div>
-            </div>
-
-            <div class="caption-sim" aria-label="LocalAlly live caption preview">
-              <div class="caption-sim-bar">
-                <span>LOCALALLY // PRODUCT SYNC · ENGLISH ↔ 中文</span>
-                <span class="hl-lime-sm">ON-DEVICE · 0 B UPLOADED</span>
-              </div>
-              <div class="caption-sim-body">
-                <div class="caption-bubbles">
-                  <div class="caption-line">
-                    <div class="caption-speaker">JAMIE · 00:00</div>
-                    <p class="caption-orig">Can we ship the prototype this Friday?</p>
-                    <p class="caption-tr">这周五能寄出样机吗？</p>
-                  </div>
-                  <div class="caption-line">
-                    <div class="caption-speaker">YOU · 00:08 · TWO-WAY VOICE</div>
-                    <p class="caption-orig">可以，周四就能测完。</p>
-                    <p class="caption-tr">Yes. We'll finish testing on Thursday.</p>
-                  </div>
-                </div>
-                <div class="companion-card">
-                  <div class="companion-title">
-                    <span>MEETING COMPANION</span>
-                    <code>Pilot brief.pdf</code>
-                  </div>
-                  <p class="card-desc"><strong>Release checklist:</strong> The pilot includes 12 devices. Confirm the shipping address before Friday.</p>
-                  <p class="scope-note"><strong>Local Context</strong> Pulls figures straight from your local notes while you speak. Connections to AI assistants via MCP are planned.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="feature-trio">
-              <article class="feature-card">
-                <h3>Private by default</h3>
-                <p>In local mode, your Mac handles translation end-to-end. Zero bytes of meeting audio, video, or transcripts leave your device.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Your voice, in sync</h3>
-                <p>Speak in your own voice and interrupt naturally with two-way audio while a virtual camera matches your lips to the translation in real time.</p>
-              </article>
-              <article class="feature-card">
-                <h3>Answers from your files</h3>
-                <p>Check exact numbers and specs in your local notes while talking. AI assistant integrations via MCP are planned.</p>
-              </article>
-            </div>
-
-            <div class="plans-row">
-              <div class="plan-box">
-                <h4>Free — $0</h4>
-                <p>Try live on-device translation directly on your Apple silicon Mac.</p>
-              </div>
-              <div class="plan-box plan-box--pro">
-                <h4>Pro — One-time purchase</h4>
-                <p>Bring your own API key (BYOK) when desired, with early-bird pricing at launch.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ******************************************************************
-           WINDOW 4: ABOUT (Signature Cobalt/Violet + Chartreuse Dot-Matrix Stage)
-           ****************************************************************** -->
-      <section
-        class="os-window"
-        id="win-about"
-        data-window="about"
-        role="dialog"
-        aria-labelledby="win-title-about"
-        hidden
-      >
+      <section class="os-window" id="win-about" data-window="about" role="dialog" aria-labelledby="win-title-about" hidden>
         <header class="os-window-titlebar" data-drag-handle="about">
           <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <rect x="3" y="2.5" width="12" height="13" rx="2" fill="currentColor"/>
-                <rect x="5.5" y="5" width="7" height="3" rx="1" fill="#D4FF00"/>
-              </svg>
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg>
             </span>
             <span class="os-window-title" id="win-title-about">About</span>
-            <span class="os-window-subtitle">// Evan Yi · Engineering Dossier</span>
           </div>
           <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="about" aria-label="Minimize About">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="about" aria-label="Minimize About">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="about" aria-label="Maximize About">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="about" aria-label="Maximize About">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </button>
             <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="about" aria-label="Close About">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
 
-        <div class="os-window-body">
-          <div class="telemetry-bar">
+        <div class="os-window-body" id="about-scroll-body" data-smooth-scroll>
+          <div class="telemetry-strip telemetry-strip--bordered">
             <div class="telemetry-col">
               <div><span class="telemetry-k">LOCATION :</span> <span class="telemetry-v">SHANGHAI, CN</span></div>
-              <div><span class="telemetry-k">FILE CLASS :</span> <span class="telemetry-v">ENGINEERING RECORD</span></div>
+              <div><span class="telemetry-k">DOSSIER :</span> <span class="telemetry-v">ENGINEERING RECORD</span></div>
             </div>
             <div class="telemetry-col telemetry-col--center">
               <svg class="telemetry-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <g fill="#090D16">
-                  <rect x="11" y="2" width="2" height="4"/>
-                  <rect x="11" y="18" width="2" height="4"/>
-                  <rect x="2" y="11" width="4" height="2"/>
-                  <rect x="18" y="11" width="4" height="2"/>
-                  <rect x="5" y="5" width="2.4" height="2.4"/>
-                  <rect x="16.6" y="5" width="2.4" height="2.4"/>
-                  <rect x="5" y="16.6" width="2.4" height="2.4"/>
-                  <rect x="16.6" y="16.6" width="2.4" height="2.4"/>
+                <g fill="currentColor">
+                  <rect x="11" y="2" width="2" height="4"/><rect x="11" y="18" width="2" height="4"/>
+                  <rect x="2" y="11" width="4" height="2"/><rect x="18" y="11" width="4" height="2"/>
+                  <rect x="5" y="5" width="2.4" height="2.4"/><rect x="16.6" y="5" width="2.4" height="2.4"/>
+                  <rect x="5" y="16.6" width="2.4" height="2.4"/><rect x="16.6" y="16.6" width="2.4" height="2.4"/>
                   <rect x="10.8" y="10.8" width="2.4" height="2.4"/>
                 </g>
               </svg>
@@ -1032,211 +571,169 @@
               </div>
             </div>
             <div class="telemetry-col telemetry-col--right">
-              <div><span class="telemetry-k">ARCHIVE ACCESS :</span> <span class="telemetry-v telemetry-v--ok">GRANTED</span></div>
               <div><span class="telemetry-k">DISCIPLINE :</span> <span class="telemetry-v">HOST ≠ HIL</span></div>
+              <div><span class="telemetry-k">HANDLE :</span> <span class="telemetry-v">ZIJUEYI1</span></div>
             </div>
           </div>
 
-          <!-- Signature High-Contrast Blue/Violet + Chartreuse Dot-Matrix Canvas & Cutout Block -->
+          <!-- Cobalt-Violet + Cyan & Chartreuse Radial Dot-Matrix Stage + Stepped Architectural Cutout -->
           <div class="about-stage-wrap">
             <div class="about-dot-stage">
               <canvas class="about-dot-canvas" id="about-dot-canvas" aria-hidden="true"></canvas>
             </div>
-
             <div class="about-cutout">
               <div class="encrypted-meta">
-                <div>ENCRYPTED MESSAGE : <strong>TRUE</strong></div>
-                <div>FROM : <mark class="hl-lime-sm">EVAN YI</mark></div>
+                <div>ENCRYPTED MESSAGE : TRUE</div>
+                <div>FROM : <mark class="hl-inline">EVAN YI</mark></div>
               </div>
               <h2 class="about-headline">
-                Systems built to be <mark class="hl-lime">measured,</mark><br><mark class="hl-lime">tested, and verified.</mark>
+                Systems built to be <mark class="hl-word">measured,</mark><br><mark class="hl-word">tested, and verified.</mark>
               </h2>
             </div>
           </div>
 
-          <div class="about-content">
-            <div class="about-bio-grid">
+          <div class="editorial-section">
+            <div class="about-editorial-grid">
               <div class="about-prose">
-                <p>
-                  I'm <strong>Evan Yi</strong> (<code>zijueyi1</code>), an embedded, RTOS, video/RTSP, and local-AI systems engineer based in Shanghai. I help hardware and software teams turn tightly coupled prototypes into clean, byte-audited, host-testable systems.
+                <p class="lead-para">
+                  I'm <strong>Evan Yi</strong> (<code>zijueyi1</code>), an embedded, RTOS, video/RTSP, robotics, and on-device AI systems engineer based in Shanghai. I help hardware and software teams turn tightly coupled prototypes into clean, byte-audited, host-testable systems.
                 </p>
                 <p>
-                  My engineering philosophy is built on three non-negotiables: <strong>measured budgets over guesses</strong> (linker <code>.map</code> ledgers and SHA-256 build parity), <strong>host-testability by design</strong> (decoupling pure parsers, state machines, and control guards so ASan/UBSan and fuzz harnesses run in seconds), and <strong>radical honesty about scope</strong> — explicitly separating host/CI verification from physical hardware-in-the-loop (HIL) validation.
+                  My engineering discipline rests on three non-negotiables: <strong>measured budgets over guesses</strong> (linker <code>.map</code> ledgers and SHA-256 build parity), <strong>host-testability by design</strong> (isolating pure parsers, state machines, and control guards so ASan/UBSan and fuzz harnesses run in seconds), and <strong>radical honesty about scope</strong> — explicitly separating host/CI verification from physical hardware-in-the-loop (HIL) validation.
                 </p>
-                <div class="hero-actions" style="margin-top: 16px;">
-                  <button class="btn btn-lime btn-sm" type="button" data-open-app="stack">Inspect Technical Stack →</button>
-                  <button class="btn btn-ink btn-sm" type="button" data-open-app="contact">Start a Conversation</button>
+                <div class="editorial-actions">
+                  <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" data-open-app="contact">START A CONVERSATION</button>
+                  <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button" data-open-app="proof">INSPECT CI PROOF →</button>
                 </div>
               </div>
-
-              <div class="about-stats-col">
-                <div class="stat-block">
-                  <div class="stat-kicker">STAT [01] // PUBLIC CODEBASE</div>
-                  <div class="stat-val">06 Tier-1 Repos</div>
-                  <p class="stat-desc">MIT &amp; Apache-2.0 repositories across STM32, ESP32, LVGL, RTSP/H.264, AUTOSAR CP patterns, and ROS 2 with passing GitHub Actions CI.</p>
+              <div class="about-metrics-rail">
+                <div class="about-metric-row">
+                  <span class="mono-kicker">01 // PUBLIC CODEBASE</span>
+                  <div class="about-metric-val">06 Tier-1 + 03 Archive</div>
+                  <p>MIT &amp; Apache-2.0 flagship repos plus 3 clearly-bounded Batch-4 showcase/copyleft repos with 9/9 passing GitHub Actions CI.</p>
                 </div>
-                <div class="stat-block">
-                  <div class="stat-kicker">STAT [02] // VERIFICATION RIGOR</div>
-                  <div class="stat-val">1,500+ Checks</div>
-                  <p class="stat-desc">Host behavioral assertions, 6,000-block fuzz runs, CTest protocol races, and mechanical static include audits under ASan/UBSan.</p>
+                <div class="about-metric-row">
+                  <span class="mono-kicker">02 // VERIFICATION RIGOR</span>
+                  <div class="about-metric-val">1,500+ Automated Checks</div>
+                  <p>ASan/UBSan suites, 6,000-block fuzz runs, CTest protocol concurrency races, and mechanical static include audits.</p>
                 </div>
-                <div class="stat-block">
-                  <div class="stat-kicker">STAT [03] // LOCAL AI PRODUCT</div>
-                  <div class="stat-val">0 B Uploaded</div>
-                  <p class="stat-desc">Creator of LocalAlly — 100% on-device live bilingual voice translation and lip-sync for Apple silicon Macs.</p>
+                <div class="about-metric-row">
+                  <span class="mono-kicker">03 // LOCAL AI PRODUCT</span>
+                  <div class="about-metric-val">0 B Uploaded (LocalAlly)</div>
+                  <p>Creator of LocalAlly — 100% on-device live bilingual voice translation and virtual camera lip-sync for Apple silicon Macs.</p>
                 </div>
               </div>
             </div>
 
-            <div class="ledger-section">
-              <p class="ledger-kicker">BACKGROUND &amp; EDUCATION // DESENSITIZED RECORD</p>
-              <ol class="timeline-list">
-                <li class="timeline-item">
-                  <div class="timeline-date">February 2026 – October 2026</div>
-                  <div>
-                    <h3 class="timeline-role">Automotive Embedded Software Intern</h3>
-                    <p class="timeline-org">Automotive Embedded Middleware (NDA)</p>
-                    <p class="timeline-desc">Developed automotive embedded middleware in C covering multicore communication, fault management, and RTOS integration; performed memory and system-level root-cause debugging and built Python/Bash validation tooling.</p>
+            <div class="about-record-section">
+              <div class="mono-kicker-bar">
+                <span>BACKGROUND &amp; EDUCATION // DESENSITIZED ENGINEERING RECORD</span>
+                <span>SHANGHAI · CST (UTC+8)</span>
+              </div>
+              <div class="ledger-table">
+                <div class="ledger-row ledger-row--static">
+                  <span class="ledger-idx">[01]</span>
+                  <div class="ledger-main">
+                    <div class="ledger-title">Automotive Embedded Software Intern — Automotive Embedded Middleware</div>
+                    <div class="ledger-sub">Developed automotive embedded middleware in C covering multicore communication, fault management, and RTOS integration; performed memory and system-level root-cause debugging and built Python/Bash validation tooling.</div>
                   </div>
-                </li>
-                <li class="timeline-item">
-                  <div class="timeline-date">2024 – 2027 (Expected)</div>
-                  <div>
-                    <h3 class="timeline-role">M.Eng. in Vehicle Engineering</h3>
-                    <p class="timeline-org">Wuhan University of Technology</p>
+                  <div class="ledger-meta">
+                    <div>TERM : FEB 2026 – OCT 2026</div>
+                    <div>SCOPE : NDA / DESENSITIZED</div>
                   </div>
-                </li>
-                <li class="timeline-item">
-                  <div class="timeline-date">2020 – 2024</div>
-                  <div>
-                    <h3 class="timeline-role">B.Eng. in Vehicle Engineering</h3>
-                    <p class="timeline-org">Zhejiang University of Technology</p>
+                </div>
+                <div class="ledger-row ledger-row--static">
+                  <span class="ledger-idx">[02]</span>
+                  <div class="ledger-main">
+                    <div class="ledger-title">M.Eng. in Vehicle Engineering — Wuhan University of Technology</div>
+                    <div class="ledger-sub">Graduate engineering research across embedded control, real-time systems, and software verification.</div>
                   </div>
-                </li>
-              </ol>
+                  <div class="ledger-meta">
+                    <div>TERM : 2024 – 2027 (EXPECTED)</div>
+                    <div>DEGREE : M.ENG.</div>
+                  </div>
+                </div>
+                <div class="ledger-row ledger-row--static">
+                  <span class="ledger-idx">[03]</span>
+                  <div class="ledger-main">
+                    <div class="ledger-title">B.Eng. in Vehicle Engineering — Zhejiang University of Technology</div>
+                    <div class="ledger-sub">Undergraduate foundation in embedded systems, control engineering, and mechatronics.</div>
+                  </div>
+                  <div class="ledger-meta">
+                    <div>TERM : 2020 – 2024</div>
+                    <div>DEGREE : B.ENG.</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ******************************************************************
-           WINDOW 5: STACK (Engineering Capability Matrix)
+           WINDOW 4: STACK (Lab Standup 4.0 Tile Matrix + Verification Scope)
            ****************************************************************** -->
-      <section
-        class="os-window"
-        id="win-stack"
-        data-window="stack"
-        role="dialog"
-        aria-labelledby="win-title-stack"
-        hidden
-      >
+      <section class="os-window" id="win-stack" data-window="stack" role="dialog" aria-labelledby="win-title-stack" hidden>
         <header class="os-window-titlebar" data-drag-handle="stack">
           <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <rect x="4" y="4" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
-                <rect x="7" y="7" width="4" height="4" fill="#0EA5E9"/>
-              </svg>
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="8" r="1.2" fill="currentColor"/><circle cx="10" cy="8" r="1.2" fill="currentColor"/></svg>
             </span>
-            <span class="os-window-title" id="win-title-stack">Stack</span>
-            <span class="os-window-subtitle">// Capability Matrix &amp; Verification Discipline</span>
+            <span class="os-window-title" id="win-title-stack">Lab Standup 4.0 — Stack Matrix</span>
           </div>
           <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="stack" aria-label="Minimize Stack">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="stack" aria-label="Minimize Stack">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="stack" aria-label="Maximize Stack">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="stack" aria-label="Maximize Stack">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </button>
             <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="stack" aria-label="Close Stack">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
 
-        <div class="os-window-body">
-          <div class="window-pad">
-            <div class="window-intro-header">
-              <p class="window-kicker">ENGINEERING CAPABILITY MATRIX</p>
-              <h2 class="window-h1">Full-stack <mark class="hl-lime">low-level</mark> architecture &amp; verification</h2>
-              <p class="window-lead">From bare-metal Cortex-M7 DMA/MPU cache coherency and FreeRTOS bootloaders to POSIX C11 RTSP streaming, ROS 2 CAN-FD control, and Apple silicon on-device AI.</p>
+        <div class="os-window-body" id="stack-scroll-body" data-smooth-scroll>
+          <div class="standup-stage">
+            <div class="standup-header">
+              <div class="standup-brand">
+                <span class="standup-live-dot" aria-hidden="true"></span>
+                <span class="standup-title">Lab Standup 4.0</span>
+                <span class="standup-tag">8 ACTIVE SUBSYSTEM NODES</span>
+              </div>
+              <div class="standup-timer tabular" id="standup-timer">00:00</div>
             </div>
 
-            <div class="stack-grid">
-              <article class="stack-card">
-                <div class="stack-code">DOMAIN 01 // EMBEDDED &amp; MCU FIRMWARE</div>
-                <h3>Bare-Metal C11 / C++17 &amp; Memory Audits</h3>
-                <p>Layered refactoring of monolithic firmware, DMA/AXI SRAM D-Cache coherency via MPU &amp; linker scripts, dual-image Ymodem bootloaders, and byte-level <code>.map</code> flash/RAM accounting.</p>
-                <div class="tag-chips">
-                  <span class="tag-chip">STM32 F4 / H7</span>
-                  <span class="tag-chip">ESP32-S3 / WROOM-32</span>
-                  <span class="tag-chip">arm-none-eabi</span>
-                  <span class="tag-chip">DMA / MPU</span>
-                  <span class="tag-chip">.map Ledgers</span>
-                </div>
-              </article>
-
-              <article class="stack-card">
-                <div class="stack-code">DOMAIN 02 // RTOS &amp; AUTOMOTIVE PATTERNS</div>
-                <h3>FreeRTOS, LVGL &amp; AUTOSAR CP Layering</h3>
-                <p>Deterministic task pipelines, bounded queue backpressure, zero-allocation LVGL navigation kernels with headless SDL2 simulation, and AUTOSAR CP-aligned static boundary audits.</p>
-                <div class="tag-chips">
-                  <span class="tag-chip">FreeRTOS / CMSIS-RTOS2</span>
-                  <span class="tag-chip">LVGL 8.3 / 9.2</span>
-                  <span class="tag-chip">Headless SDL2</span>
-                  <span class="tag-chip">AUTOSAR CP Patterns</span>
-                </div>
-              </article>
-
-              <article class="stack-card">
-                <div class="stack-code">DOMAIN 03 // VIDEO, RTSP &amp; MEDIA</div>
-                <h3>Clean-Room RTSP / H.264 RTP &amp; FFmpeg</h3>
-                <p>Zero-SDK POSIX C11 RFC 2326 control planes, RFC 6184 H.264 FU-A packetization, dynamic SPS/PPS SDP generation, <code>CLOCK_MONOTONIC</code> pacing, and automated FFmpeg/<code>ffplay</code> decode verification.</p>
-                <div class="tag-chips">
-                  <span class="tag-chip">RTSP / RFC 2326</span>
-                  <span class="tag-chip">H.264 RTP FU-A</span>
-                  <span class="tag-chip">FFmpeg / ffplay</span>
-                  <span class="tag-chip">POSIX pthreads</span>
-                </div>
-              </article>
-
-              <article class="stack-card">
-                <div class="stack-code">DOMAIN 04 // EMBEDDED LINUX &amp; ROBOTICS</div>
-                <h3>SocketCAN, CAN-FD &amp; ROS 2 Humble</h3>
-                <p>Linux device-driver integration, ROS-header-free synchronous SocketCAN CAN-FD transports with bounded <code>ppoll</code> and ordered fault timelines, plus <code>ros2_control</code> and MoveIt stacks.</p>
-                <div class="tag-chips">
-                  <span class="tag-chip">Embedded Linux</span>
-                  <span class="tag-chip">SocketCAN / CAN-FD</span>
-                  <span class="tag-chip">ROS 2 Humble</span>
-                  <span class="tag-chip">BLE GATT / MQTT</span>
-                </div>
-              </article>
-
-              <article class="stack-card stack-card--wide">
-                <div class="stack-code">DOMAIN 05 // LOCAL AI &amp; DETERMINISTIC VERIFICATION</div>
-                <h3>On-Device Apple Silicon AI &amp; Sanitizer-First CI</h3>
-                <p>Shipping privacy-first local speech/translation workflows (<code>LocalAlly</code>, 0 B cloud upload in local mode), bounded RKNN tensor decoding, and reproducible GitHub Actions CI with ASan, UBSan, fuzz suites, and cross-compilation gates.</p>
-                <div class="tag-chips">
-                  <span class="tag-chip">Apple Silicon Local AI</span>
-                  <span class="tag-chip">ASan / UBSan</span>
-                  <span class="tag-chip">CTest &amp; Fuzz Harnesses</span>
-                  <span class="tag-chip">CMake / PlatformIO</span>
-                  <span class="tag-chip">GitHub Actions CI</span>
-                </div>
-              </article>
+            <div class="standup-grid" id="standup-grid">
+              <!-- 8 Interactive Subsystem Nodes rendered by app.js -->
             </div>
 
-            <div class="boundary-split" aria-label="Verification scope boundary">
-              <div class="boundary-box boundary-box--ci">
-                <h4>● Verified in Public CI (Host &amp; Cross-Build)</h4>
+            <div class="standup-toolbar">
+              <div class="standup-note-bar" id="standup-note-bar">Click any subsystem node to inspect measured deliverables and host vs. target boundaries.</div>
+              <div class="standup-actions">
+                <button class="standup-pill-btn" type="button" id="standup-ping-btn">Ping CI</button>
+                <button class="standup-pill-btn standup-pill-btn--accent" type="button" data-open-app="contact">Hire Evan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="editorial-section">
+            <div class="mono-kicker-bar">
+              <span>VERIFICATION DISCIPLINE // HOST CI VS. HARDWARE-IN-THE-LOOP</span>
+              <span>HONEST BOUNDARY POLICY</span>
+            </div>
+            <div class="boundary-editorial-split">
+              <div class="boundary-col">
+                <div class="mono-kicker">01 // VERIFIED IN PUBLIC CI (HOST &amp; CROSS-BUILD)</div>
                 <ul>
-                  <li>ASan / UBSan behavioral suites, 6,000-block fuzz runs, CTest concurrency races, and static include audits on every push.</li>
+                  <li>ASan / UBSan behavioral suites, 6,000-block fuzz runs, CTest protocol concurrency races, and mechanical static include audits on every push.</li>
                   <li>Reproducible cross-builds for ESP32-S3, WROOM-32, Cortex-M4/M7, STM32F411 dual-image ELF, and ROS 2 Humble containers.</li>
-                  <li>Headless SDL2 LVGL framebuffers and loopback <code>ffplay</code> 720p H.264 stream decoding.</li>
+                  <li>Headless SDL2 LVGL framebuffers (<code>480×320</code>) and loopback <code>ffplay</code> <code>1280×720</code> H.264 stream decoding.</li>
                 </ul>
               </div>
-              <div class="boundary-box boundary-box--hil">
-                <h4>◌ Hardware-in-the-Loop (Customer Target Scope)</h4>
+              <div class="boundary-col">
+                <div class="mono-kicker">02 // HARDWARE-IN-THE-LOOP (CUSTOMER TARGET SCOPE)</div>
                 <ul>
                   <li>Physical board bring-up, BLE/RF radio tuning, analog shunt calibration, and real actuator CAN-FD bus timing require target hardware or remote lab access.</li>
                   <li>Every engagement defines host-verified milestones upfront alongside a concrete on-target HIL validation checklist for your bench.</li>
@@ -1248,360 +745,555 @@
       </section>
 
       <!-- ******************************************************************
-           WINDOW 6: CONTACT
+           WINDOW 5: SHOWCASE (3D Cylindrical Ring Carousel + Grid Toggle)
            ****************************************************************** -->
-      <section
-        class="os-window"
-        id="win-contact"
-        data-window="contact"
-        role="dialog"
-        aria-labelledby="win-title-contact"
-        hidden
-      >
-        <header class="os-window-titlebar" data-drag-handle="contact">
+      <section class="os-window" id="win-showcase" data-window="showcase" role="dialog" aria-labelledby="win-title-showcase" hidden>
+        <header class="os-window-titlebar" data-drag-handle="showcase">
           <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <rect x="2" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
-                <path d="M3 5.5L9 10L15 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="6.2" r="1.3" fill="currentColor"/><path d="M3.2 12L6.6 8.6L9.1 11L11.1 9L13 12H3.2Z" fill="currentColor"/></svg>
             </span>
-            <span class="os-window-title" id="win-title-contact">Contact</span>
-            <span class="os-window-subtitle">// Upwork Rising Talent · Direct Email · GitHub</span>
+            <span class="os-window-title" id="win-title-showcase">Showcase</span>
           </div>
           <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="contact" aria-label="Minimize Contact">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="showcase" aria-label="Minimize Showcase">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="contact" aria-label="Maximize Contact">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="showcase" aria-label="Maximize Showcase">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="contact" aria-label="Close Contact">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="showcase" aria-label="Close Showcase">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
 
-        <div class="os-window-body">
-          <div class="window-pad">
-            <div class="contact-status-banner">
-              <div class="contact-status-left">
-                <span class="pulse-dot" aria-hidden="true"></span>
-                <span>AVAILABLE 30+ HRS/WEEK · SHANGHAI (CST / UTC+8)</span>
+        <div class="os-window-body os-window-body--gallery" id="showcase-scroll-body">
+          <!-- 3D Cylindrical Ring Carousel Stage -->
+          <div class="carousel-view" id="showcase-carousel-view">
+            <div class="carousel-caption-bar">
+              <span class="mono" id="carousel-active-index">01 / 10</span>
+              <span class="carousel-active-title" id="carousel-active-title">lvgl-pagekit — 480×320 Real Framebuffer</span>
+              <button class="mono-inline-link" type="button" id="carousel-open-case">INSPECT CASE ↗</button>
+            </div>
+
+            <div class="carousel-stage" id="carousel-stage" tabindex="0" aria-label="3D cylindrical showcase carousel. Drag horizontally or use arrow keys.">
+              <div class="carousel-ring" id="carousel-ring">
+                <!-- 10 3D ring cards + floor mirror reflections populated by app.js -->
               </div>
-              <span class="hl-lime-sm mono">UPWORK RISING TALENT</span>
+            </div>
+          </div>
+
+          <!-- Grid View -->
+          <div class="showcase-grid-view" id="showcase-grid-view" hidden>
+            <div class="showcase-grid" id="showcase-grid"></div>
+          </div>
+
+          <!-- Bottom Segmented Controls (< | Carousel / Grid | >) -->
+          <div class="showcase-controls">
+            <button class="gallery-circle-btn" type="button" id="carousel-prev" aria-label="Previous slide">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+
+            <div class="gallery-mode-pill" role="tablist" aria-label="Showcase view mode">
+              <button class="gallery-mode-btn is-active" type="button" role="tab" aria-selected="true" data-gallery-mode="carousel">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5" y="2.5" width="6" height="11" rx="1.2" fill="currentColor"/><rect x="1.5" y="4.5" width="2.2" height="7" rx="0.8" fill="currentColor" opacity="0.65"/><rect x="12.3" y="4.5" width="2.2" height="7" rx="0.8" fill="currentColor" opacity="0.65"/></svg>
+                <span>Carousel</span>
+              </button>
+              <button class="gallery-mode-btn" type="button" role="tab" aria-selected="false" data-gallery-mode="grid">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="4.5" height="4.5" rx="0.8" fill="currentColor"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="0.8" fill="currentColor"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="0.8" fill="currentColor"/><rect x="9" y="9" width="4.5" height="4.5" rx="0.8" fill="currentColor"/></svg>
+                <span>Grid</span>
+              </button>
             </div>
 
-            <div class="contact-grid">
-              <article class="contact-card contact-card--primary">
-                <span class="contact-card-kicker">PRIMARY ENGAGEMENT CHANNEL</span>
-                <h3>Hire or Message on Upwork</h3>
-                <p>Upwork Rising Talent specializing in STM32/ESP32 firmware refactoring, RTOS &amp; LVGL architecture, RTSP/H.264 Linux media pipelines, ROS 2 CAN-FD stacks, and local AI tooling.</p>
-                <div class="hero-actions" style="margin-top: 4px;">
-                  <a class="btn btn-lime" href="https://www.upwork.com/freelancers/~014cf8c6523558d6de" target="_blank" rel="noopener noreferrer">Open Upwork Profile ↗</a>
-                </div>
-              </article>
+            <button class="gallery-circle-btn" type="button" id="carousel-next" aria-label="Next slide">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
 
-              <article class="contact-card">
-                <span class="contact-card-kicker">DIRECT EMAIL</span>
-                <h3>Write Directly</h3>
-                <p>Send your target MCU/SoC, toolchain, and goals. I reply quickly with clear engineering questions and milestone boundaries.</p>
-                <div class="email-copy-row">
-                  <span class="email-addr">evan.xuyi1@gmail.com</span>
-                  <button class="btn btn-ink btn-sm mono" type="button" id="copy-email-btn" data-copy-email="evan.xuyi1@gmail.com">Copy</button>
-                </div>
-                <div>
-                  <a class="text-link mono" href="mailto:evan.xuyi1@gmail.com">Open default mail client ↗</a>
-                </div>
-              </article>
+      <!-- ******************************************************************
+           WINDOW 6: LOCALALLY STUDIO (Minimalist On-Device Demo Player)
+           ****************************************************************** -->
+      <section class="os-window" id="win-localally" data-window="localally" role="dialog" aria-labelledby="win-title-localally" hidden>
+        <header class="os-window-titlebar" data-drag-handle="localally">
+          <div class="os-window-title-group">
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" fill="currentColor"/><path d="M5 8V8.01M7 5.5V10.5M9 4.2V11.8M11 6.5V9.5" stroke="#D1FA17" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="os-window-title" id="win-title-localally">LocalAlly Studio</span>
+          </div>
+          <div class="os-window-controls">
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="localally" aria-label="Minimize LocalAlly Studio">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="localally" aria-label="Maximize LocalAlly Studio">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="localally" aria-label="Close LocalAlly Studio">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </header>
 
-              <article class="contact-card">
-                <span class="contact-card-kicker">PUBLIC EVIDENCE</span>
-                <h3>GitHub @zijueyi1</h3>
-                <p>Inspect commit history, CI logs, host test suites, <code>.map</code> memory ledgers, and architecture docs directly in the open.</p>
-                <div style="margin-top: auto; padding-top: 6px;">
-                  <a class="btn btn-outline btn-sm" href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">github.com/zijueyi1 ↗</a>
-                </div>
-              </article>
+        <div class="os-window-body" id="localally-scroll-body" data-smooth-scroll>
+          <!-- Minimalist Dark Studio Demo Player -->
+          <div class="studio-player">
+            <div class="studio-stage">
+              <div class="studio-stage-top">
+                <span class="mono studio-badge">● ON-DEVICE DEMO // APPLE SILICON MAC</span>
+                <span class="mono studio-zero-pill">0 B UPLOADED</span>
+              </div>
+
+              <div class="studio-dialogue" id="studio-dialogue" aria-live="polite">
+                <div class="studio-speaker mono" id="studio-speaker">JAMIE · EN → 中文 · LIVE CAPTION</div>
+                <div class="studio-orig" id="studio-orig">"Can we ship the prototype this Friday?"</div>
+                <div class="studio-trans" id="studio-trans">"这周五能寄出样机吗？"</div>
+                <div class="studio-companion mono" id="studio-companion">LOCAL RECALL [Pilot brief.pdf]: 12 pilot devices · Confirm shipping address before Friday</div>
+              </div>
+
+              <canvas class="studio-wave-canvas" id="studio-wave-canvas" aria-hidden="true"></canvas>
             </div>
 
-            <div class="brief-checklist">
-              <h4>Helpful context for your first message</h4>
-              <ul>
-                <li>Target MCU / SoC &amp; RTOS / Linux version</li>
-                <li>Build toolchain (CMake, PlatformIO, ESP-IDF, Yocto)</li>
-                <li>Host simulation vs. target hardware HIL needs</li>
-                <li>Key constraints (Flash/RAM budget, latency, timeline)</li>
-              </ul>
+            <div class="studio-controls">
+              <button class="studio-play-btn" type="button" id="studio-play-btn" aria-label="Pause demo playback">
+                <svg viewBox="0 0 14 14" fill="none" id="studio-play-icon"><rect x="3" y="2.5" width="2.8" height="9" rx="0.8" fill="currentColor"/><rect x="8.2" y="2.5" width="2.8" height="9" rx="0.8" fill="currentColor"/></svg>
+              </button>
+              <span class="mono tabular studio-time" id="studio-time">00:00 / 00:18</span>
+              <input class="studio-scrubber" id="studio-scrubber" type="range" min="0" max="1000" value="0" aria-label="Scrub LocalAlly bilingual demo timeline">
+              <a class="ed-btn ed-btn--lime ed-btn--sm" href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">GETLOCALALLY.COM ↗</a>
+            </div>
+          </div>
+
+          <div class="editorial-section">
+            <div class="localally-intro-row">
+              <div>
+                <div class="mono-kicker">BUILT BY EVAN YI // LIVE EARLY ACCESS PRODUCT</div>
+                <h2 class="section-display-title section-display-title--sm">Your voice, in <mark class="hl-word">their language.</mark></h2>
+              </div>
+              <p class="work-index-lead">LocalAlly translates live bilingual conversations in your own voice. Captions, two-way voice synthesis, virtual camera lip-sync, and local file recall run locally on Apple silicon — uploading zero bytes in local mode.</p>
+            </div>
+
+            <div class="localally-spec-grid">
+              <div class="localally-spec-col">
+                <div class="mono-kicker">01 // PRIVATE BY DEFAULT</div>
+                <p>In local mode, your Mac handles speech recognition, translation, and voice synthesis end-to-end. Zero bytes of meeting audio, video, or transcripts leave your device.</p>
+              </div>
+              <div class="localally-spec-col">
+                <div class="mono-kicker">02 // TWO-WAY VOICE &amp; LIP-SYNC</div>
+                <p>Speak in your own voice and interrupt naturally with two-way audio while a virtual camera matches your lips to the live translated output.</p>
+              </div>
+              <div class="localally-spec-col">
+                <div class="mono-kicker">03 // LOCAL FILE RECALL &amp; PRICING</div>
+                <p>Pull exact specs from local PDFs/notes mid-meeting (MCP assistant connections planned). <strong>Free ($0)</strong> local trial; <strong>Pro</strong> one-time purchase with BYOK support.</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ******************************************************************
-           WINDOW 7: ARCHIVE (Batch-4 Showcase Repos & License Boundaries)
+           WINDOW 7: CONTACT (Floating Apple Mail-Style Compose Window)
            ****************************************************************** -->
-      <section
-        class="os-window"
-        id="win-archive"
-        data-window="archive"
-        role="dialog"
-        aria-labelledby="win-title-archive"
-        hidden
-      >
-        <header class="os-window-titlebar" data-drag-handle="archive">
+      <section class="os-window os-window--compact" id="win-contact" data-window="contact" role="dialog" aria-labelledby="win-title-contact" hidden>
+        <header class="os-window-titlebar" data-drag-handle="contact">
           <div class="os-window-title-group">
-            <span class="os-window-icon" aria-hidden="true">
-              <svg viewBox="0 0 18 18" fill="none" width="16" height="16">
-                <rect x="2" y="3" width="14" height="3.5" rx="1" fill="currentColor"/>
-                <path d="M3.5 7.5H14.5V14C14.5 14.8 13.8 15.5 13 15.5H5C4.2 15.5 3.5 14.8 3.5 14V7.5Z" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 4.4L8 8.8L13.5 4.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
             </span>
-            <span class="os-window-title" id="win-title-archive">Archive</span>
-            <span class="os-window-subtitle">// Batch-4 Showcase &amp; Copyleft Repositories</span>
+            <span class="os-window-title" id="win-title-contact">Contact</span>
           </div>
           <div class="os-window-controls">
-            <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" data-target="archive" aria-label="Minimize Archive">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2 8.5H10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="contact" aria-label="Minimize Contact">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" data-target="archive" aria-label="Maximize Archive">
-              <svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2.2" width="8" height="7.6" rx="1.2" stroke="currentColor" stroke-width="1.6"/></svg>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="contact" aria-label="Maximize Contact">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
             </button>
-            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="archive" aria-label="Close Archive">
-              <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="contact" aria-label="Close Contact">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
             </button>
           </div>
         </header>
 
-        <div class="os-window-body">
-          <div class="window-pad">
-            <div class="window-intro-header">
-              <p class="window-kicker">ARCHIVE VAULT // BATCH-4 REPOSITORIES</p>
-              <h2 class="window-h1">Additional <mark class="hl-lime">showcase</mark> &amp; copyleft engineering work</h2>
-              <p class="window-lead">Three additional public repositories with active GitHub Actions CI — kept separate from Tier-1 MIT/Apache-2.0 deliverables so every vendor notice, GPL-3.0 copyleft obligation, and non-commercial showcase boundary stays crystal clear.</p>
+        <div class="os-window-body os-window-body--mail" id="contact-scroll-body">
+          <!-- Apple Mail Utility Toolbar -->
+          <div class="mail-toolbar">
+            <div class="mail-toolbar-left">
+              <button class="mail-send-btn" type="button" id="mail-send-btn">
+                <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 6.8L12.5 2L9.4 12.2L6.8 8.3L1.5 6.8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                <span>Send</span>
+              </button>
+              <button class="mail-action-btn" type="button" id="copy-email-btn" data-copy-email="evan.xuyi1@gmail.com">Copy Email</button>
+            </div>
+            <div class="mail-location-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Shanghai CST · 30+ hrs/wk</span>
+            </div>
+          </div>
+
+          <form class="mail-compose-form" id="mail-compose-form">
+            <div class="mail-field-row">
+              <label class="mail-field-label" for="mail-to">To:</label>
+              <div class="mail-field-value mail-to-chip">
+                <span id="mail-to">evan.xuyi1@gmail.com</span>
+              </div>
             </div>
 
-            <div class="archive-notice">
-              <strong>License Transparency</strong> Always check each repository's <code>LICENSE</code> and <code>NOTICE</code> before reuse: <code>mqtt-gateway</code> is a GPL-3.0 copyleft fork, and <code>split-brain-robot-stack</code> carries no top-level license (capability sample only, not for sale).
+            <div class="mail-field-row">
+              <span class="mail-field-label">Links:</span>
+              <div class="mail-quick-links">
+                <a class="mail-link-chip mail-link-chip--accent" href="https://www.upwork.com/freelancers/~014cf8c6523558d6de" target="_blank" rel="noopener noreferrer">Upwork Rising Talent ↗</a>
+                <a class="mail-link-chip" href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">GitHub @zijueyi1 ↗</a>
+                <a class="mail-link-chip" href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">LocalAlly ↗</a>
+              </div>
             </div>
 
-            <div class="archive-list">
-              <!-- Archive 01: h7-scope -->
-              <article class="archive-card">
-                <div class="archive-card-head">
-                  <div class="archive-title-group">
-                    <h3><a href="https://github.com/zijueyi1/h7-scope" target="_blank" rel="noopener noreferrer">h7-scope</a></h3>
-                    <span class="card-license">MIT (src/) + Vendor NOTICE</span>
-                  </div>
-                  <a href="https://github.com/zijueyi1/h7-scope/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="h7-scope CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/h7-scope/actions/workflows/ci.yml/badge.svg" alt="h7-scope CI" height="19">
-                  </a>
-                </div>
-                <p class="card-tagline">STM32H753ZI Single-Channel Digital Oscilloscope — DMA / AXI SRAM D-Cache Coherency via MPU</p>
-                <p class="card-desc">15 hand-written C source/header files solving Cortex-M7 DMA/D-Cache incoherency by synchronizing section attribute (<code>.adc_buffer</code>), forked linker script (8 KB alignment reclaiming 7,840 B <code>.bss</code>), and MPU Region 0 before <code>SCB_EnableDCache()</code>, feeding a 1024-pt CMSIS-DSP real FFT and fixed 6,167 B USB CDC frames at 33 ms period.</p>
-                <div class="archive-metrics">
-                  <div class="kpi-chip"><span class="kpi-val">126,392 B</span><span class="kpi-lbl">FLASH (6.03% of 2 MB)</span></div>
-                  <div class="kpi-chip"><span class="kpi-val">89,416 B</span><span class="kpi-lbl">RAM_D1 (17.05%)</span></div>
-                  <div class="kpi-chip"><span class="kpi-val">145 Checks</span><span class="kpi-lbl">Host + ELF placement CI</span></div>
-                </div>
-                <p class="scope-note"><strong>License &amp; Boundary</strong> MIT covers hand-written <code>src/</code>, build description, and docs; vendored STM32Cube FW_H7 / CMSIS / FreeRTOS / ST USB Device Library (<code>SLA0044</code>) keep their own terms in <code>NOTICE</code>. Free-run single channel only; no desktop viewer or physical board waveform capture claimed.</p>
-                <div class="card-actions">
-                  <div class="card-links">
-                    <a class="text-link" href="https://github.com/zijueyi1/h7-scope" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a class="text-link" href="https://github.com/zijueyi1/h7-scope/blob/main/docs/flash-budget.md" target="_blank" rel="noopener noreferrer">Flash Budget ↗</a>
-                    <a class="text-link" href="https://github.com/zijueyi1/h7-scope/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>
-                  </div>
-                </div>
-              </article>
+            <div class="mail-field-row">
+              <label class="mail-field-label" for="mail-subject">Subject:</label>
+              <input class="mail-input" id="mail-subject" name="subject" type="text" value="Embedded / Video Systems Inquiry" autocomplete="off">
+            </div>
 
-              <!-- Archive 02: mqtt-gateway -->
-              <article class="archive-card">
-                <div class="archive-card-head">
-                  <div class="archive-title-group">
-                    <h3><a href="https://github.com/zijueyi1/mqtt-gateway" target="_blank" rel="noopener noreferrer">mqtt-gateway</a></h3>
-                    <span class="card-license card-license--gpl">GPL-3.0 Fork (Copyleft)</span>
-                  </div>
-                  <a href="https://github.com/zijueyi1/mqtt-gateway/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="mqtt-gateway CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/mqtt-gateway/actions/workflows/ci.yml/badge.svg" alt="mqtt-gateway CI" height="19">
-                  </a>
-                </div>
-                <p class="card-tagline">Layered ESP32 433 MHz RF / IR / BLE / LoRa-to-MQTT Gateway (OpenMQTTGateway Fork)</p>
-                <p class="card-desc">Refactored <code>main/main.cpp</code> from <strong>3,839 → 51 lines</strong> across 7 layers (<code>core</code>, <code>gateway</code>, <code>sensor</code>, <code>actuator</code>, <code>board</code>, <code>net</code>, <code>ui</code>) with pinned <code>espressif32@6.9.0</code> builds, cleared external default OTA URLs, hardened OTA/BLE lock recovery, ONOFF GPIO/pulse clamping <code>[1, 5000] ms</code>, and ASan/UBSan host behavioral suites.</p>
-                <div class="archive-metrics">
-                  <div class="kpi-chip"><span class="kpi-val">3,839 → 51</span><span class="kpi-lbl">main.cpp LOC</span></div>
-                  <div class="kpi-chip"><span class="kpi-val">65.3% / 70.2%</span><span class="kpi-lbl">RF / IR Flash slot</span></div>
-                  <div class="kpi-chip"><span class="kpi-val">+144 B</span><span class="kpi-lbl">+0.01% vs baseline</span></div>
-                </div>
-                <p class="scope-note scope-note--boundary"><strong>License &amp; Boundary</strong> Strictly a <strong>GPL-3.0</strong> fork of OpenMQTTGateway — entire repository descends from OpenMQTTGateway and must be redistributed under GPL-3.0 (<code>LICENSE.txt</code> &amp; <code>NOTICE</code>). Verified via host ASan/UBSan tests and pinned PlatformIO builds; no physical RF/IR transceiver HIL claimed.</p>
-                <div class="card-actions">
-                  <div class="card-links">
-                    <a class="text-link" href="https://github.com/zijueyi1/mqtt-gateway" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a class="text-link" href="https://github.com/zijueyi1/mqtt-gateway/blob/main/docs/flash-budget.md" target="_blank" rel="noopener noreferrer">Flash Budget ↗</a>
-                    <a class="text-link" href="https://github.com/zijueyi1/mqtt-gateway/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>
-                  </div>
-                </div>
-              </article>
+            <div class="mail-body-wrap">
+              <label class="sr-only" for="mail-body">Message</label>
+              <textarea class="mail-textarea" id="mail-body" name="body" rows="7" placeholder="Share your target MCU/SoC, toolchain (CMake / PlatformIO / ESP-IDF / ROS 2), Flash/RAM or latency constraints, and whether host simulation or target HIL is needed."></textarea>
+            </div>
 
-              <!-- Archive 03: split-brain-robot-stack -->
-              <article class="archive-card">
-                <div class="archive-card-head">
-                  <div class="archive-title-group">
-                    <h3><a href="https://github.com/zijueyi1/split-brain-robot-stack" target="_blank" rel="noopener noreferrer">split-brain-robot-stack</a></h3>
-                    <span class="card-license card-license--warn">No Top-Level LICENSE · Showcase Only</span>
-                  </div>
-                  <a href="https://github.com/zijueyi1/split-brain-robot-stack/actions/workflows/ci.yml" target="_blank" rel="noopener noreferrer" aria-label="split-brain-robot-stack CI status">
-                    <img class="ci-badge" src="https://github.com/zijueyi1/split-brain-robot-stack/actions/workflows/ci.yml/badge.svg" alt="split-brain-robot-stack CI" height="19">
-                  </a>
-                </div>
-                <p class="card-tagline">STM32F407 FreeRTOS Real-Time Motor/IMU Loop + ROS 2 Linux CAN Gateway &amp; RKNN Vision Nodes</p>
-                <p class="card-desc">Split-brain architecture sharing a strict 9-ID classic CAN contract (<code>0x101–0x103</code> cmd, <code>0x201–0x206</code> telemetry): STM32F407VET6 runs a 200 ms drive-command watchdog, 250 Hz Madgwick AHRS loop, and dynamic fault aggregation; Linux ROS 2 host runs a lock-free SPSC <code>CanFrameRing</code> gateway and bounded RKNN DFL decode + pinhole keepout projection.</p>
-                <div class="archive-metrics">
-                  <div class="kpi-chip"><span class="kpi-val">200 ms</span><span class="kpi-lbl">Drive watchdog</span></div>
-                  <div class="kpi-chip"><span class="kpi-val">250 Hz</span><span class="kpi-lbl">Madgwick AHRS</span></div>
-                  <div class="kpi-chip"><span class="kpi-val">9-ID CAN</span><span class="kpi-lbl">MCU ↔ ROS 2 contract</span></div>
-                </div>
-                <p class="scope-note scope-note--boundary"><strong>License &amp; Boundary</strong> <strong>No top-level LICENSE — structure &amp; hardening showcase only, NOT for sale or commercial redistribution.</strong> Upstream tree carries default copyright; third-party lidar/camera drivers and RK3588 BSP dumps are intentionally omitted; <code>rknn_api.h</code> remains Rockchip proprietary ABI. No live SLAM/Nav2 or physical robot HIL claimed.</p>
-                <div class="card-actions">
-                  <div class="card-links">
-                    <a class="text-link" href="https://github.com/zijueyi1/split-brain-robot-stack" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a class="text-link" href="https://github.com/zijueyi1/split-brain-robot-stack/blob/main/docs/scope-and-limits.md" target="_blank" rel="noopener noreferrer">Scope &amp; Limits ↗</a>
-                    <a class="text-link" href="https://github.com/zijueyi1/split-brain-robot-stack/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>
-                  </div>
-                </div>
-              </article>
+            <div class="mail-footer-bar">
+              <span class="mono">DIRECT MAILTO FALLBACK · ZERO SERVER STORAGE</span>
+              <a class="mono-inline-link" href="mailto:evan.xuyi1@gmail.com">mailto:evan.xuyi1@gmail.com ↗</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ******************************************************************
+           WINDOW 8: ARCHIVE (Batch-4 Repos — Crisp Hairline Ledger)
+           ****************************************************************** -->
+      <section class="os-window" id="win-archive" data-window="archive" role="dialog" aria-labelledby="win-title-archive" hidden>
+        <header class="os-window-titlebar" data-drag-handle="archive">
+          <div class="os-window-title-group">
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="12" height="3" rx="0.8" fill="currentColor"/><path d="M3.2 6.5H12.8V12.5C12.8 13.1 12.3 13.5 11.7 13.5H4.3C3.7 13.5 3.2 13.1 3.2 12.5V6.5Z" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <span class="os-window-title" id="win-title-archive">Archive</span>
+          </div>
+          <div class="os-window-controls">
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="archive" aria-label="Minimize Archive">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="archive" aria-label="Maximize Archive">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="archive" aria-label="Close Archive">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="os-window-body" id="archive-scroll-body" data-smooth-scroll>
+          <div class="editorial-section">
+            <div class="work-index-head">
+              <div>
+                <div class="mono-kicker">ARCHIVE VAULT // BATCH-4 REPOSITORIES</div>
+                <h2 class="section-display-title section-display-title--sm">Showcase &amp; <mark class="hl-word">copyleft</mark> engineering archive</h2>
+              </div>
+              <p class="work-index-lead">Three additional public repositories with active GitHub Actions CI — separated from Tier-1 MIT/Apache-2.0 deliverables so every vendor notice, GPL-3.0 copyleft obligation, and non-commercial showcase boundary stays unmistakable.</p>
+            </div>
+
+            <div class="archive-boundary-banner">
+              <strong>LICENSE &amp; BOUNDARY NOTICE :</strong> Always verify each repository's <code>LICENSE</code> and <code>NOTICE</code> before reuse. <code>mqtt-gateway</code> is a strict <strong>GPL-3.0</strong> copyleft fork; <code>split-brain-robot-stack</code> carries <strong>no top-level license</strong> (structural &amp; hardening showcase only — NOT for sale or commercial redistribution).
+            </div>
+
+            <div class="ledger-table ledger-table--archive" id="archive-ledger-table">
+              <!-- Populated from single source of truth by app.js -->
             </div>
           </div>
         </div>
       </section>
 
+      <!-- ******************************************************************
+           WINDOW 9: CI PROOF (Unified 9/9 Verification & Memory Ledger)
+           ****************************************************************** -->
+      <section class="os-window" id="win-proof" data-window="proof" role="dialog" aria-labelledby="win-title-proof" hidden>
+        <header class="os-window-titlebar" data-drag-handle="proof">
+          <div class="os-window-title-group">
+            <span class="os-window-glyph" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M2.5 8.5L6.2 12L13.5 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="os-window-title" id="win-title-proof">CI Proof</span>
+          </div>
+          <div class="os-window-controls">
+            <button class="win-ctrl-btn" type="button" data-win-action="minimize" data-target="proof" aria-label="Minimize CI Proof">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2 7.5H8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+            <button class="win-ctrl-btn" type="button" data-win-action="maximize" data-target="proof" aria-label="Maximize CI Proof">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.2 4.5V2.2H4.5M7.8 5.5V7.8H5.5M2.4 2.4L4.4 4.4M7.6 7.6L5.6 5.6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" data-target="proof" aria-label="Close CI Proof">
+              <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="os-window-body" id="proof-scroll-body" data-smooth-scroll>
+          <div class="editorial-section">
+            <div class="work-index-head">
+              <div>
+                <div class="mono-kicker">VERIFICATION LEDGER // 9 PUBLIC CI WORKFLOWS</div>
+                <h2 class="section-display-title section-display-title--sm">Measured <mark class="hl-word">proof</mark> across all 9 repositories</h2>
+              </div>
+              <p class="work-index-lead">Every repository below links directly to its live GitHub Actions workflow badge, exact binary/memory accounting, and honest Host ≠ HIL scope statement.</p>
+            </div>
+            <div class="ledger-table" id="proof-ci-table">
+              <!-- Populated from single source of truth by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- ====================================================================
-         Start Menu Popover
+         macOS Apple Liquid Glass Notification Center (Top-Right Stacked Cards)
+         ==================================================================== -->
+    <aside class="notif-center" id="notif-center" aria-label="Notification Center" hidden>
+      <div class="notif-header">
+        <span class="notif-header-title">Notification Center</span>
+        <div class="notif-header-actions">
+          <button class="notif-clear-btn" type="button" id="notif-restore-btn" hidden>Restore</button>
+          <button class="notif-close-all" type="button" id="notif-close-btn" aria-label="Close Notification Center">×</button>
+        </div>
+      </div>
+      <div class="notif-stack" id="notif-stack">
+        <!-- Staggered Liquid Glass Cards rendered by app.js -->
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Apple Liquid Glass Start Menu (Left Rail + Right 3x3 Glossy Tiles)
          ==================================================================== -->
     <aside class="start-menu" id="start-menu" aria-label="Start menu" hidden>
-      <div class="start-menu-header">
-        <div class="start-menu-brand">
-          <span class="start-menu-name">Evan Yi // OS</span>
-          <span class="start-menu-sub">EMBEDDED · VIDEO · LOCAL AI</span>
-        </div>
-        <span class="pulse-dot" aria-hidden="true"></span>
-      </div>
+      <div class="start-menu-watermark" aria-hidden="true">Evan Yi</div>
+      <div class="start-menu-inner">
+        <div class="start-menu-rail">
+          <div class="start-rail-links">
+            <a class="start-rail-link" href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">
+              <span class="start-rail-ico" aria-hidden="true">GH</span>
+              <span>GitHub @zijueyi1</span>
+            </a>
+            <a class="start-rail-link" href="https://www.upwork.com/freelancers/~014cf8c6523558d6de" target="_blank" rel="noopener noreferrer">
+              <span class="start-rail-ico" aria-hidden="true">UP</span>
+              <span>Upwork Rising Talent</span>
+            </a>
+            <a class="start-rail-link" href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">
+              <span class="start-rail-ico" aria-hidden="true">LA</span>
+              <span>LocalAlly.com</span>
+            </a>
+            <button class="start-rail-link" type="button" data-copy-email="evan.xuyi1@gmail.com">
+              <span class="start-rail-ico" aria-hidden="true">@</span>
+              <span>Copy Email</span>
+            </button>
+          </div>
 
-      <div class="start-menu-section">
-        <div class="start-menu-label">Applications</div>
-        <div class="start-app-grid">
-          <button class="start-item" type="button" data-start-app="home"><span class="start-item-left">Home</span><span class="start-item-badge">01</span></button>
-          <button class="start-item" type="button" data-start-app="projects"><span class="start-item-left">Projects</span><span class="start-item-badge">06</span></button>
-          <button class="start-item" type="button" data-start-app="localally"><span class="start-item-left">LocalAlly</span><span class="start-item-badge">AI</span></button>
-          <button class="start-item" type="button" data-start-app="about"><span class="start-item-left">About</span><span class="start-item-badge">ID</span></button>
-          <button class="start-item" type="button" data-start-app="stack"><span class="start-item-left">Stack</span><span class="start-item-badge">05</span></button>
-          <button class="start-item" type="button" data-start-app="contact"><span class="start-item-left">Contact</span><span class="start-item-badge">↗</span></button>
-          <button class="start-item" type="button" data-start-app="archive"><span class="start-item-left">Archive</span><span class="start-item-badge">03</span></button>
-        </div>
-      </div>
+          <div class="start-rail-divider"></div>
 
-      <div class="start-menu-section">
-        <div class="start-menu-label">Desktop Wallpaper</div>
-        <div class="start-row-btns">
-          <button class="start-chip-btn is-active" type="button" data-wallpaper="meadow" aria-pressed="true">Sunlit Meadow</button>
-          <button class="start-chip-btn" type="button" data-wallpaper="coast" aria-pressed="false">Coastal Horizon</button>
-        </div>
-      </div>
+          <div class="start-rail-utils">
+            <button class="start-rail-util-btn" type="button" id="start-tile-btn">Tile Open Windows</button>
+            <button class="start-rail-util-btn" type="button" id="start-reset-btn">Reset Desktop Layout</button>
+            <button class="start-rail-util-btn" type="button" id="start-privacy-btn">Zero-Tracker Notice</button>
+          </div>
 
-      <div class="start-menu-section">
-        <div class="start-menu-label">Window Layout</div>
-        <div class="start-row-btns">
-          <button class="start-chip-btn" type="button" id="start-tile-btn">Tile Windows</button>
-          <button class="start-chip-btn" type="button" id="start-reset-btn">Reset Layout</button>
+          <div class="start-rail-foot">
+            <div>Pure Static · 0 Cookies</div>
+            <div>© Evan Yi 2026</div>
+          </div>
         </div>
-      </div>
 
-      <div class="start-menu-section">
-        <div class="start-menu-label">External Links</div>
-        <div class="start-row-btns">
-          <a class="start-chip-btn" href="https://www.upwork.com/freelancers/~014cf8c6523558d6de" target="_blank" rel="noopener noreferrer">Upwork ↗</a>
-          <a class="start-chip-btn" href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <div class="start-tiles-grid" id="start-tiles-grid">
+          <!-- 3x3 Glossy Specular Liquid Glass Tiles populated cleanly from app registry -->
         </div>
       </div>
     </aside>
 
     <!-- ====================================================================
-         Classic Bottom OS Taskbar
+         Spotlight Search Overlay (Centered Frosted Liquid Glass Pill)
+         ==================================================================== -->
+    <div class="spotlight-overlay" id="spotlight-overlay" role="dialog" aria-modal="true" aria-label="Spotlight Search" hidden>
+      <div class="spotlight-backdrop" data-close-spotlight></div>
+      <div class="spotlight-box">
+        <div class="spotlight-input-row">
+          <svg class="spotlight-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M12.2 12.2L16 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input class="spotlight-input" id="spotlight-input" type="search" placeholder="Search repos, specs, windows, or themes (dark, blueprint, meadow)…" autocomplete="off" spellcheck="false">
+          <kbd class="spotlight-kbd">ESC</kbd>
+        </div>
+        <div class="spotlight-results" id="spotlight-results" role="listbox" aria-label="Search results"></div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         Privacy / Zero-Trackers Liquid Glass Popover
+         ==================================================================== -->
+    <aside class="tray-popover tray-popover--privacy" id="privacy-popover" role="dialog" aria-label="Privacy and zero-tracker notice" hidden>
+      <div class="popover-head">
+        <span>Zero-Tracker Privacy</span>
+        <button class="popover-close" type="button" data-close-popovers aria-label="Close privacy popover">×</button>
+      </div>
+      <p class="popover-copy">This portfolio runs 100% static HTML, CSS, and Vanilla JS. Zero analytics scripts, zero third-party cookies, and zero telemetry beacons.</p>
+      <p class="popover-copy popover-copy--sub">Only your chosen theme &amp; wallpaper preference is stored locally in <code>localStorage</code>.</p>
+      <button class="popover-action-btn" type="button" id="clear-prefs-btn">Reset Local Preferences</button>
+    </aside>
+
+    <!-- ====================================================================
+         Appearance & Wallpaper Settings Liquid Glass Popover
+         ==================================================================== -->
+    <aside class="tray-popover tray-popover--appearance" id="appearance-popover" role="dialog" aria-label="Appearance and wallpaper settings" hidden>
+      <div class="popover-head">
+        <span>Appearance &amp; Backdrop</span>
+        <button class="popover-close" type="button" data-close-popovers aria-label="Close appearance settings">×</button>
+      </div>
+
+      <div class="popover-group">
+        <div class="popover-label">Surface Theme</div>
+        <div class="segmented-theme" role="group" aria-label="Select theme mode">
+          <button class="seg-btn is-active" type="button" data-set-theme="light" aria-pressed="true">Light</button>
+          <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+          <button class="seg-btn" type="button" data-set-theme="blueprint" aria-pressed="false">Blueprint</button>
+        </div>
+      </div>
+
+      <div class="popover-group">
+        <div class="popover-label">Classic Wallpapers</div>
+        <div class="wallpaper-picker-grid">
+          <button class="wp-thumb-btn is-active" type="button" data-set-wallpaper="meadow" aria-pressed="true">
+            <img src="assets/wallpaper-meadow.jpg" alt="" loading="lazy">
+            <span>Meadow</span>
+          </button>
+          <button class="wp-thumb-btn" type="button" data-set-wallpaper="dark-botanical" aria-pressed="false">
+            <img src="assets/wallpaper-dark-botanical.jpg" alt="" loading="lazy">
+            <span>Botanical</span>
+          </button>
+          <button class="wp-thumb-btn" type="button" data-set-wallpaper="coast" aria-pressed="false">
+            <img src="assets/wallpaper-coast.jpg" alt="" loading="lazy">
+            <span>Coast</span>
+          </button>
+          <button class="wp-thumb-btn" type="button" data-set-wallpaper="alpine-dusk" aria-pressed="false">
+            <img src="assets/wallpaper-alpine-dusk.jpg" alt="" loading="lazy">
+            <span>Alpine Dusk</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="popover-group popover-row">
+        <div>
+          <div class="popover-label" style="margin-bottom: 0;">Fluid Physics &amp; Canvas</div>
+          <div class="popover-hint" id="motion-status-hint">60fps kinetic wave &amp; inertial scroll</div>
+        </div>
+        <button class="apple-switch is-on" type="button" id="motion-toggle-btn" role="switch" aria-checked="true" aria-label="Toggle fluid physics and canvas motion">
+          <span class="apple-switch-thumb"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Mobile Floating Liquid Glass Menu Sheet (Visible when opened <= 768px)
+         ==================================================================== -->
+    <div class="mobile-menu-sheet" id="mobile-menu-sheet" role="dialog" aria-modal="true" aria-label="Mobile application menu" hidden>
+      <div class="mobile-sheet-backdrop" data-close-mobile-menu></div>
+      <div class="mobile-sheet-card">
+        <div class="mobile-sheet-head">
+          <span class="mobile-sheet-title">
+            <svg viewBox="0 0 16 16" fill="none" width="15" height="15" aria-hidden="true"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg>
+            <span>Menu</span>
+          </span>
+          <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-close-mobile-menu aria-label="Close mobile menu">
+            <svg viewBox="0 0 10 10" fill="none"><path d="M2.4 2.4L7.6 7.6M7.6 2.4L2.4 7.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="mobile-sheet-body">
+          <button class="mobile-search-pill" type="button" id="mobile-open-spotlight">
+            <svg viewBox="0 0 16 16" fill="none" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/><path d="M10.8 10.8L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <span>Search repos, specs, windows…</span>
+          </button>
+
+          <div class="segmented-theme" role="group" aria-label="Mobile theme mode">
+            <button class="seg-btn is-active" type="button" data-set-theme="light" aria-pressed="true">Light</button>
+            <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+            <button class="seg-btn" type="button" data-set-theme="blueprint" aria-pressed="false">Blueprint</button>
+          </div>
+
+          <div class="mobile-sheet-grid" id="mobile-sheet-grid">
+            <!-- 3x3 floating 3D glass icons mirrored cleanly by app.js -->
+          </div>
+
+          <div class="mobile-sheet-links">
+            <a href="https://github.com/zijueyi1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.upwork.com/freelancers/~014cf8c6523558d6de" target="_blank" rel="noopener noreferrer">Upwork ↗</a>
+            <a href="https://getlocalally.com" target="_blank" rel="noopener noreferrer">LocalAlly ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         Apple Liquid Glass Bottom Taskbar
          ==================================================================== -->
     <footer class="os-taskbar" role="contentinfo">
       <div class="taskbar-left">
-        <button
-          class="start-btn"
-          id="start-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="start-menu"
-        >
+        <button class="start-btn" id="start-btn" type="button" aria-expanded="false" aria-controls="start-menu">
           <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
             <g fill="currentColor">
-              <rect x="8" y="1" width="2" height="3"/>
-              <rect x="8" y="14" width="2" height="3"/>
-              <rect x="1" y="8" width="3" height="2"/>
-              <rect x="14" y="8" width="3" height="2"/>
-              <rect x="3" y="3" width="2.2" height="2.2"/>
-              <rect x="12.8" y="3" width="2.2" height="2.2"/>
-              <rect x="3" y="12.8" width="2.2" height="2.2"/>
-              <rect x="12.8" y="12.8" width="2.2" height="2.2"/>
+              <rect x="8" y="1" width="2" height="3"/><rect x="8" y="14" width="2" height="3"/>
+              <rect x="1" y="8" width="3" height="2"/><rect x="14" y="8" width="3" height="2"/>
+              <rect x="3" y="3" width="2.2" height="2.2"/><rect x="12.8" y="3" width="2.2" height="2.2"/>
+              <rect x="3" y="12.8" width="2.2" height="2.2"/><rect x="12.8" y="12.8" width="2.2" height="2.2"/>
               <rect x="7.8" y="7.8" width="2.4" height="2.4"/>
             </g>
           </svg>
           <span>Start</span>
         </button>
 
-        <div class="taskbar-windows" id="taskbar-windows" role="group" aria-label="Open windows">
-          <!-- Dynamically synchronized by app.js -->
-        </div>
+        <div class="taskbar-windows" id="taskbar-windows" role="group" aria-label="Open windows"></div>
       </div>
 
       <div class="taskbar-right">
-        <button class="tray-btn" id="tile-btn" type="button" title="Tile open windows" aria-label="Tile open windows">
+        <button class="tray-icon-btn" id="spotlight-btn" type="button" title="Spotlight Search (⌘K)" aria-label="Open Spotlight Search">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
-            <rect x="9" y="1.5" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
-            <rect x="1.5" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
-            <rect x="9" y="9" width="5.5" height="5.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+            <circle cx="7.2" cy="7.2" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M11 11L14.2 14.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-          <span>Tile</span>
         </button>
 
-        <button class="tray-btn" id="motion-btn" type="button" aria-pressed="false" title="Pause or resume canvas animations" aria-label="Pause canvas animations">
+        <button class="tray-icon-btn" id="privacy-btn" type="button" title="Zero-Tracker Privacy" aria-expanded="false" aria-controls="privacy-popover" aria-label="Privacy and zero-tracker info">
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <rect x="3.5" y="3" width="3" height="10" rx="1" fill="currentColor"/>
-            <rect x="9.5" y="3" width="3" height="10" rx="1" fill="currentColor"/>
+            <path d="M8 1.8L13.2 3.8V7.6C13.2 10.9 11 13.4 8 14.4C5 13.4 2.8 10.9 2.8 7.6V3.8L8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M5.8 8.1L7.3 9.6L10.4 6.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span id="motion-btn-label">Live</span>
         </button>
 
-        <div class="taskbar-clock tabular" id="taskbar-clock" aria-label="Current Shanghai time">--:--</div>
+        <button class="tray-icon-btn" id="appearance-btn" type="button" title="Appearance & Wallpapers" aria-expanded="false" aria-controls="appearance-popover" aria-label="Open Appearance and Wallpaper settings">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M11.8 2.4L13.6 4.2L6.8 11L4.2 11.8L5 9.2L11.8 2.4Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+            <path d="M2.2 13.4C3.6 13.4 4.4 12.6 4.4 11.8" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button class="tray-icon-btn tray-icon-btn--notif" id="notif-btn" type="button" title="Notification Center" aria-expanded="false" aria-controls="notif-center" aria-label="Toggle Notification Center">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2.2" y="3" width="11.6" height="4.2" rx="1.6" stroke="currentColor" stroke-width="1.35"/>
+            <rect x="2.2" y="8.8" width="11.6" height="4.2" rx="1.6" stroke="currentColor" stroke-width="1.35"/>
+          </svg>
+          <span class="notif-dot" id="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <div class="taskbar-clock tabular" id="taskbar-clock" aria-label="Current Shanghai CST time">--:--</div>
       </div>
     </footer>
 
-    <!-- ====================================================================
-         Spec Inspector Modal (Detailed Case Study & Full-Res Frame Preview)
-         ==================================================================== -->
-    <div class="spec-modal" id="spec-modal" role="dialog" aria-modal="true" aria-labelledby="spec-modal-title" hidden>
-      <div class="spec-modal-backdrop" data-close-spec></div>
-      <div class="spec-modal-card">
-        <div class="spec-modal-bar">
-          <div class="os-window-title-group">
-            <span class="os-window-title mono" id="spec-modal-title">Specification</span>
-            <span class="os-window-subtitle" id="spec-modal-license">MIT</span>
-          </div>
-          <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-close-spec aria-label="Close specification modal">
-            <svg viewBox="0 0 12 12" fill="none"><path d="M2.6 2.6L9.4 9.4M9.4 2.6L2.6 9.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-        <div class="spec-modal-body" id="spec-modal-body"></div>
-      </div>
-    </div>
-
-    <!-- Floating OS Toast -->
+    <!-- Floating Liquid Glass Toast -->
     <div class="os-toast" id="os-toast" role="status" aria-live="polite"></div>
   </div>
 
