@@ -321,7 +321,7 @@ window.EY_I18N = (() => {
       'localally.demoBadge': '● 端侧实时演示 // APPLE SILICON MAC',
       'localally.zeroPill': '本地模式 0 B 上传',
       'localally.kicker': 'EVAN YI 独立开发 // 已上线抢先体验产品',
-      'localally.headline': '你的声音，<mark class="hl-word">跨语言同步传达。</mark>',
+      'localally.headline': '你的声音，<br><mark class="hl-word">跨语言同步传达。</mark>',
       'localally.lead': 'LocalAlly 是一款面向 Apple Silicon Mac 的本地隐私 AI 实时同传软件。双语实时字幕、双向原声合成、虚拟摄像头口型同步与本地文档检索全程端侧运行，本地模式 0 B 上传。',
       'localally.spec1K': '01 // 默认本地隐私',
       'localally.spec1P': '本地模式下，语音识别、翻译与原声合成全部在你的 Mac 端侧闭环完成，会议音视频与转写文本零字节离开本机。',

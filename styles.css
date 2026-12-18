@@ -1224,7 +1224,16 @@ button:active:not(:disabled),
 }
 
 .section-display-title--sm {
+  display: block;
   font-size: clamp(26px, 2.8vw, 38px);
+  line-height: 1.12;
+}
+
+.section-display-title--sm .hl-word {
+  display: inline;
+  padding: 0.02em 0.14em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .title-asterisk {
@@ -4509,6 +4518,7 @@ html[lang="zh-CN"] .section-display-title {
 
 html[lang="zh-CN"] .section-display-title--sm {
   font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.24;
 }
 
 html[lang="zh-CN"] .about-headline {
