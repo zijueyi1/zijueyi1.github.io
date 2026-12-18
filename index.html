@@ -26,10 +26,10 @@
   <meta name="twitter:description" content="6 verified MIT/Apache-2.0 repositories, LocalAlly on-device Mac translator, and passing GitHub Actions CI.">
   <meta name="twitter:image" content="https://zijueyi1.github.io/assets/wallpaper-meadow.jpg">
 
-  <!-- Open Geometric Grotesque & Monospace Typography with System Fallbacks -->
+  <!-- Open Swiss Neo-Grotesk & Technical Monospace Typography with System Fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -310,7 +310,7 @@
                   </g>
                 </svg>
                 <div>
-                  <div><span class="telemetry-k">TIME ZONE :</span> <span class="telemetry-v" data-scramble="CHINA STANDARD TIME (UTC+8)">CHINA STANDARD TIME (UTC+8)</span></div>
+                  <div><span class="telemetry-k">TIME ZONE :</span> <span class="telemetry-v" data-scramble="CST (UTC+8)">CST (UTC+8)</span></div>
                   <div><span class="telemetry-k">LOCAL TIME :</span> <span class="telemetry-v tabular" data-live-clock>--:--:--</span></div>
                 </div>
               </div>
@@ -329,18 +329,13 @@
               <h1 class="home-headline" id="home-hero-h1">
                 An <mark class="hl-word">embedded &amp; video</mark><br>
                 systems engineer building<br>
-                <mark class="hl-word">reliable</mark> <mark class="hl-word">software</mark> from <mark class="hl-word">metal to cloud</mark>
+                <mark class="hl-word">reliable</mark> <mark class="hl-word">systems</mark> <mark class="hl-word">software</mark>
               </h1>
 
               <div class="home-hero-foot">
                 <div class="transcript-meta">
                   <div>--- END OF TRANSCRIPT ---</div>
                   <div><mark class="hl-inline">HOST-TESTED · ASAN/UBSAN · GITHUB ACTIONS CI</mark></div>
-                </div>
-                <div class="editorial-actions">
-                  <button class="ed-btn ed-btn--solid" type="button" data-open-app="work">OPEN WORK INDEX</button>
-                  <button class="ed-btn ed-btn--ghost" type="button" data-open-app="contact">CONTACT →</button>
-                  <button class="ed-btn ed-btn--ghost" type="button" data-open-app="localally">LOCALALLY ↗</button>
                 </div>
               </div>
             </div>
@@ -365,7 +360,6 @@
                   </g>
                 </svg>
               </h2>
-              <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button" data-open-app="showcase">3D SHOWCASE ↗</button>
             </div>
 
             <div class="editorial-filter-bar" role="region" aria-label="Filter featured work">
@@ -386,6 +380,10 @@
 
             <!-- Rendered cleanly from single source of truth in app.js with pixel-mosaic scroll reveal -->
             <div class="editorial-work-grid" id="home-work-grid"></div>
+
+            <div class="see-all-work-wrap">
+              <button class="ed-btn ed-btn--solid ed-btn--lg" type="button" data-open-app="work">SEE ALL WORK</button>
+            </div>
           </section>
 
           <!-- Engineering Capabilities Strip -->
@@ -485,13 +483,45 @@
         <div class="os-window-body" id="work-scroll-body" data-smooth-scroll>
           <!-- Catalog View -->
           <div class="work-index-panel" id="work-index-panel">
-            <div class="editorial-section">
-              <div class="work-index-head">
+            <div class="telemetry-strip telemetry-strip--bordered">
+              <div class="telemetry-col">
+                <div><span class="telemetry-k">ARCHIVE :</span> <span class="telemetry-v">GITHUB.COM/ZIJUEYI1</span></div>
+                <div><span class="telemetry-k">TIER-1 REPOS :</span> <span class="telemetry-v">06 + LOCALALLY</span></div>
+              </div>
+              <div class="telemetry-col telemetry-col--center">
                 <div>
-                  <div class="mono-kicker">TIER-1 VERIFIED REPOSITORIES // GITHUB.COM/ZIJUEYI1</div>
-                  <h2 class="section-display-title">Six <mark class="hl-word">CI-verified</mark> systems &amp; LocalAlly</h2>
+                  <div><span class="telemetry-k">LATEST AUDIT :</span> <span class="telemetry-v">2026</span></div>
+                  <div><span class="telemetry-k">POLICY :</span> <span class="telemetry-v">HOST CI ≠ TARGET HIL</span></div>
                 </div>
-                <p class="work-index-lead">Measured Flash/RAM budgets, ASan/UBSan &amp; CTest host behavioral suites, and explicit documentation separating host/CI verification from physical target HIL.</p>
+              </div>
+              <div class="telemetry-col telemetry-col--right">
+                <div><span class="telemetry-k">CI STATUS :</span> <span class="telemetry-v">9/9 PASSING</span></div>
+                <div><span class="telemetry-k">LICENSES :</span> <span class="telemetry-v">MIT / APACHE-2.0</span></div>
+              </div>
+            </div>
+
+            <div class="editorial-section">
+              <div class="work-index-head work-index-head--compact">
+                <h2 class="section-display-title">
+                  <span>Work</span>
+                  <svg class="title-asterisk" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <g fill="currentColor">
+                      <rect x="12" y="1" width="4" height="4"/><rect x="12" y="6" width="4" height="4"/>
+                      <rect x="12" y="18" width="4" height="4"/><rect x="12" y="23" width="4" height="4"/>
+                      <rect x="1" y="12" width="4" height="4"/><rect x="6" y="12" width="4" height="4"/>
+                      <rect x="18" y="12" width="4" height="4"/><rect x="23" y="12" width="4" height="4"/>
+                      <rect x="4" y="4" width="4" height="4"/><rect x="8" y="8" width="4" height="4"/>
+                      <rect x="20" y="4" width="4" height="4"/><rect x="16" y="8" width="4" height="4"/>
+                      <rect x="4" y="20" width="4" height="4"/><rect x="8" y="16" width="4" height="4"/>
+                      <rect x="20" y="20" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/>
+                      <rect x="12" y="12" width="4" height="4"/>
+                    </g>
+                  </svg>
+                </h2>
+                <div class="work-index-meta mono">
+                  <div>MEASURED FLASH / RAM LEDGERS · ASAN &amp; UBSAN CI</div>
+                  <div>CLICK ANY PROJECT TO OPEN IN-WINDOW CASE STUDY TAB</div>
+                </div>
               </div>
 
               <div class="editorial-filter-bar" role="region" aria-label="Filter work catalog">
@@ -587,41 +617,42 @@
                 <div>FROM : <mark class="hl-inline">EVAN YI</mark></div>
               </div>
               <h2 class="about-headline">
-                Systems built to be <mark class="hl-word">measured,</mark><br><mark class="hl-word">tested, and verified.</mark>
+                Systems built to be<br>
+                <mark class="hl-word">measured,</mark><br>
+                <mark class="hl-word">tested, and verified.</mark>
               </h2>
             </div>
           </div>
 
           <div class="editorial-section">
-            <div class="about-editorial-grid">
-              <div class="about-prose">
-                <p class="lead-para">
-                  I'm <strong>Evan Yi</strong> (<code>zijueyi1</code>), an embedded, RTOS, video/RTSP, robotics, and on-device AI systems engineer based in Shanghai. I help hardware and software teams turn tightly coupled prototypes into clean, byte-audited, host-testable systems.
-                </p>
-                <p>
-                  My engineering discipline rests on three non-negotiables: <strong>measured budgets over guesses</strong> (linker <code>.map</code> ledgers and SHA-256 build parity), <strong>host-testability by design</strong> (isolating pure parsers, state machines, and control guards so ASan/UBSan and fuzz harnesses run in seconds), and <strong>radical honesty about scope</strong> — explicitly separating host/CI verification from physical hardware-in-the-loop (HIL) validation.
-                </p>
-                <div class="editorial-actions">
-                  <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" data-open-app="contact">START A CONVERSATION</button>
-                  <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button" data-open-app="proof">INSPECT CI PROOF →</button>
-                </div>
+            <div class="about-waterfall-prose">
+              <p class="lead-para">
+                I'm <strong>Evan Yi</strong> (<code>zijueyi1</code>), an embedded, RTOS, video/RTSP, robotics, and on-device AI systems engineer based in Shanghai. I help hardware and software teams turn tightly coupled prototypes into clean, byte-audited, host-testable systems.
+              </p>
+              <p>
+                My engineering discipline rests on three non-negotiables: <strong>measured budgets over guesses</strong> (linker <code>.map</code> ledgers and SHA-256 build parity), <strong>host-testability by design</strong> (isolating pure parsers, state machines, and control guards so ASan/UBSan and fuzz harnesses run in seconds), and <strong>radical honesty about scope</strong> — explicitly separating host/CI verification from physical hardware-in-the-loop (HIL) validation.
+              </p>
+              <div class="editorial-actions">
+                <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" data-open-app="contact">START A CONVERSATION</button>
+                <button class="ed-btn ed-btn--ghost ed-btn--sm" type="button" data-open-app="proof">INSPECT CI PROOF →</button>
               </div>
-              <div class="about-metrics-rail">
-                <div class="about-metric-row">
-                  <span class="mono-kicker">01 // PUBLIC CODEBASE</span>
-                  <div class="about-metric-val">06 Tier-1 + 03 Archive</div>
-                  <p>MIT &amp; Apache-2.0 flagship repos plus 3 clearly-bounded Batch-4 showcase/copyleft repos with 9/9 passing GitHub Actions CI.</p>
-                </div>
-                <div class="about-metric-row">
-                  <span class="mono-kicker">02 // VERIFICATION RIGOR</span>
-                  <div class="about-metric-val">1,500+ Automated Checks</div>
-                  <p>ASan/UBSan suites, 6,000-block fuzz runs, CTest protocol concurrency races, and mechanical static include audits.</p>
-                </div>
-                <div class="about-metric-row">
-                  <span class="mono-kicker">03 // LOCAL AI PRODUCT</span>
-                  <div class="about-metric-val">0 B Uploaded (LocalAlly)</div>
-                  <p>Creator of LocalAlly — 100% on-device live bilingual voice translation and virtual camera lip-sync for Apple silicon Macs.</p>
-                </div>
+            </div>
+
+            <div class="about-stats-band">
+              <div class="about-metric-row">
+                <span class="mono-kicker">STAT [01] // PUBLIC CODEBASE</span>
+                <div class="about-metric-val">06 Tier-1 + 03 Archive</div>
+                <p>MIT &amp; Apache-2.0 flagship repos plus 3 clearly-bounded Batch-4 showcase/copyleft repos with 9/9 passing GitHub Actions CI.</p>
+              </div>
+              <div class="about-metric-row">
+                <span class="mono-kicker">STAT [02] // VERIFICATION RIGOR</span>
+                <div class="about-metric-val">1,500+ Automated Checks</div>
+                <p>ASan/UBSan suites, 6,000-block fuzz runs, CTest protocol concurrency races, and mechanical static include audits.</p>
+              </div>
+              <div class="about-metric-row">
+                <span class="mono-kicker">STAT [03] // LOCAL AI PRODUCT</span>
+                <div class="about-metric-val">0 B Uploaded (LocalAlly)</div>
+                <p>Creator of LocalAlly — 100% on-device live bilingual voice translation and virtual camera lip-sync for Apple silicon Macs.</p>
               </div>
             </div>
 

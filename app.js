@@ -200,7 +200,8 @@
       docsUrl: 'https://github.com/zijueyi1/evse-ble-gateway/blob/main/docs/flash-budget.md',
       ciBadge: 'https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml/badge.svg',
       ciUrl: 'https://github.com/zijueyi1/evse-ble-gateway/actions/workflows/ci.yml',
-      metricsLine: 'MAIN.CPP 755→112 LOC · 435 ASAN/UBSAN CHECKS · −48 B RAM / +1.170% FLASH',
+      metricsLine: 'MAIN.CPP 755→112 LOC · 435 ASAN/UBSAN CHECKS · −48 B RAM',
+      shortScope: 'HOST ASAN/UBSAN + PLATFORMIO CI · NO EVSE HIL',
       kpis: [
         ['main.cpp LOC', '755 → 112'],
         ['Host CI', '435 ASan/UBSan checks'],
@@ -235,7 +236,8 @@
         alt: 'Real 480x320 LVGL frame flushed directly under headless SDL_VIDEODRIVER=dummy',
         caption: 'FIG 01.0.1 — Real 480×320 framebuffer flushed directly from LVGL under headless SDL_VIDEODRIVER=dummy'
       },
-      metricsLine: '8.6 KiB CORTEX-M4 ARCHIVE · 0 ROUTE HEAP ALLOCS · 6 UBSAN SUITES',
+      metricsLine: '8.6 KiB CORTEX-M4 · 0 ROUTE HEAP ALLOCS · 6 UBSAN SUITES',
+      shortScope: 'HOST UBSAN + HEADLESS SDL2 + M4 ARCHIVE · NO PANEL HIL',
       kpis: [
         ['Cortex-M4 Size', '8,815 B (8.6 KiB)'],
         ['Route Allocation', '0 dynamic heap'],
@@ -270,7 +272,8 @@
         alt: 'Real 1280x720 H.264 frame decoded by ffplay over loopback RTP/UDP',
         caption: 'FIG 01.0.1 — Real 1280×720 H.264 frame decoded by ffplay over loopback RTP/UDP from dynamically parsed SPS/PPS SDP'
       },
-      metricsLine: '89,928 B RELEASE RTSPD · 8 CTEST CASES (ASAN/UBSAN) · 1,400 B FU-A MTU',
+      metricsLine: '89,928 B RTSPD · 8 CTEST CASES · 1,400 B FU-A MTU',
+      shortScope: 'USER-SPACE H.264 + FFPLAY 720P · NO CAMERA HIL / RTCP',
       kpis: [
         ['Release Binary', '89,928 B (0 warnings)'],
         ['Test Matrix', '8 CTest (Debug/Rel/ASan)'],
@@ -301,7 +304,8 @@
       docsUrl: 'https://github.com/zijueyi1/autosar-os-port/blob/main/docs/host-build-matrix.md',
       ciBadge: 'https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml/badge.svg',
       ciUrl: 'https://github.com/zijueyi1/autosar-os-port/actions/workflows/ci.yml',
-      metricsLine: '259 HK_CHECK (7/7 SUITES) · 95 FILES / 0 INCLUDE ERRORS · WORKSHOP ONLY',
+      metricsLine: '259 HK_CHECK (7/7 SUITES) · 95 FILES / 0 INCLUDE ERRORS',
+      shortScope: 'COMPAT-LAYER WORKSHOP · NOT COMMERCIAL AUTOSAR / ASIL',
       kpis: [
         ['Host Suites', '7/7 (259 HK_CHECK)'],
         ['Static Audit', '95 files · 0 include errs'],
@@ -331,7 +335,8 @@
       docsUrl: 'https://github.com/zijueyi1/usb-pm/blob/main/docs/size-ledger.md',
       ciBadge: 'https://github.com/zijueyi1/usb-pm/actions/workflows/ci.yml/badge.svg',
       ciUrl: 'https://github.com/zijueyi1/usb-pm/actions/workflows/ci.yml',
-      metricsLine: '87.80% APP FLASH · 4 UP / 10 DN HYSTERESIS · 6,000-BLK FUZZ + 814 TX CHECKS',
+      metricsLine: '87.80% APP FLASH · 4 UP / 10 DN HYSTERESIS · 6K FUZZ + 814 TX',
+      shortScope: '4 C11 HOST SUITES + DUAL ARM ELF · NO STM32 SHUNT HIL',
       kpis: [
         ['App ELF', '402,788 B (87.80% Flash)'],
         ['Boot ELF', '39,984 B (81.35% Flash)'],
@@ -361,7 +366,8 @@
       docsUrl: 'https://github.com/zijueyi1/arm6-stack/blob/main/docs/BUILD-NOTES.md',
       ciBadge: 'https://github.com/zijueyi1/arm6-stack/actions/workflows/ci.yml/badge.svg',
       ciUrl: 'https://github.com/zijueyi1/arm6-stack/actions/workflows/ci.yml',
-      metricsLine: '7/7 HUMBLE PKGS (26.1 S) · 5 ZERO-ROS CI STAGES · 50→250 MS FAULT GUARD',
+      metricsLine: '7/7 HUMBLE PKGS (26.1 S) · 5 ZERO-ROS CI · 50→250 MS GUARD',
+      shortScope: 'HOST STUBS + HUMBLE BUILD · MOTEUS APACHE-2.0 · NO ARM HIL',
       kpis: [
         ['ROS 2 Build', '7/7 pkgs in 26.1 s'],
         ['Zero-ROS CI', '5 host behavioral stages'],
@@ -391,7 +397,8 @@
       repoUrl: 'https://getlocalally.com',
       docsLabel: 'Open Studio Player',
       docsUrl: null,
-      metricsLine: '0 B UPLOADED IN LOCAL MODE · TWO-WAY VOICE + LIP-SYNC CAM · FREE / PRO BYOK',
+      metricsLine: '0 B UPLOADED IN LOCAL MODE · 2-WAY VOICE + LIP-SYNC CAM',
+      shortScope: 'APPLE SILICON MAC EARLY ACCESS · GETLOCALALLY.COM',
       kpis: [
         ['Cloud Upload', '0 B (Local Mode)'],
         ['Audio & Video', '2-Way Voice + Lip-Sync'],
@@ -657,13 +664,8 @@
             </div>
             <div class="ed-work-specs">
               <span class="ed-spec-k">DOMAIN :</span><span class="ed-spec-v">${p.num} // ${p.categoryLabel} · ${p.license}</span>
-              <span class="ed-spec-k">MEASURED :</span><span class="ed-spec-v">${p.metricsLine}</span>
-            </div>
-            <p class="${scopeClass}"><strong>Scope:</strong> ${p.scope}</p>
-            <div class="ed-work-links">
-              <button class="mono-inline-link" type="button" ${actionAttr}>${p.isApp ? 'LAUNCH STUDIO PLAYER →' : 'OPEN CASE STUDY →'}</button>
-              <a class="mono-inline-link" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">${p.isApp ? 'GETLOCALALLY.COM ↗' : 'GITHUB ↗'}</a>
-              ${p.docsUrl ? `<a class="mono-inline-link" href="${p.docsUrl}" target="_blank" rel="noopener noreferrer">${p.docsLabel.toUpperCase()} ↗</a>` : ''}
+              <span class="ed-spec-k">METRICS :</span><span class="ed-spec-v">${p.metricsLine}</span>
+              <span class="ed-spec-k">SCOPE :</span><span class="ed-spec-v">${p.shortScope}</span>
             </div>
           </div>
         </article>
@@ -710,20 +712,21 @@
 
       return `
         <article class="work-strip" data-category="${p.category}" data-project="${p.id}">
-          <div>
-            <div class="mono-kicker">PROJECT ${p.num} // ${p.license}</div>
+          <div class="work-strip-left">
+            <div class="mono-kicker">PROJECT : ${p.num} // ${p.license}</div>
             <h3 class="work-strip-title">${p.name}</h3>
-            <div class="work-strip-tags">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-            <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${actionAttr}>${p.isApp ? 'OPEN STUDIO' : 'VIEW CASE'}</button>
+            <p class="work-index-lead" style="margin-bottom:14px;">${p.tagline}</p>
+            <div class="work-strip-tags work-strip-tags--vertical">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
+            <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${actionAttr}>${p.isApp ? 'OPEN STUDIO' : 'VIEW PROJECT'}</button>
           </div>
-          <button class="work-strip-media${containClass}" type="button" ${actionAttr} aria-label="Open ${p.name} case study">
-            ${projectVisualHtml(p, false)}
-          </button>
-          <div class="work-strip-metrics">
-            ${ciHtml}
-            <p class="work-index-lead">${p.tagline}</p>
-            <ul class="strip-kpi-list">${kpiItems}</ul>
-            <p class="${p.boundaryWarn ? 'ed-work-scope ed-work-scope--warn' : 'ed-work-scope'}">${p.scope}</p>
+          <div class="work-strip-right">
+            <button class="work-strip-media${containClass}" type="button" ${actionAttr} aria-label="Open ${p.name} case study">
+              ${projectVisualHtml(p, false)}
+            </button>
+            <div class="work-strip-right-meta">
+              <span>${p.shortScope}</span>
+              ${ciHtml}
+            </div>
           </div>
         </article>
       `;
@@ -962,21 +965,21 @@
               <h2 class="case-title">${p.name}</h2>
               <p class="case-tagline">LICENSE : <mark class="hl-inline">${p.license}</mark> · ${p.tagline}</p>
               <p class="case-summary">${p.summary}</p>
-              <div class="editorial-actions">
+              <div class="case-actions-row">
                 <a class="ed-btn ed-btn--solid" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a>
-                ${p.docsUrl ? `<a class="ed-btn ed-btn--ghost" href="${p.docsUrl}" target="_blank" rel="noopener noreferrer">${p.docsLabel.toUpperCase()} ↗</a>` : ''}
-                ${p.ciUrl ? `<a class="ed-btn ed-btn--ghost" href="${p.ciUrl}" target="_blank" rel="noopener noreferrer">LIVE CI RUNS ↗</a>` : ''}
+                ${p.docsUrl ? `<a class="mono-inline-link" href="${p.docsUrl}" target="_blank" rel="noopener noreferrer">${p.docsLabel.toUpperCase()} ↗</a>` : ''}
+                ${p.ciUrl ? `<a class="mono-inline-link" href="${p.ciUrl}" target="_blank" rel="noopener noreferrer">LIVE CI RUNS ↗</a>` : ''}
               </div>
             </div>
             <div class="case-toc">
               <div class="case-toc-row"><span class="ed-spec-k">YEAR :</span><span>${p.year}</span></div>
               <div class="case-toc-row">
                 <span class="ed-spec-k">CONTENTS :</span>
-                <div>
+                <div class="case-toc-list">
                   <div><mark class="hl-inline">01.1 ARCHITECTURE</mark></div>
                   <div><button class="case-toc-link" type="button" data-case-jump="case-sec-metrics">01.2 MEASURED METRICS</button></div>
                   <div><button class="case-toc-link" type="button" data-case-jump="case-sec-facts">01.3 VERIFIED FACTS</button></div>
-                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-scope">01.4 HONEST SCOPE (HOST ≠ HIL)</button></div>
+                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-scope">01.4 SCOPE (HOST ≠ HIL)</button></div>
                 </div>
               </div>
               <div class="case-toc-row" style="margin-top:14px;">
@@ -1065,15 +1068,22 @@
     };
   }
 
-  function applyWindowRect(id, scaleVal) {
+  function applyWindowRect(id) {
     const win = state.windows[id];
     if (!win || win.maximized || isMobileViewport()) return;
-    const s = typeof scaleVal === 'number' ? scaleVal : 1;
     win.el.style.width = `${win.w}px`;
     win.el.style.height = `${win.h}px`;
-    win.el.style.transform = s === 1
-      ? `translate3d(${win.x}px, ${win.y}px, 0)`
-      : `translate3d(${win.x}px, ${win.y}px, 0) scale(${s})`;
+    win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+  }
+
+  function triggerWindowEnter(win) {
+    win.el.classList.remove('is-minimizing', 'is-closing', 'is-entering');
+    if (state.motionPaused) return;
+    void win.el.offsetWidth;
+    win.el.classList.add('is-entering');
+    win.el.addEventListener('animationend', () => {
+      win.el.classList.remove('is-entering');
+    }, { once: true });
   }
 
   function initWindows() {
@@ -1138,12 +1148,10 @@
     if (win.minimized || win.el.hidden) {
       win.minimized = false;
       win.el.hidden = false;
+      applyWindowRect(id);
+      triggerWindowEnter(win);
+    } else {
       win.el.classList.remove('is-minimizing', 'is-closing');
-      applyWindowRect(id, 0.96);
-      requestAnimationFrame(() => {
-        win.el.classList.add('is-visible');
-        applyWindowRect(id, 1);
-      });
     }
 
     state.topZ += 1;
@@ -1182,12 +1190,17 @@
       win.minimized = false;
       if (!win.maximized && !isMobileViewport()) {
         const def = APP_MAP[id];
-        const stepOffset = (state.cascadeStep % 5) * 18;
-        state.cascadeStep += 1;
-        const baseX = win.userMoved ? win.x : def.x + stepOffset;
-        const baseY = win.userMoved ? win.y : def.y + stepOffset;
-        const baseW = win.userMoved ? win.w : def.w;
-        const baseH = win.userMoved ? win.h : def.h;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight - TASKBAR_H;
+        const openSecondary = Object.values(state.windows).filter((w) => w.open && !w.minimized && w.id !== 'home' && w.id !== id).length;
+        const step = id === 'home' ? 0 : Math.min(openSecondary + 1, 4);
+        const leftRail = vw >= 1060 ? 228 : 108;
+        const baseX = win.userMoved ? win.x : (id === 'contact' ? Math.max(leftRail + 40, Math.round((vw - def.w) * 0.56)) : leftRail + step * 26);
+        const baseY = win.userMoved ? win.y : (id === 'contact' ? Math.min(126, vh - def.h - 20) : 24 + step * 46);
+        const maxAvailW = Math.max(380, vw - baseX - 20);
+        const maxAvailH = Math.max(360, vh - baseY - 16);
+        const baseW = win.userMoved ? win.w : Math.min(def.w - step * 18, maxAvailW);
+        const baseH = win.userMoved ? win.h : Math.min(def.h - step * 12, maxAvailH);
         const c = clampBounds(baseX, baseY, baseW, baseH);
         win.x = c.x;
         win.y = c.y;
@@ -1195,12 +1208,16 @@
         win.h = c.h;
       }
       win.el.hidden = false;
-      win.el.classList.remove('is-minimizing', 'is-closing');
-      applyWindowRect(id, 0.95);
-      requestAnimationFrame(() => {
-        win.el.classList.add('is-visible');
-        applyWindowRect(id, 1);
-      });
+      win.el.classList.add('is-visible');
+      applyWindowRect(id);
+      triggerWindowEnter(win);
+
+      // Reset scroll position to top cleanly on fresh open (prevents clipped headers e.g. Stack)
+      const body = win.el.querySelector('.os-window-body');
+      if (body) {
+        body.scrollTop = 0;
+        SmoothScroll.sync(body);
+      }
     }
 
     focusWindow(id);
@@ -1226,18 +1243,15 @@
     if (!win || !win.open || win.minimized) return;
 
     win.minimized = true;
-    win.el.classList.remove('is-visible', 'is-active');
+    win.el.classList.remove('is-active', 'is-entering');
     win.el.classList.add('is-minimizing');
-    if (!isMobileViewport() && !win.maximized) {
-      win.el.style.transform = `translate3d(${win.x}px, ${window.innerHeight - TASKBAR_H}px, 0) scale(0.78)`;
-    }
 
     window.setTimeout(() => {
       if (win.minimized) {
         win.el.hidden = true;
         win.el.classList.remove('is-minimizing');
       }
-    }, 220);
+    }, state.motionPaused ? 0 : 320);
 
     if (state.activeId === id) focusTopRemaining();
     else {
@@ -1289,16 +1303,15 @@
     win.open = false;
     win.minimized = false;
     win.maximized = false;
-    win.el.classList.remove('is-visible', 'is-active', 'is-maximized', 'is-minimizing');
+    win.el.classList.remove('is-active', 'is-maximized', 'is-minimizing', 'is-entering');
     win.el.classList.add('is-closing');
-    applyWindowRect(id, 0.96);
 
     window.setTimeout(() => {
       if (!win.open) {
         win.el.hidden = true;
         win.el.classList.remove('is-closing');
       }
-    }, 180);
+    }, state.motionPaused ? 0 : 230);
 
     if (state.activeId === id) focusTopRemaining();
     else {
@@ -1316,6 +1329,34 @@
     let pointerId = null;
     let offsetX = 0;
     let offsetY = 0;
+    let targetX = win.x;
+    let targetY = win.y;
+    let dragRaf = null;
+    let dragLastTs = 0;
+
+    function runDragSettle(now) {
+      if (!dragLastTs) dragLastTs = now;
+      const dt = Math.min(0.05, Math.max(0.004, (now - dragLastTs) / 1000));
+      dragLastTs = now;
+      // Fast velvet viscosity follow (tau = 22ms) — responsive yet fluidly damped
+      const alpha = state.motionPaused ? 1 : (1 - Math.exp(-dt / 0.022));
+      win.x += (targetX - win.x) * alpha;
+      win.y += (targetY - win.y) * alpha;
+
+      const done = !dragging && Math.abs(targetX - win.x) < 0.35 && Math.abs(targetY - win.y) < 0.35;
+      if (done) {
+        win.x = Math.round(targetX);
+        win.y = Math.round(targetY);
+        win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+        win.el.classList.remove('is-dragging');
+        dragRaf = null;
+        dragLastTs = 0;
+        return;
+      }
+
+      win.el.style.transform = `translate3d(${win.x.toFixed(1)}px, ${win.y.toFixed(1)}px, 0)`;
+      dragRaf = requestAnimationFrame(runDragSettle);
+    }
 
     handle.addEventListener('dblclick', (e) => {
       if (e.target.closest('.win-ctrl-btn') || e.target.closest('.win-tab')) return;
@@ -1337,12 +1378,14 @@
         win.h = Math.min(prevH, window.innerHeight - TASKBAR_H - 24);
         win.x = Math.round(e.clientX - win.w * 0.5);
         win.y = Math.max(8, Math.round(e.clientY - 18));
-        applyWindowRect(id, 1);
+        applyWindowRect(id);
       }
 
       dragging = true;
       win.userMoved = true;
       pointerId = e.pointerId;
+      targetX = win.x;
+      targetY = win.y;
       offsetX = e.clientX - win.x;
       offsetY = e.clientY - win.y;
       win.el.classList.add('is-dragging');
@@ -1354,22 +1397,37 @@
       if (!dragging) return;
       const vw = window.innerWidth;
       const vh = window.innerHeight - TASKBAR_H;
-      const minVisible = 160;
       const rawX = e.clientX - offsetX;
       const rawY = e.clientY - offsetY;
 
-      win.x = Math.round(Math.min(Math.max(rawX, minVisible - win.w), vw - minVisible));
-      win.y = Math.round(Math.min(Math.max(rawY, 6), vh - 46));
-      win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+      // Always keep right-side window controls (-, max, close) reachable inside viewport
+      const minX = Math.min(12, 240 - win.w);
+      const maxX = Math.max(minX, vw - win.w - 6);
+      targetX = Math.round(Math.min(Math.max(rawX, minX), maxX));
+      targetY = Math.round(Math.min(Math.max(rawY, 6), vh - 46));
+
+      if (state.motionPaused) {
+        win.x = targetX;
+        win.y = targetY;
+        win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+      } else if (dragRaf === null) {
+        dragLastTs = 0;
+        dragRaf = requestAnimationFrame(runDragSettle);
+      }
     });
 
     function endDrag() {
       if (!dragging) return;
       dragging = false;
-      win.el.classList.remove('is-dragging');
       if (pointerId !== null) {
         try { handle.releasePointerCapture(pointerId); } catch (_) { /* noop */ }
         pointerId = null;
+      }
+      if (state.motionPaused || dragRaf === null) {
+        win.x = Math.round(targetX);
+        win.y = Math.round(targetY);
+        win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+        win.el.classList.remove('is-dragging');
       }
     }
 
@@ -1642,9 +1700,13 @@
 
   function setNotifCenterOpen(open) {
     if (!notifCenter || !notifBtn) return;
-    notifCenter.hidden = !open;
     notifBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) renderNotifications();
+    if (open) {
+      showWithViscosity(notifCenter);
+      renderNotifications();
+    } else {
+      hideWithViscosity(notifCenter);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1771,7 +1833,7 @@
       function step(now) {
         const dt = Math.min(0.05, Math.max(0.004, (now - ctrl.lastTs) / 1000));
         ctrl.lastTs = now;
-        const alpha = 1 - Math.exp(-dt / 0.16);
+        const alpha = 1 - Math.exp(-dt / 0.18);
         ctrl.current += (ctrl.target - ctrl.current) * alpha;
 
         if (Math.abs(ctrl.target - ctrl.current) < 0.35) {
@@ -1790,6 +1852,25 @@
       requestAnimationFrame(step);
     }
 
+    function scrollTo(el, targetY) {
+      if (!el) return;
+      const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+      const clamped = Math.max(0, Math.min(maxScroll, targetY));
+      const ctrl = controllers.get(el);
+      if (!ctrl || state.motionPaused || isMobileViewport()) {
+        el.scrollTop = clamped;
+        if (ctrl) {
+          ctrl.target = clamped;
+          ctrl.current = clamped;
+          ctrl.running = false;
+        }
+        return;
+      }
+      ctrl.current = el.scrollTop;
+      ctrl.target = clamped;
+      startLoop(ctrl);
+    }
+
     function sync(el) {
       const ctrl = controllers.get(el);
       if (!ctrl) return;
@@ -1802,7 +1883,7 @@
       document.querySelectorAll('[data-smooth-scroll]').forEach(attach);
     }
 
-    return { init, sync };
+    return { init, sync, scrollTo };
   })();
 
   /* ------------------------------------------------------------------------
@@ -2154,7 +2235,7 @@
           return;
         }
         angle += vel;
-        vel *= 0.92;
+        vel *= 0.935;
 
         if (Math.abs(vel) < 0.08) {
           const nearest = Math.round(angle / stepDeg) * stepDeg;
@@ -2166,7 +2247,7 @@
             rafId = null;
             return;
           }
-          angle += diff * 0.14;
+          angle += diff * 0.11;
         }
 
         layout();
@@ -2365,7 +2446,7 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      const step = w < 520 ? 14 : 12;
+      const step = w < 520 ? 12 : 10;
       const cols = Math.ceil(w / step);
       const rows = Math.ceil(h / step);
 
@@ -2376,37 +2457,37 @@
           const x = c * step + step * 0.5;
           const nx = x / w;
 
-          // Organic vertical & sweeping wave ribbons
-          const w1 = Math.sin(nx * 7.2 + ny * 2.2 - t * 0.95);
-          const w2 = Math.cos(nx * 3.8 - ny * 5.2 + t * 0.72);
-          const w3 = Math.sin(Math.hypot(nx - 0.72, (ny - 0.44) * 1.3) * 10.2 - t * 1.25);
-          let val = (w1 * 0.42 + w2 * 0.34 + w3 * 0.36 + 1.0) * 0.5;
+          // Bold full-height sweeping ribbon bands + concentric wave pulse
+          const ribbonA = Math.sin(nx * 14.5 + Math.sin(ny * 4.4 - t * 0.72) * 2.1 - t * 0.58);
+          const ribbonB = Math.cos(nx * 7.8 - ny * 4.6 + t * 0.52);
+          const pulse = Math.sin(Math.hypot((nx - 0.52) * 1.15, ny - 0.58) * 11.0 - t * 1.05);
+          let val = (ribbonA * 0.48 + ribbonB * 0.30 + pulse * 0.28 + 1.0) * 0.5;
 
           if (pointer.active) {
             const dist = Math.hypot(x - pointer.x, y - pointer.y);
-            if (dist < 170) {
-              val += Math.sin(dist * 0.065 - t * 5.0) * (1 - dist / 170) * 0.34;
+            if (dist < 185) {
+              val += Math.sin(dist * 0.06 - t * 4.8) * (1 - dist / 185) * 0.36;
             }
           }
 
-          if (val < 0.44) continue;
-          const intensity = Math.min(1, (val - 0.44) / 0.56);
+          if (val < 0.36) continue;
+          const intensity = Math.min(1, (val - 0.36) / 0.64);
 
-          if (intensity > 0.68) {
+          if (intensity > 0.62) {
             ctx.fillStyle = hiColor;
-            const s = 5.2 + intensity * 3.2;
+            const s = 5.4 + intensity * 3.0;
             ctx.fillRect(x - s * 0.5, y - s * 0.5, s, s);
             ctx.fillStyle = bg;
-            const inner = s * 0.38;
+            const inner = s * 0.40;
             ctx.fillRect(x - inner * 0.5, y - inner * 0.5, inner, inner);
-          } else if (intensity > 0.34) {
+          } else if (intensity > 0.30) {
             ctx.fillStyle = midColor;
-            const arm = 3.2 + intensity * 2.4;
-            ctx.fillRect(x - arm * 0.5, y - 0.85, arm, 1.7);
-            ctx.fillRect(x - 0.85, y - arm * 0.5, 1.7, arm);
+            const arm = 3.2 + intensity * 2.2;
+            ctx.fillRect(x - arm * 0.5, y - 0.8, arm, 1.6);
+            ctx.fillRect(x - 0.8, y - arm * 0.5, 1.6, arm);
           } else {
             ctx.fillStyle = softColor;
-            ctx.fillRect(x - 1.4, y - 1.4, 2.8, 2.8);
+            ctx.fillRect(x - 1.35, y - 1.35, 2.7, 2.7);
           }
         }
       }
@@ -2630,17 +2711,40 @@
   const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
   const mobileMenuSheet = document.getElementById('mobile-menu-sheet');
 
+  function hideWithViscosity(el) {
+    if (!el || el.hidden) return;
+    if (state.motionPaused) {
+      el.hidden = true;
+      el.classList.remove('is-closing');
+      return;
+    }
+    el.classList.add('is-closing');
+    window.setTimeout(() => {
+      if (el.classList.contains('is-closing')) {
+        el.hidden = true;
+        el.classList.remove('is-closing');
+      }
+    }, 190);
+  }
+
+  function showWithViscosity(el) {
+    if (!el) return;
+    el.classList.remove('is-closing');
+    el.hidden = false;
+  }
+
   function setStartMenuOpen(open) {
     if (!startBtn || !startMenu) return;
     if (open) closeTrayPopovers();
     startBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    startMenu.hidden = !open;
+    if (open) showWithViscosity(startMenu);
+    else hideWithViscosity(startMenu);
   }
 
   function closeTrayPopovers() {
-    if (privacyPopover) privacyPopover.hidden = true;
+    if (privacyPopover) hideWithViscosity(privacyPopover);
     if (privacyBtn) privacyBtn.setAttribute('aria-expanded', 'false');
-    if (appearancePopover) appearancePopover.hidden = true;
+    if (appearancePopover) hideWithViscosity(appearancePopover);
     if (appearanceBtn) appearanceBtn.setAttribute('aria-expanded', 'false');
   }
 
@@ -2705,14 +2809,16 @@
         return;
       }
 
-      // Case Study TOC anchor jump
+      // Case Study TOC anchor jump (deterministic scroll inside #work-scroll-body)
       const jumpBtn = e.target.closest('[data-case-jump]');
       if (jumpBtn) {
         const targetEl = document.getElementById(jumpBtn.getAttribute('data-case-jump'));
         const body = document.getElementById('work-scroll-body');
         if (targetEl && body) {
-          targetEl.scrollIntoView({ behavior: state.motionPaused ? 'auto' : 'smooth', block: 'start' });
-          window.setTimeout(() => SmoothScroll.sync(body), 350);
+          const bodyRect = body.getBoundingClientRect();
+          const targetRect = targetEl.getBoundingClientRect();
+          const dest = Math.max(0, body.scrollTop + (targetRect.top - bodyRect.top) - 14);
+          SmoothScroll.scrollTo(body, dest);
         }
         return;
       }
@@ -2834,16 +2940,16 @@
         setStartMenuOpen(false);
       }
       if (privacyPopover && !privacyPopover.hidden && !e.target.closest('#privacy-popover') && !e.target.closest('#privacy-btn')) {
-        privacyPopover.hidden = true;
+        hideWithViscosity(privacyPopover);
         if (privacyBtn) privacyBtn.setAttribute('aria-expanded', 'false');
       }
       if (appearancePopover && !appearancePopover.hidden && !e.target.closest('#appearance-popover') && !e.target.closest('#appearance-btn')) {
-        appearancePopover.hidden = true;
+        hideWithViscosity(appearancePopover);
         if (appearanceBtn) appearanceBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
-    startBtn?.addEventListener('click', () => setStartMenuOpen(startMenu.hidden));
+    startBtn?.addEventListener('click', () => setStartMenuOpen(startMenu.hidden || startMenu.classList.contains('is-closing')));
 
     document.getElementById('spotlight-btn')?.addEventListener('click', () => setSpotlightOpen(true));
     document.getElementById('mobile-open-spotlight')?.addEventListener('click', () => {
@@ -2852,21 +2958,21 @@
     });
 
     privacyBtn?.addEventListener('click', () => {
-      const opening = privacyPopover.hidden;
+      const opening = privacyPopover.hidden || privacyPopover.classList.contains('is-closing');
       closeAllPopovers();
-      privacyPopover.hidden = !opening;
+      if (opening) showWithViscosity(privacyPopover);
       privacyBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
     });
 
     appearanceBtn?.addEventListener('click', () => {
-      const opening = appearancePopover.hidden;
+      const opening = appearancePopover.hidden || appearancePopover.classList.contains('is-closing');
       closeAllPopovers();
-      appearancePopover.hidden = !opening;
+      if (opening) showWithViscosity(appearancePopover);
       appearanceBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
     });
 
     notifBtn?.addEventListener('click', () => {
-      setNotifCenterOpen(notifCenter.hidden);
+      setNotifCenterOpen(notifCenter.hidden || notifCenter.classList.contains('is-closing'));
     });
     document.getElementById('notif-close-btn')?.addEventListener('click', () => setNotifCenterOpen(false));
     notifRestoreBtn?.addEventListener('click', () => {
