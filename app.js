@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Evan Yi — Apple Liquid Glass Desktop OS Portfolio Engine (v2 Clean-Room)
-   Zero-dependency Vanilla JS · Zero trackers · Pure static
+   Evan Yi — Apple Liquid Glass Desktop OS Portfolio Engine (v3)
+   Self-hosted GSAP 3 + Lenis 1.3 · Optical Liquid Glass · Bilingual EN / 中文
    ========================================================================== */
 
 (() => {
@@ -558,21 +558,27 @@
   const NOTIFICATIONS = [
     {
       id: 'notif-localally',
-      kicker: 'LOCAL AI PRODUCT · 0 B UPLOADED',
+      icon: 'localally',
+      time: 'now',
+      kicker: 'Local AI · 0 B',
       title: 'LocalAlly Early Access is Live',
       desc: '100% on-device real-time bilingual voice translation & lip-sync for Apple silicon Macs. Click to launch Studio Player.',
       openApp: 'localally'
     },
     {
       id: 'notif-ci',
-      kicker: 'GITHUB ACTIONS · 9/9 PASSING',
+      icon: 'work',
+      time: '9/9 CI',
+      kicker: 'GitHub Actions',
       title: '6 Tier-1 + 3 Archive Repos Verified',
       desc: 'Inspect .map Flash/RAM ledgers, 435+ ASan/UBSan suites, and real LVGL & 720p RTSP framebuffers.',
       openApp: 'work'
     },
     {
       id: 'notif-avail',
-      kicker: 'SHANGHAI CST · AVAILABLE 30+ HRS/WK',
+      icon: 'contact',
+      time: 'CST',
+      kicker: '30+ hrs/wk',
       title: 'Open for Firmware & Video Systems R&D',
       desc: 'Upwork Rising Talent — click to compose a direct inquiry or copy evan.xuyi1@gmail.com.',
       openApp: 'contact'
@@ -580,22 +586,25 @@
   ];
 
   const APPS = [
-    { id: 'home', title: 'Home', w: 1140, h: 794, x: 244, y: 26 },
-    { id: 'work', title: 'Work', w: 1084, h: 744, x: 266, y: 72 },
-    { id: 'about', title: 'About', w: 1020, h: 728, x: 288, y: 84 },
-    { id: 'stack', title: 'Stack', w: 980, h: 716, x: 310, y: 94 },
-    { id: 'proof', title: 'CI Proof', w: 1020, h: 712, x: 284, y: 78 },
-    { id: 'contact', title: 'Contact', w: 460, h: 526, x: 520, y: 126 },
-    { id: 'showcase', title: 'Showcase', w: 1040, h: 716, x: 278, y: 72 },
-    { id: 'localally', title: 'LocalAlly', w: 960, h: 716, x: 304, y: 80 },
-    { id: 'archive', title: 'Archive', w: 1010, h: 716, x: 292, y: 86 }
+    { id: 'home', title: 'Home', zhTitle: '首页', w: 1140, h: 794, x: 244, y: 26 },
+    { id: 'work', title: 'Work', zhTitle: '精选项目', w: 1084, h: 744, x: 266, y: 72 },
+    { id: 'about', title: 'About', zhTitle: '关于我', w: 1020, h: 728, x: 288, y: 84 },
+    { id: 'stack', title: 'Stack', zhTitle: '技术栈', w: 980, h: 716, x: 310, y: 94 },
+    { id: 'proof', title: 'CI Proof', zhTitle: 'CI 实证', w: 1020, h: 712, x: 284, y: 78 },
+    { id: 'contact', title: 'Contact', zhTitle: '联系', w: 460, h: 526, x: 520, y: 126 },
+    { id: 'showcase', title: 'Showcase', zhTitle: '3D 展厅', w: 1040, h: 716, x: 278, y: 72 },
+    { id: 'localally', title: 'LocalAlly', zhTitle: 'LocalAlly', w: 960, h: 716, x: 304, y: 80 },
+    { id: 'archive', title: 'Archive', zhTitle: '归档', w: 1010, h: 716, x: 292, y: 86 }
   ];
 
   const APP_MAP = Object.fromEntries(APPS.map((a) => [a.id, a]));
   const PROJECT_MAP = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
 
   const TASKBAR_H = 48;
+  const I18N = window.EY_I18N || { UI: { en: {} }, PROJECTS_ZH: {}, ARCHIVE_ZH: {}, HOME_LEDGER_ZH: [], STANDUP_NODES_ZH: [], SHOWCASE_ZH: {}, NOTIFICATIONS_ZH: {}, STUDIO_CUES_ZH: [], LABELS: { en: {} } };
+
   const state = {
+    lang: document.documentElement.getAttribute('lang') === 'zh-CN' ? 'zh-CN' : 'en',
     theme: 'light',
     wallpaper: 'meadow',
     topZ: 30,
@@ -605,12 +614,82 @@
     windows: {},
     workTabs: [], // array of project IDs opened as tabs inside Work window
     activeWorkTab: 'index',
+    activeFilters: { home: 'all', work: 'all' },
+    selectedStandupIdx: 0,
     dismissedNotifs: new Set()
   };
 
   /* ------------------------------------------------------------------------
-     2. Toast & Helpers
+     2. Bilingual Helpers, GSAP Motion Helpers & Toast
      ------------------------------------------------------------------------ */
+  function isZh() {
+    return state.lang === 'zh-CN';
+  }
+
+  function L() {
+    return I18N.LABELS[state.lang] || I18N.LABELS.en;
+  }
+
+  function T(key) {
+    const dict = I18N.UI[state.lang] || I18N.UI.en;
+    return dict[key] !== undefined ? dict[key] : (I18N.UI.en[key] || '');
+  }
+
+  function appTitle(id) {
+    const def = APP_MAP[id];
+    if (!def) return id;
+    return isZh() ? def.zhTitle : def.title;
+  }
+
+  function locProject(p) {
+    if (!isZh()) return p;
+    const z = I18N.PROJECTS_ZH[p.id];
+    if (!z) return p;
+    return {
+      ...p,
+      ...z,
+      image: p.image ? { ...p.image, caption: z.imageCaption || p.image.caption } : undefined
+    };
+  }
+
+  function locArchive(r) {
+    if (!isZh()) return r;
+    const z = I18N.ARCHIVE_ZH[r.name];
+    return z ? { ...r, ...z } : r;
+  }
+
+  function locHomeLedger(row, i) {
+    if (!isZh()) return row;
+    const z = I18N.HOME_LEDGER_ZH[i];
+    return z ? { ...row, ...z } : row;
+  }
+
+  function locStandupNode(n, i) {
+    if (!isZh()) return n;
+    const z = I18N.STANDUP_NODES_ZH[i];
+    return z ? { ...n, ...z } : n;
+  }
+
+  function locShowcase(item) {
+    if (!isZh()) return item;
+    const z = I18N.SHOWCASE_ZH[item.id];
+    return z ? { ...item, ...z } : item;
+  }
+
+  function locNotif(n) {
+    if (!isZh()) return n;
+    const z = I18N.NOTIFICATIONS_ZH[n.id];
+    return z ? { ...n, ...z } : n;
+  }
+
+  function isReducedMotion() {
+    return state.motionPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function hasGsap() {
+    return typeof window.gsap !== 'undefined';
+  }
+
   const toastEl = document.getElementById('os-toast');
   let toastTimer = null;
 
@@ -635,20 +714,150 @@
   }
 
   /* ------------------------------------------------------------------------
+     2b. Signature GSAP 3 Shared Viscous Sliding Highlight Bar
+     ------------------------------------------------------------------------ */
+  const GliderManager = (() => {
+    const registry = new Map();
+
+    function attach(container, rowSelector) {
+      if (!container) return null;
+      const existing = registry.get(container);
+      if (existing) {
+        existing.ensureBar();
+        existing.reset();
+        return existing;
+      }
+
+      let glider = null;
+      let activeRow = null;
+      let isVisible = false;
+
+      function ensureBar() {
+        glider = container.querySelector(':scope > .ledger-glider');
+        if (!glider) {
+          glider = document.createElement('div');
+          glider.className = 'ledger-glider';
+          glider.setAttribute('aria-hidden', 'true');
+          container.prepend(glider);
+        }
+      }
+
+      function moveTo(row) {
+        if (!row || row.hidden) return;
+        ensureBar();
+        if (activeRow && activeRow !== row) activeRow.classList.remove('is-glider-active');
+        activeRow = row;
+        row.classList.add('is-glider-active');
+
+        const y = row.offsetTop;
+        const h = row.offsetHeight;
+        const reduced = isReducedMotion();
+
+        if (!hasGsap()) {
+          glider.style.transform = `translateY(${y}px)`;
+          glider.style.height = `${h}px`;
+          glider.style.opacity = '1';
+          isVisible = true;
+          return;
+        }
+
+        if (!isVisible || reduced) {
+          // First enter from outside: snap geometry cleanly so bar never flies from y=0
+          window.gsap.set(glider, { y, height: h });
+          window.gsap.to(glider, {
+            opacity: 1,
+            duration: reduced ? 0 : 0.16,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+          isVisible = true;
+        } else {
+          // Viscous liquid glide across rows, smoothly morphing height
+          window.gsap.to(glider, {
+            y,
+            height: h,
+            opacity: 1,
+            duration: 0.44,
+            ease: 'expo.out',
+            overwrite: 'auto'
+          });
+        }
+      }
+
+      function hide(instant) {
+        if (activeRow) {
+          activeRow.classList.remove('is-glider-active');
+          activeRow = null;
+        }
+        isVisible = false;
+        if (!glider) return;
+        const reduced = instant || isReducedMotion();
+        if (hasGsap()) {
+          window.gsap.to(glider, {
+            opacity: 0,
+            duration: reduced ? 0 : 0.22,
+            ease: 'power2.out',
+            overwrite: 'auto'
+          });
+        } else {
+          glider.style.opacity = '0';
+        }
+      }
+
+      container.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const row = e.target.closest(rowSelector);
+        if (row && container.contains(row) && row !== activeRow) moveTo(row);
+      });
+
+      container.addEventListener('pointerleave', () => hide(false));
+
+      container.addEventListener('focusin', (e) => {
+        const row = e.target.closest(rowSelector);
+        if (row && container.contains(row)) moveTo(row);
+      });
+
+      container.addEventListener('focusout', (e) => {
+        if (!container.contains(e.relatedTarget)) hide(false);
+      });
+
+      ensureBar();
+      const api = { ensureBar, reset: () => hide(true), moveTo };
+      registry.set(container, api);
+      return api;
+    }
+
+    function attachAll() {
+      attach(document.getElementById('home-ledger-table'), '.ledger-row');
+      attach(document.getElementById('about-record-table'), '.ledger-row');
+      attach(document.getElementById('archive-ledger-table'), '.ledger-row');
+      attach(document.getElementById('proof-ci-table'), '.ledger-row');
+      attach(document.getElementById('work-strips-list'), '.work-strip');
+    }
+
+    function resetAll() {
+      registry.forEach((ctrl) => ctrl.reset());
+    }
+
+    return { attach, attachAll, resetAll };
+  })();
+
+  /* ------------------------------------------------------------------------
      3. Render Editorial Content (Home, Work Strips, Ledger, Archive, Proof, Start)
      ------------------------------------------------------------------------ */
   function renderHomeWorkGrid() {
     const grid = document.getElementById('home-work-grid');
     if (!grid) return;
+    const lbl = L();
 
-    grid.innerHTML = PROJECTS.map((p) => {
+    grid.innerHTML = PROJECTS.map((raw) => {
+      const p = locProject(raw);
       const fullClass = p.featuredFull ? ' ed-work-item--full' : '';
       const containClass = p.image ? ' ed-work-visual--contain' : '';
-      const scopeClass = p.boundaryWarn ? 'ed-work-scope ed-work-scope--warn' : 'ed-work-scope';
-      const actionAttr = p.isApp ? `data-open-app="localally"` : `data-open-case="${p.id}"`;
+      const actionAttr = p.isApp ? 'data-open-app="localally"' : `data-open-case="${p.id}"`;
       const ciHtml = p.ciBadge
         ? `<a class="ed-work-ci" href="${p.ciUrl}" target="_blank" rel="noopener noreferrer" aria-label="${p.name} GitHub Actions CI"><img src="${p.ciBadge}" alt="${p.name} CI" height="18"></a>`
-        : `<span class="hl-inline mono" style="font-size:10px;">APPLE SILICON · 0 B</span>`;
+        : `<span class="hl-inline mono" style="font-size:10px;">${lbl.appleSiliconPill}</span>`;
 
       return `
         <article class="ed-work-item${fullClass}" data-category="${p.category}" data-project="${p.id}">
@@ -663,9 +872,9 @@
               ${ciHtml}
             </div>
             <div class="ed-work-specs">
-              <span class="ed-spec-k">DOMAIN :</span><span class="ed-spec-v">${p.num} // ${p.categoryLabel} · ${p.license}</span>
-              <span class="ed-spec-k">METRICS :</span><span class="ed-spec-v">${p.metricsLine}</span>
-              <span class="ed-spec-k">SCOPE :</span><span class="ed-spec-v">${p.shortScope}</span>
+              <span class="ed-spec-k">${lbl.domainK}</span><span class="ed-spec-v">${p.num} // ${p.categoryLabel} · ${p.license}</span>
+              <span class="ed-spec-k">${lbl.metricsK}</span><span class="ed-spec-v">${p.metricsLine}</span>
+              <span class="ed-spec-k">${lbl.scopeK}</span><span class="ed-spec-v">${p.shortScope}</span>
             </div>
           </div>
         </article>
@@ -676,19 +885,21 @@
   function renderHomeLedger() {
     const el = document.getElementById('home-ledger-table');
     if (!el) return;
+    const lbl = L();
 
-    el.innerHTML = HOME_LEDGER.map((row) => {
+    el.innerHTML = HOME_LEDGER.map((raw, i) => {
+      const row = locHomeLedger(raw, i);
       const btnAttr = row.openCase ? `data-open-case="${row.openCase}"` : `data-open-app="${row.openApp}"`;
       return `
-        <div class="ledger-row">
+        <div class="ledger-row" tabindex="0">
           <span class="ledger-idx">[${row.idx}]</span>
           <div class="ledger-main">
             <div class="ledger-title">${row.title}</div>
             <div class="ledger-sub">${row.sub}</div>
           </div>
           <div class="ledger-meta">
-            <div>TYPE : ${row.type}</div>
-            <div>PROOF : ${row.stamp}</div>
+            <div>${lbl.typeK} ${row.type}</div>
+            <div>${lbl.proofK} ${row.stamp}</div>
           </div>
           <div class="ledger-actions">
             <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${btnAttr}>${row.actionLabel}</button>
@@ -696,28 +907,30 @@
         </div>
       `;
     }).join('');
+    GliderManager.attach(el, '.ledger-row');
   }
 
   function renderWorkStrips() {
     const el = document.getElementById('work-strips-list');
     if (!el) return;
+    const lbl = L();
 
-    el.innerHTML = PROJECTS.map((p) => {
-      const actionAttr = p.isApp ? `data-open-app="localally"` : `data-open-case="${p.id}"`;
+    el.innerHTML = PROJECTS.map((raw) => {
+      const p = locProject(raw);
+      const actionAttr = p.isApp ? 'data-open-app="localally"' : `data-open-case="${p.id}"`;
       const containClass = p.image ? ' work-strip-media--contain' : '';
-      const kpiItems = p.kpis.map(([k, v]) => `<li><span class="ed-spec-k">${k}</span><strong>${v}</strong></li>`).join('');
       const ciHtml = p.ciBadge
         ? `<a href="${p.ciUrl}" target="_blank" rel="noopener noreferrer"><img src="${p.ciBadge}" alt="${p.name} CI" height="18"></a>`
-        : `<span class="hl-inline mono" style="font-size:10px;">LIVE EARLY ACCESS</span>`;
+        : `<span class="hl-inline mono" style="font-size:10px;">${lbl.liveEarlyAccess}</span>`;
 
       return `
-        <article class="work-strip" data-category="${p.category}" data-project="${p.id}">
+        <article class="work-strip" data-category="${p.category}" data-project="${p.id}" tabindex="0">
           <div class="work-strip-left">
-            <div class="mono-kicker">PROJECT : ${p.num} // ${p.license}</div>
+            <div class="mono-kicker">${lbl.projectK} ${p.num} // ${p.license}</div>
             <h3 class="work-strip-title">${p.name}</h3>
             <p class="work-index-lead" style="margin-bottom:14px;">${p.tagline}</p>
             <div class="work-strip-tags work-strip-tags--vertical">${p.tags.map((t) => `<span>${t}</span>`).join('')}</div>
-            <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${actionAttr}>${p.isApp ? 'OPEN STUDIO' : 'VIEW PROJECT'}</button>
+            <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${actionAttr}>${p.isApp ? lbl.openStudio : lbl.viewProject}</button>
           </div>
           <div class="work-strip-right">
             <button class="work-strip-media${containClass}" type="button" ${actionAttr} aria-label="Open ${p.name} case study">
@@ -731,108 +944,127 @@
         </article>
       `;
     }).join('');
+    GliderManager.attach(el, '.work-strip');
   }
 
   function renderArchiveLedger() {
     const el = document.getElementById('archive-ledger-table');
     if (!el) return;
+    const lbl = L();
 
-    el.innerHTML = ARCHIVE_REPOS.map((r) => `
-      <div class="ledger-row">
-        <span class="ledger-idx">[${r.num}]</span>
-        <div class="ledger-main">
-          <div class="ledger-title">
-            <a href="${r.repoUrl}" target="_blank" rel="noopener noreferrer">${r.name}</a>
-            <span class="license-tag${r.warn ? ' license-tag--warn' : ''}">${r.license}</span>
+    el.innerHTML = ARCHIVE_REPOS.map((raw) => {
+      const r = locArchive(raw);
+      return `
+        <div class="ledger-row" tabindex="0">
+          <span class="ledger-idx">[${r.num}]</span>
+          <div class="ledger-main">
+            <div class="ledger-title">
+              <a href="${r.repoUrl}" target="_blank" rel="noopener noreferrer">${r.name}</a>
+              <span class="license-tag${r.warn ? ' license-tag--warn' : ''}">${r.license}</span>
+            </div>
+            <div class="ledger-sub"><strong>${r.tagline}</strong> — ${r.summary}</div>
+            <div class="ledger-sub"><strong>${lbl.licenseBoundary}</strong> ${r.boundary}</div>
+            <div class="ledger-inline-links">
+              <a href="${r.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="${r.docsUrl}" target="_blank" rel="noopener noreferrer">${r.docsLabel} ↗</a>
+              <a href="${r.noticeUrl}" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>
+            </div>
           </div>
-          <div class="ledger-sub"><strong>${r.tagline}</strong> — ${r.summary}</div>
-          <div class="ledger-sub"><strong>License &amp; Boundary:</strong> ${r.boundary}</div>
-          <div class="ledger-inline-links">
-            <a href="${r.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href="${r.docsUrl}" target="_blank" rel="noopener noreferrer">${r.docsLabel} ↗</a>
-            <a href="${r.noticeUrl}" target="_blank" rel="noopener noreferrer">NOTICE ↗</a>
+          <div class="ledger-meta">
+            <div>${r.meta[0]}</div>
+            <div>${r.meta[1]}</div>
+          </div>
+          <div class="ledger-actions">
+            <a href="${r.ciUrl}" target="_blank" rel="noopener noreferrer" aria-label="${r.name} CI workflow">
+              <img src="${r.ciBadge}" alt="${r.name} CI" height="19">
+            </a>
+            <a class="ed-btn ed-btn--solid ed-btn--sm" href="${r.repoUrl}" target="_blank" rel="noopener noreferrer">${lbl.openRepo}</a>
           </div>
         </div>
-        <div class="ledger-meta">
-          <div>${r.meta[0]}</div>
-          <div>${r.meta[1]}</div>
-        </div>
-        <div class="ledger-actions">
-          <a href="${r.ciUrl}" target="_blank" rel="noopener noreferrer" aria-label="${r.name} CI workflow">
-            <img src="${r.ciBadge}" alt="${r.name} CI" height="19">
-          </a>
-          <a class="ed-btn ed-btn--solid ed-btn--sm" href="${r.repoUrl}" target="_blank" rel="noopener noreferrer">OPEN REPO</a>
-        </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
+    GliderManager.attach(el, '.ledger-row');
   }
 
   function renderProofMatrix() {
     const el = document.getElementById('proof-ci-table');
     if (!el) return;
+    const lbl = L();
 
-    const tier1 = PROJECTS.filter((p) => !p.isApp).map((p) => ({
-      idx: p.num,
-      name: p.name,
-      tier: 'TIER-1',
-      license: p.license,
-      metrics: p.metricsLine,
-      scope: p.scope,
-      ciBadge: p.ciBadge,
-      ciUrl: p.ciUrl,
-      openCase: p.id
-    }));
+    const tier1 = PROJECTS.filter((p) => !p.isApp).map((raw) => {
+      const p = locProject(raw);
+      return {
+        idx: p.num,
+        name: p.name,
+        tier: lbl.tier1,
+        license: p.license,
+        metrics: p.metricsLine,
+        scope: p.scope,
+        ciBadge: p.ciBadge,
+        ciUrl: p.ciUrl,
+        openCase: p.id
+      };
+    });
 
-    const batch4 = ARCHIVE_REPOS.map((r, i) => ({
-      idx: `0${i + 7}`,
-      name: r.name,
-      tier: 'ARCHIVE',
-      license: r.license,
-      metrics: `${r.meta[0]} · ${r.meta[1]}`,
-      scope: r.boundary,
-      ciBadge: r.ciBadge,
-      ciUrl: r.ciUrl,
-      openApp: 'archive'
-    }));
+    const batch4 = ARCHIVE_REPOS.map((raw, i) => {
+      const r = locArchive(raw);
+      return {
+        idx: `0${i + 7}`,
+        name: r.name,
+        tier: lbl.archiveTier,
+        license: r.license,
+        metrics: `${r.meta[0]} · ${r.meta[1]}`,
+        scope: r.boundary,
+        ciBadge: r.ciBadge,
+        ciUrl: r.ciUrl,
+        openApp: 'archive'
+      };
+    });
 
     el.innerHTML = [...tier1, ...batch4].map((row) => {
       const btnAttr = row.openCase ? `data-open-case="${row.openCase}"` : `data-open-app="${row.openApp}"`;
       return `
-        <div class="ledger-row">
+        <div class="ledger-row" tabindex="0">
           <span class="ledger-idx">[${row.idx}]</span>
           <div class="ledger-main">
             <div class="ledger-title">${row.name} <span class="license-tag">${row.license}</span></div>
             <div class="ledger-sub">${row.scope}</div>
           </div>
           <div class="ledger-meta">
-            <div>TIER : ${row.tier}</div>
+            <div>${lbl.tierK} ${row.tier}</div>
             <div>${row.metrics}</div>
           </div>
           <div class="ledger-actions">
             <a href="${row.ciUrl}" target="_blank" rel="noopener noreferrer"><img src="${row.ciBadge}" alt="${row.name} CI" height="19"></a>
-            <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${btnAttr}>INSPECT</button>
+            <button class="ed-btn ed-btn--solid ed-btn--sm" type="button" ${btnAttr}>${lbl.inspectBtn}</button>
           </div>
         </div>
       `;
     }).join('');
+    GliderManager.attach(el, '.ledger-row');
   }
 
-  function renderStartAndMobileGrids() {
-    const startGrid = document.getElementById('start-tiles-grid');
-    const mobileGrid = document.getElementById('mobile-sheet-grid');
-
+  function getDesktopIconMap() {
     const iconMap = {};
     document.querySelectorAll('.desktop-icon[data-open-app]').forEach((btn) => {
       const id = btn.getAttribute('data-open-app');
       const svg = btn.querySelector('.desktop-icon-svg');
       if (id && svg) iconMap[id] = svg.innerHTML;
     });
+    return iconMap;
+  }
+
+  function renderStartAndMobileGrids() {
+    const startGrid = document.getElementById('start-tiles-grid');
+    const mobileGrid = document.getElementById('mobile-sheet-grid');
+    const iconMap = getDesktopIconMap();
 
     if (startGrid) {
       startGrid.innerHTML = APPS.map((app) => `
-        <button class="start-tile" type="button" data-start-app="${app.id}">
+        <button class="start-tile lg-specular" type="button" data-start-app="${app.id}">
+          <div class="lg-refract lg-refract--lens" aria-hidden="true"></div>
           <span class="start-tile-ico" aria-hidden="true">${iconMap[app.id] || ''}</span>
-          <span class="start-tile-label">${app.title}</span>
+          <span class="start-tile-label">${appTitle(app.id)}</span>
         </button>
       `).join('');
     }
@@ -841,36 +1073,45 @@
       mobileGrid.innerHTML = APPS.map((app) => `
         <button class="mobile-sheet-app" type="button" data-mobile-app="${app.id}">
           <span class="mobile-sheet-app-ico" aria-hidden="true">${iconMap[app.id] || ''}</span>
-          <span>${app.title}</span>
+          <span>${appTitle(app.id)}</span>
         </button>
       `).join('');
     }
   }
 
+  let standupWired = false;
   function renderStandupNodes() {
     const grid = document.getElementById('standup-grid');
     const noteBar = document.getElementById('standup-note-bar');
     if (!grid) return;
+    const lbl = L();
 
-    grid.innerHTML = STANDUP_NODES.map((n, i) => `
-      <button class="standup-tile${i === 0 ? ' is-selected' : ''}" type="button" data-node-idx="${i}">
-        <span class="standup-pulse" aria-hidden="true">CI OK</span>
-        <span class="standup-tile-code">${n.code}</span>
-        <span class="standup-tile-name">${n.name}</span>
-        <span class="standup-tile-foot"><span>${n.meta}</span><span>●</span></span>
-      </button>
-    `).join('');
+    grid.innerHTML = STANDUP_NODES.map((raw, i) => {
+      const n = locStandupNode(raw, i);
+      return `
+        <button class="standup-tile${i === state.selectedStandupIdx ? ' is-selected' : ''}" type="button" data-node-idx="${i}">
+          <span class="standup-pulse" aria-hidden="true">${lbl.standupCiOk}</span>
+          <span class="standup-tile-code">${n.code}</span>
+          <span class="standup-tile-name">${n.name}</span>
+          <span class="standup-tile-foot"><span>${n.meta}</span><span>●</span></span>
+        </button>
+      `;
+    }).join('');
 
-    if (noteBar) noteBar.textContent = `${STANDUP_NODES[0].name}: ${STANDUP_NODES[0].note}`;
+    const curNode = locStandupNode(STANDUP_NODES[state.selectedStandupIdx], state.selectedStandupIdx);
+    if (noteBar && curNode) noteBar.textContent = `${curNode.name}: ${curNode.note}`;
+
+    if (standupWired) return;
+    standupWired = true;
 
     grid.addEventListener('click', (e) => {
       const tile = e.target.closest('.standup-tile');
       if (!tile) return;
       const idx = Number(tile.getAttribute('data-node-idx'));
+      state.selectedStandupIdx = idx;
       grid.querySelectorAll('.standup-tile').forEach((t) => t.classList.toggle('is-selected', t === tile));
-      if (noteBar && STANDUP_NODES[idx]) {
-        noteBar.textContent = `${STANDUP_NODES[idx].name}: ${STANDUP_NODES[idx].note}`;
-      }
+      const picked = locStandupNode(STANDUP_NODES[idx], idx);
+      if (noteBar && picked) noteBar.textContent = `${picked.name}: ${picked.note}`;
     });
 
     const pingBtn = document.getElementById('standup-ping-btn');
@@ -883,7 +1124,7 @@
             window.setTimeout(() => t.classList.remove('is-pinged'), 950);
           }, idx * 55);
         });
-        showToast('All 9 GitHub Actions CI workflows green');
+        showToast(L().toastCiGreen);
       });
     }
 
@@ -900,7 +1141,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. In-Window Tabbed Case Study System (Inside Work Window)
+     4. In-Window Tabbed Case Study System (Inside Work Window + GSAP Crossfade)
      ------------------------------------------------------------------------ */
   function renderWorkTabs() {
     const rail = document.getElementById('work-tabs-rail');
@@ -910,7 +1151,7 @@
     let html = `
       <button class="win-tab${indexActive ? ' is-active' : ''}" type="button" role="tab" aria-selected="${indexActive}" data-work-tab="index" id="win-title-work">
         <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg>
-        <span>Work</span>
+        <span>${appTitle('work')}</span>
       </button>
     `;
 
@@ -929,7 +1170,7 @@
     rail.innerHTML = html;
   }
 
-  function showWorkTab(tabId) {
+  function showWorkTab(tabId, opts = {}) {
     state.activeWorkTab = tabId;
     renderWorkTabs();
 
@@ -938,22 +1179,28 @@
     const scrollBody = document.getElementById('work-scroll-body');
     if (!indexPanel || !casePanel) return;
 
+    const lbl = L();
+    let activePanel = indexPanel;
+
     if (tabId === 'index') {
       indexPanel.hidden = false;
       casePanel.hidden = true;
+      activePanel = indexPanel;
     } else {
-      const p = PROJECT_MAP[tabId];
-      if (!p) {
+      const raw = PROJECT_MAP[tabId];
+      if (!raw) {
         showWorkTab('index');
         return;
       }
+      const p = locProject(raw);
       indexPanel.hidden = true;
       casePanel.hidden = false;
+      activePanel = casePanel;
 
       const mediaHtml = p.image
         ? `<img src="${p.image.src}" alt="${p.image.alt}">`
         : (DIAGRAMS[p.id] || '');
-      const figCaption = p.image ? p.image.caption : `FIG 01.0.1 — ${p.name.toUpperCase()} ARCHITECTURE & VERIFICATION BOUNDARY`;
+      const figCaption = p.image ? p.image.caption : lbl.figFallback(p.name);
       const factsHtml = p.facts.map((f) => `<li>${f}</li>`).join('');
       const kpiHtml = p.kpis.map(([k, v]) => `<li><span class="ed-spec-k">${k}</span><strong>${v}</strong></li>`).join('');
 
@@ -961,29 +1208,29 @@
         <article class="case-study">
           <div class="case-header-grid">
             <div>
-              <div class="mono-kicker">PROJECT : ${p.num} // ${p.categoryLabel}</div>
+              <div class="mono-kicker">${lbl.projectK} ${p.num} // ${p.categoryLabel}</div>
               <h2 class="case-title">${p.name}</h2>
-              <p class="case-tagline">LICENSE : <mark class="hl-inline">${p.license}</mark> · ${p.tagline}</p>
+              <p class="case-tagline">${lbl.licenseK} <mark class="hl-inline">${p.license}</mark> · ${p.tagline}</p>
               <p class="case-summary">${p.summary}</p>
               <div class="case-actions-row">
-                <a class="ed-btn ed-btn--solid" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a>
+                <a class="ed-btn ed-btn--solid" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">${lbl.viewGithub}</a>
                 ${p.docsUrl ? `<a class="mono-inline-link" href="${p.docsUrl}" target="_blank" rel="noopener noreferrer">${p.docsLabel.toUpperCase()} ↗</a>` : ''}
-                ${p.ciUrl ? `<a class="mono-inline-link" href="${p.ciUrl}" target="_blank" rel="noopener noreferrer">LIVE CI RUNS ↗</a>` : ''}
+                ${p.ciUrl ? `<a class="mono-inline-link" href="${p.ciUrl}" target="_blank" rel="noopener noreferrer">${lbl.liveCiRuns}</a>` : ''}
               </div>
             </div>
             <div class="case-toc">
-              <div class="case-toc-row"><span class="ed-spec-k">YEAR :</span><span>${p.year}</span></div>
+              <div class="case-toc-row"><span class="ed-spec-k">${lbl.yearK}</span><span>${p.year}</span></div>
               <div class="case-toc-row">
-                <span class="ed-spec-k">CONTENTS :</span>
+                <span class="ed-spec-k">${lbl.contentsK}</span>
                 <div class="case-toc-list">
-                  <div><mark class="hl-inline">01.1 ARCHITECTURE</mark></div>
-                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-metrics">01.2 MEASURED METRICS</button></div>
-                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-facts">01.3 VERIFIED FACTS</button></div>
-                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-scope">01.4 SCOPE (HOST ≠ HIL)</button></div>
+                  <div><mark class="hl-inline">${lbl.tocArch}</mark></div>
+                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-metrics">${lbl.tocMetrics}</button></div>
+                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-facts">${lbl.tocFacts}</button></div>
+                  <div><button class="case-toc-link" type="button" data-case-jump="case-sec-scope">${lbl.tocScope}</button></div>
                 </div>
               </div>
               <div class="case-toc-row" style="margin-top:14px;">
-                <span class="ed-spec-k">TAGS :</span>
+                <span class="ed-spec-k">${lbl.tagsK}</span>
                 <span>${p.tags.join(' ')}</span>
               </div>
             </div>
@@ -993,7 +1240,7 @@
           <div class="case-fig-frame">${mediaHtml}</div>
 
           <section class="case-section" id="case-sec-metrics">
-            <div class="mono-kicker"><mark class="hl-inline">01.2 MEASURED METRICS</mark></div>
+            <div class="mono-kicker"><mark class="hl-inline">${lbl.tocMetrics}</mark></div>
             <div>
               ${p.ciBadge ? `<div style="margin-bottom:14px;"><a href="${p.ciUrl}" target="_blank" rel="noopener noreferrer"><img src="${p.ciBadge}" alt="${p.name} CI" height="20"></a></div>` : ''}
               <ul class="strip-kpi-list">${kpiHtml}</ul>
@@ -1001,21 +1248,29 @@
           </section>
 
           <section class="case-section" id="case-sec-facts">
-            <div class="mono-kicker"><mark class="hl-inline">01.3 VERIFIED FACTS</mark></div>
+            <div class="mono-kicker"><mark class="hl-inline">${lbl.tocFacts}</mark></div>
             <ul class="case-facts-list">${factsHtml}</ul>
           </section>
 
           <section class="case-section" id="case-sec-scope">
-            <div class="mono-kicker"><mark class="hl-inline">01.4 HONEST SCOPE (HOST ≠ HIL)</mark></div>
+            <div class="mono-kicker"><mark class="hl-inline">${lbl.secScope}</mark></div>
             <div class="case-scope-box">${p.scope}</div>
           </section>
         </article>
       `;
     }
 
-    if (scrollBody) {
-      scrollBody.scrollTop = 0;
-      SmoothScroll.sync(scrollBody);
+    if (!opts.silent && hasGsap() && !isReducedMotion()) {
+      window.gsap.fromTo(
+        activePanel,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.26, ease: 'power2.out', overwrite: 'auto' }
+      );
+    }
+
+    if (scrollBody && !opts.preserveScroll) {
+      SmoothScroll.scrollTo(scrollBody, 0, { immediate: true });
+      SmoothScroll.resizeWindow('work');
     }
   }
 
@@ -1044,7 +1299,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Multi-Window Desktop OS Manager (translate3d drag + cascade + spring)
+     5. Multi-Window Desktop OS Manager (GSAP 3 Choreography + Viscous Drag)
      ------------------------------------------------------------------------ */
   function clampBounds(x, y, w, h) {
     const vw = window.innerWidth;
@@ -1073,17 +1328,34 @@
     if (!win || win.maximized || isMobileViewport()) return;
     win.el.style.width = `${win.w}px`;
     win.el.style.height = `${win.h}px`;
-    win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+    if (hasGsap()) {
+      window.gsap.set(win.el, { x: win.x, y: win.y, scale: 1, opacity: 1 });
+    } else {
+      win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+    }
   }
 
   function triggerWindowEnter(win) {
-    win.el.classList.remove('is-minimizing', 'is-closing', 'is-entering');
-    if (state.motionPaused) return;
-    void win.el.offsetWidth;
-    win.el.classList.add('is-entering');
-    win.el.addEventListener('animationend', () => {
-      win.el.classList.remove('is-entering');
-    }, { once: true });
+    if (!hasGsap() || isReducedMotion()) {
+      if (hasGsap()) window.gsap.set(win.el, isMobileViewport() ? { opacity: 1 } : { x: win.x, y: win.y, scale: 1, opacity: 1 });
+      else win.el.style.opacity = '1';
+      return;
+    }
+
+    if (isMobileViewport() || win.maximized) {
+      window.gsap.fromTo(
+        win.el,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.28, ease: 'power2.out', overwrite: 'auto' }
+      );
+      return;
+    }
+
+    window.gsap.fromTo(
+      win.el,
+      { x: win.x, y: win.y + 18, scale: 0.94, opacity: 0 },
+      { x: win.x, y: win.y, scale: 1, opacity: 1, duration: 0.36, ease: 'expo.out', overwrite: 'auto' }
+    );
   }
 
   function initWindows() {
@@ -1109,7 +1381,7 @@
         savedBounds: null
       };
 
-      applyWindowRect(def.id, 1);
+      applyWindowRect(def.id);
       if (isHome) {
         el.hidden = false;
         el.style.zIndex = String(state.topZ);
@@ -1150,8 +1422,7 @@
       win.el.hidden = false;
       applyWindowRect(id);
       triggerWindowEnter(win);
-    } else {
-      win.el.classList.remove('is-minimizing', 'is-closing');
+      SmoothScroll.attachWindow(id);
     }
 
     state.topZ += 1;
@@ -1181,6 +1452,7 @@
           w.minimized = false;
           w.el.hidden = true;
           w.el.classList.remove('is-visible', 'is-active');
+          SmoothScroll.detachWindow(w.id);
         }
       });
     }
@@ -1212,11 +1484,11 @@
       applyWindowRect(id);
       triggerWindowEnter(win);
 
-      // Reset scroll position to top cleanly on fresh open (prevents clipped headers e.g. Stack)
       const body = win.el.querySelector('.os-window-body');
       if (body) {
         body.scrollTop = 0;
-        SmoothScroll.sync(body);
+        SmoothScroll.attachWindow(id);
+        SmoothScroll.scrollTo(body, 0, { immediate: true });
       }
     }
 
@@ -1243,15 +1515,27 @@
     if (!win || !win.open || win.minimized) return;
 
     win.minimized = true;
-    win.el.classList.remove('is-active', 'is-entering');
-    win.el.classList.add('is-minimizing');
+    win.el.classList.remove('is-active');
+    SmoothScroll.detachWindow(id);
 
-    window.setTimeout(() => {
-      if (win.minimized) {
-        win.el.hidden = true;
-        win.el.classList.remove('is-minimizing');
-      }
-    }, state.motionPaused ? 0 : 320);
+    const finishMin = () => {
+      if (win.minimized) win.el.hidden = true;
+    };
+
+    if (hasGsap() && !isReducedMotion() && !isMobileViewport()) {
+      window.gsap.to(win.el, {
+        x: win.x,
+        y: win.y + 42,
+        scale: 0.72,
+        opacity: 0,
+        duration: 0.24,
+        ease: 'power3.in',
+        overwrite: 'auto',
+        onComplete: finishMin
+      });
+    } else {
+      finishMin();
+    }
 
     if (state.activeId === id) focusTopRemaining();
     else {
@@ -1269,7 +1553,7 @@
       win.savedBounds = { x: win.x, y: win.y, w: win.w, h: win.h };
       win.maximized = true;
       win.el.classList.add('is-maximized');
-      if (maxBtn) maxBtn.setAttribute('aria-label', `Restore ${win.title}`);
+      if (maxBtn) maxBtn.setAttribute('aria-label', `Restore ${appTitle(id)}`);
     } else {
       win.maximized = false;
       win.el.classList.remove('is-maximized');
@@ -1280,15 +1564,25 @@
         win.w = c.w;
         win.h = c.h;
       }
-      applyWindowRect(id, 1);
-      if (maxBtn) maxBtn.setAttribute('aria-label', `Maximize ${win.title}`);
+      applyWindowRect(id);
+      if (maxBtn) maxBtn.setAttribute('aria-label', `Maximize ${appTitle(id)}`);
+    }
+
+    if (hasGsap() && !isReducedMotion()) {
+      window.gsap.fromTo(
+        win.el,
+        { opacity: 0.9 },
+        { opacity: 1, duration: 0.24, ease: 'expo.out', overwrite: 'auto' }
+      );
     }
 
     focusWindow(id);
+    GliderManager.resetAll();
     window.setTimeout(() => {
       CanvasEngine.notifyLayoutChange();
+      SmoothScroll.resizeWindow(id);
       if (id === 'showcase') Carousel3D.layout();
-    }, 100);
+    }, 80);
   }
 
   function closeWindow(id) {
@@ -1303,15 +1597,30 @@
     win.open = false;
     win.minimized = false;
     win.maximized = false;
-    win.el.classList.remove('is-active', 'is-maximized', 'is-minimizing', 'is-entering');
-    win.el.classList.add('is-closing');
+    win.el.classList.remove('is-active', 'is-maximized');
+    SmoothScroll.detachWindow(id);
 
-    window.setTimeout(() => {
+    const finishClose = () => {
       if (!win.open) {
         win.el.hidden = true;
-        win.el.classList.remove('is-closing');
+        win.el.classList.remove('is-visible');
       }
-    }, state.motionPaused ? 0 : 230);
+    };
+
+    if (hasGsap() && !isReducedMotion() && !isMobileViewport()) {
+      window.gsap.to(win.el, {
+        x: win.x,
+        y: win.y + 12,
+        scale: 0.94,
+        opacity: 0,
+        duration: 0.20,
+        ease: 'power2.in',
+        overwrite: 'auto',
+        onComplete: finishClose
+      });
+    } else {
+      finishClose();
+    }
 
     if (state.activeId === id) focusTopRemaining();
     else {
@@ -1334,6 +1643,11 @@
     let dragRaf = null;
     let dragLastTs = 0;
 
+    function setDragTransform(x, y) {
+      if (hasGsap()) window.gsap.set(win.el, { x, y });
+      else win.el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    }
+
     function runDragSettle(now) {
       if (!dragLastTs) dragLastTs = now;
       const dt = Math.min(0.05, Math.max(0.004, (now - dragLastTs) / 1000));
@@ -1347,14 +1661,14 @@
       if (done) {
         win.x = Math.round(targetX);
         win.y = Math.round(targetY);
-        win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+        setDragTransform(win.x, win.y);
         win.el.classList.remove('is-dragging');
         dragRaf = null;
         dragLastTs = 0;
         return;
       }
 
-      win.el.style.transform = `translate3d(${win.x.toFixed(1)}px, ${win.y.toFixed(1)}px, 0)`;
+      setDragTransform(Number(win.x.toFixed(1)), Number(win.y.toFixed(1)));
       dragRaf = requestAnimationFrame(runDragSettle);
     }
 
@@ -1409,7 +1723,7 @@
       if (state.motionPaused) {
         win.x = targetX;
         win.y = targetY;
-        win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+        setDragTransform(win.x, win.y);
       } else if (dragRaf === null) {
         dragLastTs = 0;
         dragRaf = requestAnimationFrame(runDragSettle);
@@ -1426,7 +1740,7 @@
       if (state.motionPaused || dragRaf === null) {
         win.x = Math.round(targetX);
         win.y = Math.round(targetY);
-        win.el.style.transform = `translate3d(${win.x}px, ${win.y}px, 0)`;
+        setDragTransform(win.x, win.y);
         win.el.classList.remove('is-dragging');
       }
     }
@@ -1468,13 +1782,16 @@
       w.y = topMargin + row * (cellH + gap);
       w.w = cellW;
       w.h = cellH;
-      applyWindowRect(w.id, 1);
+      applyWindowRect(w.id);
+      SmoothScroll.attachWindow(w.id);
     });
 
     renderTaskbar();
     syncUIStates();
     CanvasEngine.notifyLayoutChange();
-    showToast(`Tiled ${list.length} window${list.length > 1 ? 's' : ''}`);
+    GliderManager.resetAll();
+    SmoothScroll.resizeAll();
+    showToast(L().toastTiled(list.length));
   }
 
   function resetLayout() {
@@ -1490,27 +1807,29 @@
       w.minimized = false;
       w.userMoved = false;
       w.savedBounds = null;
-      w.el.classList.remove('is-maximized', 'is-minimizing', 'is-closing');
+      w.el.classList.remove('is-maximized');
 
       if (def.id === 'home') {
         w.open = true;
         w.el.hidden = false;
-        applyWindowRect(def.id, 1);
+        applyWindowRect(def.id);
         w.el.classList.add('is-visible');
         const body = document.getElementById('home-scroll-body');
         if (body) {
-          body.scrollTop = 0;
-          SmoothScroll.sync(body);
+          SmoothScroll.attachWindow('home');
+          SmoothScroll.scrollTo(body, 0, { immediate: true });
         }
       } else {
         w.open = false;
         w.el.hidden = true;
         w.el.classList.remove('is-visible', 'is-active');
+        SmoothScroll.detachWindow(def.id);
       }
     });
 
     focusWindow('home');
-    showToast('Desktop layout reset');
+    GliderManager.resetAll();
+    showToast(L().toastReset);
   }
 
   /* ------------------------------------------------------------------------
@@ -1530,9 +1849,10 @@
       if (w.minimized) btn.classList.add('is-minimized');
       else if (state.activeId === w.id) btn.classList.add('is-active');
 
+      const title = appTitle(w.id);
       btn.setAttribute('data-taskbar-win', w.id);
-      btn.setAttribute('aria-label', w.minimized ? `Restore ${w.title}` : `Focus or minimize ${w.title}`);
-      btn.innerHTML = `<svg class="taskbar-tab-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg><span>${w.title}</span>`;
+      btn.setAttribute('aria-label', w.minimized ? `Restore ${title}` : `Focus or minimize ${title}`);
+      btn.innerHTML = `<svg class="taskbar-tab-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 4C1.5 3.17 2.17 2.5 3 2.5H6.2L7.7 4H13C13.83 4 14.5 4.67 14.5 5.5V12C14.5 12.83 13.83 13.5 13 13.5H3C2.17 13.5 1.5 12.83 1.5 12V4Z" fill="currentColor"/></svg><span>${title}</span>`;
 
       btn.addEventListener('click', () => {
         if (w.minimized) focusWindow(w.id);
@@ -1555,7 +1875,7 @@
 
     const mobView = document.getElementById('mobile-active-view');
     if (mobView && state.activeId && APP_MAP[state.activeId]) {
-      mobView.textContent = APP_MAP[state.activeId].title.toUpperCase();
+      mobView.textContent = isZh() ? appTitle(state.activeId) : appTitle(state.activeId).toUpperCase();
     }
   }
 
@@ -1627,13 +1947,7 @@
 
     try { window.localStorage.setItem('ey-v2-wallpaper', valid); } catch (_) { /* noop */ }
     if (announce) {
-      const names = {
-        'meadow': 'Sunlit Meadow',
-        'dark-botanical': 'Dark Botanical',
-        'coast': 'Coastal Cliffs',
-        'alpine-dusk': 'Alpine Dusk'
-      };
-      showToast(`Wallpaper: ${names[valid]}`);
+      showToast(L().toastWp(L().wpNames[valid] || valid));
     }
   }
 
@@ -1661,15 +1975,15 @@
 
     try { window.localStorage.setItem('ey-v2-theme', valid); } catch (_) { /* noop */ }
     CanvasEngine.notifyLayoutChange();
+    if (notifCenter && !notifCenter.hidden) renderNotifications(false);
 
     if (!opts.silent) {
-      const labels = { light: 'Light Glass Mode', dark: 'Dark Obsidian Mode', blueprint: 'Cobalt Blueprint Grid' };
-      showToast(labels[valid]);
+      showToast(L().toastTheme[valid] || valid);
     }
   }
 
   /* ------------------------------------------------------------------------
-     8. Notification Center (Staggered Liquid Glass Cards)
+     8. Notification Center (Optical #lg-edge Cards + GSAP Staggered Cascade)
      ------------------------------------------------------------------------ */
   const notifCenter = document.getElementById('notif-center');
   const notifStack = document.getElementById('notif-stack');
@@ -1677,40 +1991,89 @@
   const notifDot = document.getElementById('notif-dot');
   const notifRestoreBtn = document.getElementById('notif-restore-btn');
 
-  function renderNotifications() {
+  function notifIconSrc(iconName) {
+    const dark = state.theme === 'dark';
+    return `assets/icons/${iconName}-${dark ? 'dark' : 'light'}.png`;
+  }
+
+  function renderNotifications(animateCascade = false) {
     if (!notifStack) return;
     const active = NOTIFICATIONS.filter((n) => !state.dismissedNotifs.has(n.id));
     if (notifDot) notifDot.hidden = active.length === 0;
     if (notifRestoreBtn) notifRestoreBtn.hidden = active.length === NOTIFICATIONS.length;
+    const lbl = L();
 
     if (active.length === 0) {
-      notifStack.innerHTML = `<div class="notif-card" style="--idx:0; cursor:default;"><div class="notif-kicker">ALL CLEAR</div><div class="notif-desc">No unread notifications. Click Restore above to bring them back.</div></div>`;
+      notifStack.innerHTML = `
+        <div class="notif-card lg-specular" style="cursor:default;">
+          <div class="lg-frost" aria-hidden="true"></div>
+          <div class="lg-refract lg-refract--edge" aria-hidden="true"></div>
+          <div class="notif-body">
+            <div class="notif-head-line"><span class="notif-title">${lbl.allClearKicker}</span></div>
+            <div class="notif-desc">${lbl.allClearDesc}</div>
+          </div>
+        </div>
+      `;
       return;
     }
 
-    notifStack.innerHTML = active.map((n, idx) => `
-      <div class="notif-card" style="--idx:${idx}" role="button" tabindex="0" data-notif-open="${n.openApp}" data-notif-id="${n.id}">
-        <span class="notif-kicker">${n.kicker}</span>
-        <span class="notif-title">${n.title}</span>
-        <span class="notif-desc">${n.desc}</span>
-        <button class="notif-dismiss" type="button" data-notif-dismiss="${n.id}" aria-label="Dismiss notification">×</button>
-      </div>
-    `).join('');
+    notifStack.innerHTML = active.map((raw) => {
+      const n = locNotif(raw);
+      return `
+        <div class="notif-card lg-specular" role="button" tabindex="0" data-notif-open="${n.openApp}" data-notif-id="${n.id}">
+          <div class="lg-frost" aria-hidden="true"></div>
+          <div class="lg-refract lg-refract--edge" aria-hidden="true"></div>
+          <div class="notif-icon-box" aria-hidden="true">
+            <img src="${notifIconSrc(n.icon)}" width="28" height="28" alt="" decoding="async">
+          </div>
+          <div class="notif-body">
+            <div class="notif-head-line">
+              <span class="notif-title">${n.title}</span>
+              <span class="notif-kicker">${n.kicker}</span>
+            </div>
+            <span class="notif-desc">${n.desc}</span>
+          </div>
+          <span class="notif-time">${n.time}</span>
+          <button class="notif-dismiss" type="button" data-notif-dismiss="${n.id}" aria-label="Dismiss notification">×</button>
+        </div>
+      `;
+    }).join('');
+
+    if (animateCascade && hasGsap() && !isReducedMotion()) {
+      const cards = notifStack.querySelectorAll('.notif-card');
+      window.gsap.fromTo(
+        cards,
+        { opacity: 0, x: 32, scale: 0.97 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.38, stagger: 0.065, ease: 'expo.out', overwrite: 'auto' }
+      );
+    }
   }
 
   function setNotifCenterOpen(open) {
     if (!notifCenter || !notifBtn) return;
     notifBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) {
-      showWithViscosity(notifCenter);
-      renderNotifications();
-    } else {
-      hideWithViscosity(notifCenter);
+      notifCenter.hidden = false;
+      if (hasGsap()) window.gsap.set(notifCenter, { opacity: 1, y: 0 });
+      renderNotifications(true);
+    } else if (!notifCenter.hidden) {
+      if (hasGsap() && !isReducedMotion()) {
+        window.gsap.to(notifCenter, {
+          opacity: 0,
+          y: -8,
+          duration: 0.2,
+          ease: 'power2.in',
+          overwrite: 'auto',
+          onComplete: () => { notifCenter.hidden = true; }
+        });
+      } else {
+        notifCenter.hidden = true;
+      }
     }
   }
 
   /* ------------------------------------------------------------------------
-     9. Spotlight Search (Live Instant Filtering across Repos, Windows & Themes)
+     9. Bilingual Spotlight Search (Matches EN + 中文 Simultaneously + GSAP Pop)
      ------------------------------------------------------------------------ */
   const spotlightOverlay = document.getElementById('spotlight-overlay');
   const spotlightInput = document.getElementById('spotlight-input');
@@ -1718,45 +2081,94 @@
   let spotlightMatches = [];
   let spotlightIdx = 0;
 
-  const SPOTLIGHT_CORPUS = [
-    ...PROJECTS.map((p) => ({
-      title: p.name,
-      sub: `${p.tagline} · ${p.metricsLine}`,
-      kind: p.isApp ? 'Product' : 'Case Study',
-      search: `${p.name} ${p.tagline} ${p.summary} ${p.tags.join(' ')} ${p.license}`.toLowerCase(),
-      run: () => (p.isApp ? openWindow('localally') : openCaseStudy(p.id))
-    })),
-    ...ARCHIVE_REPOS.map((r) => ({
-      title: r.name,
-      sub: `${r.tagline} (${r.license})`,
-      kind: 'Archive',
-      search: `${r.name} ${r.tagline} ${r.license} ${r.summary}`.toLowerCase(),
-      run: () => openWindow('archive')
-    })),
-    ...APPS.map((a) => ({
-      title: `${a.title} Window`,
-      sub: `Open ${a.title} application`,
-      kind: 'App',
-      search: `${a.title} ${a.id} window app`.toLowerCase(),
-      run: () => openWindow(a.id)
-    })),
-    { title: 'Theme: Light Liquid Glass', sub: 'Switch to crisp white editorial interior & sunlit meadow', kind: 'Theme', search: 'light theme meadow day white', run: () => setTheme('light') },
-    { title: 'Theme: Dark Obsidian Glass', sub: 'Switch to #000000 interior, #5236E8 violet & dark botanical', kind: 'Theme', search: 'dark theme obsidian night violet botanical', run: () => setTheme('dark') },
-    { title: 'Theme: Cobalt Blueprint Grid', sub: 'Switch to architectural blueprint grid mode', kind: 'Theme', search: 'blueprint grid cobalt blue theme', run: () => setTheme('blueprint') },
-    { title: 'Wallpaper: Coastal Cliffs', sub: 'Switch desktop backdrop to sunlit coast', kind: 'Wallpaper', search: 'wallpaper coast ocean cliffs', run: () => { setTheme('light', { autoWallpaper: false }); setWallpaper('coast', true); } },
-    { title: 'Wallpaper: Alpine Dusk', sub: 'Switch desktop backdrop to twilight alpine ridge', kind: 'Wallpaper', search: 'wallpaper alpine dusk mountain twilight', run: () => setWallpaper('alpine-dusk', true) }
-  ];
+  function buildSpotlightCorpus() {
+    const lbl = L();
+    return [
+      ...PROJECTS.map((raw) => {
+        const p = locProject(raw);
+        const z = I18N.PROJECTS_ZH[raw.id] || {};
+        return {
+          title: p.name,
+          sub: `${p.tagline} · ${p.metricsLine}`,
+          kind: p.isApp ? lbl.spotKindProduct : lbl.spotKindCase,
+          search: `${raw.name} ${raw.tagline} ${raw.summary} ${raw.tags.join(' ')} ${raw.license} ${raw.categoryLabel} ${z.tagline || ''} ${z.summary || ''} ${z.categoryLabel || ''} ${z.metricsLine || ''}`.toLowerCase(),
+          run: () => (p.isApp ? openWindow('localally') : openCaseStudy(p.id))
+        };
+      }),
+      ...ARCHIVE_REPOS.map((raw) => {
+        const r = locArchive(raw);
+        const z = I18N.ARCHIVE_ZH[raw.name] || {};
+        return {
+          title: r.name,
+          sub: `${r.tagline} (${r.license})`,
+          kind: lbl.spotKindArchive,
+          search: `${raw.name} ${raw.tagline} ${raw.license} ${raw.summary} ${z.tagline || ''} ${z.license || ''} ${z.summary || ''} 归档`.toLowerCase(),
+          run: () => openWindow('archive')
+        };
+      }),
+      ...APPS.map((a) => ({
+        title: lbl.spotAppTitle(appTitle(a.id)),
+        sub: lbl.spotAppSub(appTitle(a.id)),
+        kind: lbl.spotKindApp,
+        search: `${a.title} ${a.zhTitle} ${a.id} window app 窗口 应用`.toLowerCase(),
+        run: () => openWindow(a.id)
+      })),
+      {
+        title: isZh() ? '主题：浅色液态玻璃' : 'Theme: Light Liquid Glass',
+        sub: isZh() ? '切换至纯白编辑内页与晴空草甸壁纸' : 'Switch to crisp white editorial interior & sunlit meadow',
+        kind: lbl.spotKindTheme,
+        search: 'light theme meadow day white 浅色 亮色 玻璃 草甸 主题',
+        run: () => setTheme('light')
+      },
+      {
+        title: isZh() ? '主题：深色曜黑玻璃' : 'Theme: Dark Obsidian Glass',
+        sub: isZh() ? '切换至 #000000 曜黑内页、#5236E8 电光紫与暗夜植物' : 'Switch to #000000 interior, #5236E8 violet & dark botanical',
+        kind: lbl.spotKindTheme,
+        search: 'dark theme obsidian night violet botanical 深色 暗色 夜间 曜黑 暗夜植物 主题',
+        run: () => setTheme('dark')
+      },
+      {
+        title: isZh() ? '主题：钴蓝工程蓝图' : 'Theme: Cobalt Blueprint Grid',
+        sub: isZh() ? '切换至建筑工程钴蓝网格模式' : 'Switch to architectural blueprint grid mode',
+        kind: lbl.spotKindTheme,
+        search: 'blueprint grid cobalt blue theme 蓝图 网格 钴蓝 主题',
+        run: () => setTheme('blueprint')
+      },
+      {
+        title: isZh() ? '语言：切换 EN / 简体中文' : 'Language: Switch EN / 简体中文',
+        sub: isZh() ? '在英文与中文界面之间无刷新即时切换' : 'Instantly switch between English and Simplified Chinese',
+        kind: isZh() ? '语言' : 'Language',
+        search: 'language chinese english 中文 英文 语言 双语 bilingual',
+        run: () => setLanguage(isZh() ? 'en' : 'zh-CN', { announce: true })
+      },
+      {
+        title: isZh() ? '壁纸：海岸悬崖' : 'Wallpaper: Coastal Cliffs',
+        sub: isZh() ? '将桌面背景切换为阳光海岸悬崖' : 'Switch desktop backdrop to sunlit coast',
+        kind: lbl.spotKindWallpaper,
+        search: 'wallpaper coast ocean cliffs 壁纸 海岸 悬崖',
+        run: () => { setTheme('light', { autoWallpaper: false }); setWallpaper('coast', true); }
+      },
+      {
+        title: isZh() ? '壁纸：雪山暮色' : 'Wallpaper: Alpine Dusk',
+        sub: isZh() ? '将桌面背景切换为暮光雪山脊线' : 'Switch desktop backdrop to twilight alpine ridge',
+        kind: lbl.spotKindWallpaper,
+        search: 'wallpaper alpine dusk mountain twilight 壁纸 雪山 暮色',
+        run: () => setWallpaper('alpine-dusk', true)
+      }
+    ];
+  }
 
   function renderSpotlightResults(query) {
     if (!spotlightResults) return;
+    const corpus = buildSpotlightCorpus();
     const q = (query || '').trim().toLowerCase();
     spotlightMatches = q
-      ? SPOTLIGHT_CORPUS.filter((item) => item.search.includes(q)).slice(0, 8)
-      : SPOTLIGHT_CORPUS.slice(0, 7);
+      ? corpus.filter((item) => item.search.includes(q)).slice(0, 8)
+      : corpus.slice(0, 7);
     spotlightIdx = 0;
 
     if (spotlightMatches.length === 0) {
-      spotlightResults.innerHTML = `<div class="spotlight-item" style="pointer-events:none; opacity:0.65;">No matches for "${q}"</div>`;
+      spotlightResults.innerHTML = `<div class="spotlight-item" style="pointer-events:none; opacity:0.65;">${L().noMatches(q)}</div>`;
       return;
     }
 
@@ -1773,117 +2185,185 @@
 
   function setSpotlightOpen(open) {
     if (!spotlightOverlay || !spotlightInput) return;
-    spotlightOverlay.hidden = !open;
+    const backdrop = spotlightOverlay.querySelector('.spotlight-backdrop');
+    const box = spotlightOverlay.querySelector('.spotlight-box');
+
     if (open) {
       closeAllPopovers();
+      spotlightOverlay.hidden = false;
       spotlightInput.value = '';
       renderSpotlightResults('');
+      if (hasGsap() && !isReducedMotion()) {
+        if (backdrop) window.gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.18, overwrite: 'auto' });
+        if (box) window.gsap.fromTo(box, { opacity: 0, y: -12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out', overwrite: 'auto' });
+      }
       requestAnimationFrame(() => spotlightInput.focus());
+    } else if (!spotlightOverlay.hidden) {
+      if (hasGsap() && !isReducedMotion() && box) {
+        if (backdrop) window.gsap.to(backdrop, { opacity: 0, duration: 0.16, overwrite: 'auto' });
+        window.gsap.to(box, {
+          opacity: 0,
+          y: -8,
+          scale: 0.97,
+          duration: 0.16,
+          ease: 'power2.in',
+          overwrite: 'auto',
+          onComplete: () => { spotlightOverlay.hidden = true; }
+        });
+      } else {
+        spotlightOverlay.hidden = true;
+      }
     }
   }
 
   /* ------------------------------------------------------------------------
-     10. Lenis-Style Smooth Inertial Wheel Scrolling (τ = 160ms Exponential Lerp)
+     10. Real Lenis 1.3.31 Smooth Inertia Scrolling (Per-Window + GSAP Ticker)
      ------------------------------------------------------------------------ */
   const SmoothScroll = (() => {
-    const controllers = new Map();
+    const instances = new Map(); // windowId -> Lenis instance
+    let tickerBound = false;
 
-    function attach(el) {
-      if (!el || controllers.has(el)) return;
-      const ctrl = {
-        el,
-        target: el.scrollTop,
-        current: el.scrollTop,
-        running: false,
-        lastTs: 0
+    function bindTicker() {
+      if (tickerBound) return;
+      tickerBound = true;
+      if (hasGsap()) {
+        window.gsap.ticker.lagSmoothing(0);
+        window.gsap.ticker.add((time) => {
+          const ms = time * 1000;
+          instances.forEach((inst) => inst.raf(ms));
+        });
+      } else {
+        const rafLoop = (ms) => {
+          instances.forEach((inst) => inst.raf(ms));
+          requestAnimationFrame(rafLoop);
+        };
+        requestAnimationFrame(rafLoop);
+      }
+    }
+
+    function attachWindow(winId) {
+      const winEl = document.getElementById(`win-${winId}`);
+      if (!winEl) return null;
+      const bodyEl = winEl.querySelector('.os-window-body[data-smooth-scroll]');
+      if (!bodyEl) return null;
+
+      // Native scroll mosaic hook even when Lenis is bypassed
+      if (winId === 'home' && !bodyEl.dataset.mosaicBound) {
+        bodyEl.dataset.mosaicBound = '1';
+        bodyEl.addEventListener('scroll', () => MosaicReveal.update(), { passive: true });
+      }
+
+      if (typeof window.Lenis === 'undefined' || isReducedMotion() || isMobileViewport()) {
+        detachWindow(winId);
+        return null;
+      }
+
+      if (instances.has(winId)) {
+        instances.get(winId).resize();
+        return instances.get(winId);
+      }
+
+      const contentEl = bodyEl.querySelector(':scope > .os-window-scroll-inner') || bodyEl.firstElementChild;
+      if (!contentEl) return null;
+
+      const lenis = new window.Lenis({
+        wrapper: bodyEl,
+        content: contentEl,
+        lerp: 0.085,
+        wheelMultiplier: 1.0,
+        smoothWheel: true,
+        syncTouch: false,
+        autoResize: true,
+        prevent: (node) => Boolean(node.closest('textarea, pre, code, [data-lenis-prevent]'))
+      });
+
+      if (winId === 'home') {
+        lenis.on('scroll', () => MosaicReveal.update());
+      }
+
+      // Preserve native scrollbar thumb dragging cleanly without thumb-fight jitter
+      const onPointerDown = (e) => {
+        const rect = bodyEl.getBoundingClientRect();
+        if (e.clientX >= rect.right - 14) lenis.stop();
       };
-      controllers.set(el, ctrl);
+      const onPointerUp = () => lenis.start();
+      bodyEl.addEventListener('pointerdown', onPointerDown);
+      window.addEventListener('pointerup', onPointerUp);
 
-      el.addEventListener('wheel', (e) => {
-        if (state.motionPaused || isMobileViewport()) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-        const maxScroll = el.scrollHeight - el.clientHeight;
-        if (maxScroll <= 0) return;
+      lenis._eyCleanup = () => {
+        bodyEl.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointerup', onPointerUp);
+      };
 
-        e.preventDefault();
-        if (!ctrl.running) {
-          ctrl.current = el.scrollTop;
-          ctrl.target = el.scrollTop;
-        }
-        const mult = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? el.clientHeight : 1;
-        ctrl.target = Math.max(0, Math.min(maxScroll, ctrl.target + e.deltaY * mult));
-        startLoop(ctrl);
-      }, { passive: false });
-
-      // Keep synced if user drags scrollbar thumb or uses keyboard PageUp/Down
-      el.addEventListener('scroll', () => {
-        if (!ctrl.running) {
-          ctrl.target = el.scrollTop;
-          ctrl.current = el.scrollTop;
-        }
-        if (el.id === 'home-scroll-body') MosaicReveal.update();
-      }, { passive: true });
+      instances.set(winId, lenis);
+      bindTicker();
+      return lenis;
     }
 
-    function startLoop(ctrl) {
-      if (ctrl.running) return;
-      ctrl.running = true;
-      ctrl.lastTs = performance.now();
+    function detachWindow(winId) {
+      const prev = instances.get(winId);
+      if (!prev) return;
+      if (prev._eyCleanup) prev._eyCleanup();
+      prev.destroy();
+      instances.delete(winId);
+    }
 
-      function step(now) {
-        const dt = Math.min(0.05, Math.max(0.004, (now - ctrl.lastTs) / 1000));
-        ctrl.lastTs = now;
-        const alpha = 1 - Math.exp(-dt / 0.18);
-        ctrl.current += (ctrl.target - ctrl.current) * alpha;
+    function detachAll() {
+      Array.from(instances.keys()).forEach(detachWindow);
+    }
 
-        if (Math.abs(ctrl.target - ctrl.current) < 0.35) {
-          ctrl.current = ctrl.target;
-          ctrl.el.scrollTop = ctrl.current;
-          ctrl.running = false;
-          if (ctrl.el.id === 'home-scroll-body') MosaicReveal.update();
-          return;
-        }
+    function resizeWindow(winId) {
+      const inst = instances.get(winId);
+      if (inst) inst.resize();
+    }
 
-        ctrl.el.scrollTop = ctrl.current;
-        if (ctrl.el.id === 'home-scroll-body') MosaicReveal.update();
-        requestAnimationFrame(step);
+    function resizeAll() {
+      instances.forEach((inst) => inst.resize());
+    }
+
+    function scrollTo(bodyEl, targetOrY, opts = {}) {
+      if (!bodyEl) return;
+      const winEl = bodyEl.closest('.os-window');
+      const winId = winEl ? winEl.getAttribute('data-window') : null;
+      const lenis = winId ? instances.get(winId) : null;
+      const immediate = Boolean(opts.immediate) || isReducedMotion();
+
+      if (lenis && !immediate) {
+        lenis.scrollTo(targetOrY, { offset: typeof targetOrY === 'number' ? 0 : -16, duration: 0.8 });
+      } else if (lenis && immediate) {
+        lenis.scrollTo(targetOrY, { offset: typeof targetOrY === 'number' ? 0 : -16, immediate: true });
+      } else if (typeof targetOrY === 'number') {
+        bodyEl.scrollTop = Math.max(0, targetOrY);
+      } else if (targetOrY && targetOrY.getBoundingClientRect) {
+        const bRect = bodyEl.getBoundingClientRect();
+        const tRect = targetOrY.getBoundingClientRect();
+        bodyEl.scrollTop = Math.max(0, bodyEl.scrollTop + (tRect.top - bRect.top) - 16);
       }
-
-      requestAnimationFrame(step);
     }
 
-    function scrollTo(el, targetY) {
-      if (!el) return;
-      const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
-      const clamped = Math.max(0, Math.min(maxScroll, targetY));
-      const ctrl = controllers.get(el);
-      if (!ctrl || state.motionPaused || isMobileViewport()) {
-        el.scrollTop = clamped;
-        if (ctrl) {
-          ctrl.target = clamped;
-          ctrl.current = clamped;
-          ctrl.running = false;
-        }
-        return;
-      }
-      ctrl.current = el.scrollTop;
-      ctrl.target = clamped;
-      startLoop(ctrl);
-    }
-
-    function sync(el) {
-      const ctrl = controllers.get(el);
-      if (!ctrl) return;
-      ctrl.target = el.scrollTop;
-      ctrl.current = el.scrollTop;
-      ctrl.running = false;
+    function sync(bodyEl) {
+      const winEl = bodyEl && bodyEl.closest('.os-window');
+      const winId = winEl ? winEl.getAttribute('data-window') : null;
+      if (winId) resizeWindow(winId);
     }
 
     function init() {
-      document.querySelectorAll('[data-smooth-scroll]').forEach(attach);
+      Object.values(state.windows).forEach((w) => {
+        if (w.open && !w.minimized) attachWindow(w.id);
+      });
     }
 
-    return { init, sync, scrollTo };
+    function refreshAll() {
+      if (isReducedMotion() || isMobileViewport()) {
+        detachAll();
+      } else {
+        Object.values(state.windows).forEach((w) => {
+          if (w.open && !w.minimized) attachWindow(w.id);
+        });
+      }
+    }
+
+    return { init, attachWindow, detachWindow, detachAll, resizeWindow, resizeAll, scrollTo, sync, refreshAll };
   })();
 
   /* ------------------------------------------------------------------------
@@ -1939,6 +2419,7 @@
     }
 
     function init() {
+      entries.length = 0;
       if (state.motionPaused) {
         document.querySelectorAll('.mosaic-overlay').forEach((c) => c.classList.add('is-crisp'));
         return;
@@ -1999,13 +2480,14 @@
      12. Telemetry Character-Decryption Scramble Animation
      ------------------------------------------------------------------------ */
   function runTelemetryScramble() {
-    if (state.motionPaused) return;
+    if (state.motionPaused || isZh()) return;
     const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/:#[]*';
     const els = Array.from(document.querySelectorAll('[data-scramble]'));
     const start = performance.now();
     const duration = 520;
 
     function tick(now) {
+      if (isZh()) return;
       const p = Math.min(1, (now - start) / duration);
       els.forEach((el) => {
         const target = el.getAttribute('data-scramble') || '';
@@ -2219,12 +2701,33 @@
       activeIdx = bestIdx;
       wraps.forEach((wrap, i) => wrap.classList.toggle('is-front', i === activeIdx));
 
-      const item = SHOWCASE_ITEMS[activeIdx];
+      const item = locShowcase(SHOWCASE_ITEMS[activeIdx]);
       if (idxLabel) idxLabel.textContent = `${String(activeIdx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
       if (titleLabel && item) titleLabel.textContent = item.title;
       if (openCaseBtn && item) {
-        openCaseBtn.textContent = item.setWallpaper ? 'APPLY WALLPAPER ↗' : 'INSPECT CASE ↗';
+        openCaseBtn.textContent = item.setWallpaper ? L().applyWallpaper : L().inspectCase;
       }
+    }
+
+    function refreshLocale() {
+      if (wraps.length) {
+        wraps.forEach((wrap, i) => {
+          const item = locShowcase(SHOWCASE_ITEMS[i]);
+          const card = wrap.querySelector('.carousel-card');
+          const badge = wrap.querySelector('.carousel-card-badge');
+          if (card) card.setAttribute('aria-label', item.title);
+          if (badge) badge.textContent = item.tag;
+        });
+      }
+      if (grid) {
+        grid.querySelectorAll('[data-grid-item]').forEach((btn) => {
+          const idx = Number(btn.getAttribute('data-grid-item'));
+          const item = locShowcase(SHOWCASE_ITEMS[idx]);
+          const span = btn.querySelector('span');
+          if (span && item) span.textContent = `${String(idx + 1).padStart(2, '0')} // ${item.title}`;
+        });
+      }
+      layout();
     }
 
     function ensureLoop() {
@@ -2256,7 +2759,7 @@
       rafId = requestAnimationFrame(tick);
     }
 
-    return { init, layout };
+    return { init, layout, refreshLocale };
   })();
 
   /* ------------------------------------------------------------------------
@@ -2308,12 +2811,13 @@
       return `${m}:${sec}`;
     }
 
-    function updateCaption() {
-      let cue = CUES[0];
+    function updateCaption(force = false) {
+      let idx = 0;
       for (let i = CUES.length - 1; i >= 0; i--) {
-        if (elapsed >= CUES[i].t) { cue = CUES[i]; break; }
+        if (elapsed >= CUES[i].t) { idx = i; break; }
       }
-      if (speakerEl && speakerEl.textContent !== cue.speaker) {
+      const cue = (isZh() && I18N.STUDIO_CUES_ZH[idx]) ? I18N.STUDIO_CUES_ZH[idx] : CUES[idx];
+      if (speakerEl && (force || speakerEl.textContent !== cue.speaker)) {
         speakerEl.textContent = cue.speaker;
         origEl.textContent = cue.orig;
         transEl.textContent = cue.trans;
@@ -2397,7 +2901,7 @@
       drawWave(performance.now() / 1000);
     }
 
-    return { init, resize };
+    return { init, resize, refreshLocale: () => updateCaption(true) };
   })();
 
   /* ------------------------------------------------------------------------
@@ -2594,38 +3098,132 @@
   })();
 
   /* ------------------------------------------------------------------------
-     16. Category Filters, Email Copy & Mail Compose, Live Clocks
+     16. Category Filters, Bilingual Language Switcher, Email Copy & Clocks
      ------------------------------------------------------------------------ */
+  function applyCategoryFilter(groupName, selected) {
+    const container = groupName === 'home'
+      ? document.getElementById('home-work-grid')
+      : document.getElementById('work-strips-list');
+    const counter = document.getElementById(`${groupName}-filter-counter`);
+    const group = document.querySelector(`[data-filter-group="${groupName}"]`);
+    if (!container || !counter) return;
+
+    state.activeFilters[groupName] = selected;
+    if (group) {
+      group.querySelectorAll('.filter-btn').forEach((b) => {
+        b.setAttribute('aria-pressed', b.getAttribute('data-filter') === selected ? 'true' : 'false');
+      });
+    }
+
+    const items = Array.from(container.children).filter((el) => el.hasAttribute('data-category'));
+    let shown = 0;
+    items.forEach((item) => {
+      const match = selected === 'all' || item.getAttribute('data-category') === selected;
+      item.hidden = !match;
+      if (match) shown += 1;
+    });
+
+    counter.textContent = L().showingItems(shown, items.length);
+    GliderManager.resetAll();
+    SmoothScroll.resizeAll();
+    if (groupName === 'home') MosaicReveal.update();
+  }
+
   function setupFilters() {
     document.querySelectorAll('[data-filter-group]').forEach((group) => {
       const groupName = group.getAttribute('data-filter-group');
-      const container = groupName === 'home'
-        ? document.getElementById('home-work-grid')
-        : document.getElementById('work-strips-list');
-      const counter = document.getElementById(`${groupName}-filter-counter`);
-      if (!container || !counter) return;
-
       group.addEventListener('click', (e) => {
         const btn = e.target.closest('.filter-btn');
         if (!btn) return;
-        const selected = btn.getAttribute('data-filter');
-
-        group.querySelectorAll('.filter-btn').forEach((b) => {
-          b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-        });
-
-        const items = Array.from(container.children);
-        let shown = 0;
-        items.forEach((item) => {
-          const match = selected === 'all' || item.getAttribute('data-category') === selected;
-          item.hidden = !match;
-          if (match) shown += 1;
-        });
-
-        counter.textContent = `SHOWING [${shown}] OF [${items.length}] ITEMS`;
-        if (groupName === 'home') MosaicReveal.update();
+        applyCategoryFilter(groupName, btn.getAttribute('data-filter'));
       });
     });
+  }
+
+  function syncLangTogglePills() {
+    document.querySelectorAll('[data-lang-seg]').forEach((seg) => {
+      const segLang = seg.getAttribute('data-lang-seg');
+      seg.classList.toggle('is-current', segLang === state.lang);
+    });
+    document.querySelectorAll('[data-toggle-lang]').forEach((btn) => {
+      btn.setAttribute('aria-label', isZh() ? 'Switch to English (EN)' : '切换为简体中文（中文）');
+    });
+  }
+
+  let syncMotionUIRef = null;
+
+  function setLanguage(nextLang, opts = {}) {
+    const valid = nextLang === 'zh-CN' ? 'zh-CN' : 'en';
+    state.lang = valid;
+    document.documentElement.setAttribute('lang', valid);
+    document.title = T('pageTitle') || document.title;
+
+    try { window.localStorage.setItem('ey-desktop-lang', valid); } catch (_) { /* noop */ }
+
+    // Apply all static i18n text, HTML, placeholders, and desktop icon labels
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const val = T(el.getAttribute('data-i18n'));
+      if (val) el.textContent = val;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const val = T(el.getAttribute('data-i18n-html'));
+      if (val) el.innerHTML = val;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const val = T(el.getAttribute('data-i18n-placeholder'));
+      if (val) el.setAttribute('placeholder', val);
+    });
+    document.querySelectorAll('[data-app-label]').forEach((el) => {
+      const id = el.getAttribute('data-app-label');
+      el.textContent = appTitle(id);
+    });
+
+    // Update Contact default subject only if untouched
+    const subjEl = document.getElementById('mail-subject');
+    if (subjEl) {
+      const enSubj = I18N.UI.en['contact.defaultSubject'];
+      const zhSubj = I18N.UI['zh-CN']['contact.defaultSubject'];
+      if (!subjEl.value || subjEl.value === enSubj || subjEl.value === zhSubj) {
+        subjEl.value = T('contact.defaultSubject');
+      }
+    }
+
+    syncLangTogglePills();
+
+    // Re-render all dynamic views cleanly without flicker
+    renderHomeWorkGrid();
+    renderHomeLedger();
+    renderWorkStrips();
+    renderArchiveLedger();
+    renderProofMatrix();
+    renderStartAndMobileGrids();
+    renderStandupNodes();
+    renderNotifications(false);
+    renderWorkTabs();
+    if (state.activeWorkTab !== 'index') {
+      showWorkTab(state.activeWorkTab, { silent: true, preserveScroll: true });
+    }
+    applyCategoryFilter('home', state.activeFilters.home || 'all');
+    applyCategoryFilter('work', state.activeFilters.work || 'all');
+
+    Carousel3D.refreshLocale();
+    StudioPlayer.refreshLocale();
+    renderTaskbar();
+    syncUIStates();
+    if (syncMotionUIRef) syncMotionUIRef();
+    if (spotlightOverlay && !spotlightOverlay.hidden) {
+      renderSpotlightResults(spotlightInput ? spotlightInput.value : '');
+    }
+    updateClocks();
+
+    GliderManager.attachAll();
+    MosaicReveal.init();
+    SmoothScroll.resizeAll();
+    CanvasEngine.notifyLayoutChange();
+
+    if (opts.announce) {
+      showToast(L().toastLangSwitched);
+    }
   }
 
   function copyEmail(email, btn) {
@@ -2633,10 +3231,10 @@
       if (btn) {
         const orig = btn.dataset.origLabel || btn.textContent;
         btn.dataset.origLabel = orig;
-        btn.textContent = ok ? 'Copied ✓' : 'Select Manually';
-        window.setTimeout(() => { btn.textContent = orig; }, 1800);
+        btn.textContent = ok ? L().copiedBtn : L().selectManually;
+        window.setTimeout(() => { btn.textContent = T('contact.copyEmail') || orig; }, 1800);
       }
-      showToast(ok ? `Copied ${email}` : 'Copy unavailable — select email directly');
+      showToast(ok ? L().toastCopied(email) : L().toastCopyFail);
     };
 
     if (navigator.clipboard && window.isSecureContext) {
@@ -2676,19 +3274,33 @@
         hour12: false
       }).format(now);
 
-      const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Shanghai',
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false
-      }).formatToParts(now);
-
-      const map = {};
-      parts.forEach((p) => { map[p.type] = p.value; });
-      trayStr = `${map.weekday} ${map.month} ${map.day} ${map.hour}:${map.minute} CST`;
+      if (isZh()) {
+        const parts = new Intl.DateTimeFormat('zh-CN', {
+          timeZone: 'Asia/Shanghai',
+          weekday: 'short',
+          month: 'numeric',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        trayStr = `${map.month}月${map.day}日 ${map.weekday} ${map.hour}:${map.minute}`;
+      } else {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Shanghai',
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).formatToParts(now);
+        const map = {};
+        parts.forEach((p) => { map[p.type] = p.value; });
+        trayStr = `${map.weekday} ${map.month} ${map.day} ${map.hour}:${map.minute} CST`;
+      }
     } catch (_) {
       timeStr = now.toTimeString().slice(0, 8);
       trayStr = `${now.toDateString().slice(0, 10)} ${timeStr.slice(0, 5)}`;
@@ -2700,7 +3312,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     17. Popovers, Start Menu, Mobile Menu Sheet & Boot Preloader
+     17. GSAP Popovers, Start Menu (3x3 Stagger), Mobile Sheet & Boot Preloader
      ------------------------------------------------------------------------ */
   const startBtn = document.getElementById('start-btn');
   const startMenu = document.getElementById('start-menu');
@@ -2711,40 +3323,68 @@
   const mobileMenuTrigger = document.getElementById('mobile-menu-trigger');
   const mobileMenuSheet = document.getElementById('mobile-menu-sheet');
 
-  function hideWithViscosity(el) {
-    if (!el || el.hidden) return;
-    if (state.motionPaused) {
-      el.hidden = true;
-      el.classList.remove('is-closing');
-      return;
+  function showPopoverGsap(el) {
+    if (!el) return;
+    el.hidden = false;
+    if (hasGsap() && !isReducedMotion()) {
+      window.gsap.fromTo(
+        el,
+        { opacity: 0, y: 12, scale: 0.96 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out', overwrite: 'auto' }
+      );
+    } else if (hasGsap()) {
+      window.gsap.set(el, { opacity: 1, y: 0, scale: 1 });
     }
-    el.classList.add('is-closing');
-    window.setTimeout(() => {
-      if (el.classList.contains('is-closing')) {
-        el.hidden = true;
-        el.classList.remove('is-closing');
-      }
-    }, 190);
   }
 
-  function showWithViscosity(el) {
-    if (!el) return;
-    el.classList.remove('is-closing');
-    el.hidden = false;
+  function hidePopoverGsap(el) {
+    if (!el || el.hidden) return;
+    if (hasGsap() && !isReducedMotion()) {
+      window.gsap.to(el, {
+        opacity: 0,
+        y: 10,
+        scale: 0.97,
+        duration: 0.18,
+        ease: 'power2.in',
+        overwrite: 'auto',
+        onComplete: () => { el.hidden = true; }
+      });
+    } else {
+      el.hidden = true;
+    }
   }
 
   function setStartMenuOpen(open) {
     if (!startBtn || !startMenu) return;
     if (open) closeTrayPopovers();
     startBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) showWithViscosity(startMenu);
-    else hideWithViscosity(startMenu);
+    if (open) {
+      startMenu.hidden = false;
+      if (hasGsap() && !isReducedMotion()) {
+        window.gsap.fromTo(
+          startMenu,
+          { opacity: 0, y: 14, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.30, ease: 'expo.out', overwrite: 'auto' }
+        );
+        const tiles = startMenu.querySelectorAll('.start-tile');
+        window.gsap.fromTo(
+          tiles,
+          { opacity: 0, y: 10, scale: 0.94 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.32, stagger: 0.028, ease: 'power3.out', overwrite: 'auto' }
+        );
+      } else if (hasGsap()) {
+        window.gsap.set(startMenu, { opacity: 1, y: 0, scale: 1 });
+        window.gsap.set(startMenu.querySelectorAll('.start-tile'), { opacity: 1, y: 0, scale: 1 });
+      }
+    } else {
+      hidePopoverGsap(startMenu);
+    }
   }
 
   function closeTrayPopovers() {
-    if (privacyPopover) hideWithViscosity(privacyPopover);
+    if (privacyPopover) hidePopoverGsap(privacyPopover);
     if (privacyBtn) privacyBtn.setAttribute('aria-expanded', 'false');
-    if (appearancePopover) hideWithViscosity(appearancePopover);
+    if (appearancePopover) hidePopoverGsap(appearancePopover);
     if (appearanceBtn) appearanceBtn.setAttribute('aria-expanded', 'false');
   }
 
@@ -2755,8 +3395,16 @@
 
   function setMobileMenuOpen(open) {
     if (!mobileMenuSheet || !mobileMenuTrigger) return;
-    mobileMenuSheet.hidden = !open;
     mobileMenuTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    const card = mobileMenuSheet.querySelector('.mobile-sheet-card');
+    if (open) {
+      mobileMenuSheet.hidden = false;
+      if (card && hasGsap() && !isReducedMotion()) {
+        window.gsap.fromTo(card, { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: 'expo.out', overwrite: 'auto' });
+      }
+    } else {
+      mobileMenuSheet.hidden = true;
+    }
   }
 
   function runBootPreloader() {
@@ -2794,6 +3442,13 @@
      ------------------------------------------------------------------------ */
   function bindEvents() {
     document.addEventListener('click', (e) => {
+      // Bilingual EN / 中文 Toggle
+      const langBtn = e.target.closest('[data-toggle-lang]');
+      if (langBtn) {
+        setLanguage(isZh() ? 'en' : 'zh-CN', { announce: true });
+        return;
+      }
+
       // Close Work tab
       const closeTabBtn = e.target.closest('[data-close-work-tab]');
       if (closeTabBtn) {
@@ -2809,16 +3464,13 @@
         return;
       }
 
-      // Case Study TOC anchor jump (deterministic scroll inside #work-scroll-body)
+      // Case Study TOC anchor jump (Lenis smooth scroll inside #work-scroll-body)
       const jumpBtn = e.target.closest('[data-case-jump]');
       if (jumpBtn) {
         const targetEl = document.getElementById(jumpBtn.getAttribute('data-case-jump'));
         const body = document.getElementById('work-scroll-body');
         if (targetEl && body) {
-          const bodyRect = body.getBoundingClientRect();
-          const targetRect = targetEl.getBoundingClientRect();
-          const dest = Math.max(0, body.scrollTop + (targetRect.top - bodyRect.top) - 14);
-          SmoothScroll.scrollTo(body, dest);
+          SmoothScroll.scrollTo(body, targetEl);
         }
         return;
       }
@@ -2888,17 +3540,33 @@
         return;
       }
 
-      // Notification Dismiss / Click
+      // Notification Dismiss (GSAP collapse) / Click
       const dismissNotif = e.target.closest('[data-notif-dismiss]');
       if (dismissNotif) {
         e.stopPropagation();
         const nid = dismissNotif.getAttribute('data-notif-dismiss');
         const card = dismissNotif.closest('.notif-card');
-        if (card) card.classList.add('is-dismissing');
-        window.setTimeout(() => {
+        const commitDismiss = () => {
           state.dismissedNotifs.add(nid);
-          renderNotifications();
-        }, 180);
+          renderNotifications(false);
+        };
+        if (card && hasGsap() && !isReducedMotion()) {
+          window.gsap.to(card, {
+            opacity: 0,
+            x: 44,
+            height: 0,
+            minHeight: 0,
+            paddingTop: 0,
+            paddingBottom: 0,
+            marginTop: 0,
+            duration: 0.24,
+            ease: 'power2.in',
+            overwrite: 'auto',
+            onComplete: commitDismiss
+          });
+        } else {
+          commitDismiss();
+        }
         return;
       }
 
@@ -2940,16 +3608,16 @@
         setStartMenuOpen(false);
       }
       if (privacyPopover && !privacyPopover.hidden && !e.target.closest('#privacy-popover') && !e.target.closest('#privacy-btn')) {
-        hideWithViscosity(privacyPopover);
+        hidePopoverGsap(privacyPopover);
         if (privacyBtn) privacyBtn.setAttribute('aria-expanded', 'false');
       }
       if (appearancePopover && !appearancePopover.hidden && !e.target.closest('#appearance-popover') && !e.target.closest('#appearance-btn')) {
-        hideWithViscosity(appearancePopover);
+        hidePopoverGsap(appearancePopover);
         if (appearanceBtn) appearanceBtn.setAttribute('aria-expanded', 'false');
       }
     });
 
-    startBtn?.addEventListener('click', () => setStartMenuOpen(startMenu.hidden || startMenu.classList.contains('is-closing')));
+    startBtn?.addEventListener('click', () => setStartMenuOpen(startMenu.hidden));
 
     document.getElementById('spotlight-btn')?.addEventListener('click', () => setSpotlightOpen(true));
     document.getElementById('mobile-open-spotlight')?.addEventListener('click', () => {
@@ -2958,27 +3626,27 @@
     });
 
     privacyBtn?.addEventListener('click', () => {
-      const opening = privacyPopover.hidden || privacyPopover.classList.contains('is-closing');
+      const opening = privacyPopover.hidden;
       closeAllPopovers();
-      if (opening) showWithViscosity(privacyPopover);
+      if (opening) showPopoverGsap(privacyPopover);
       privacyBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
     });
 
     appearanceBtn?.addEventListener('click', () => {
-      const opening = appearancePopover.hidden || appearancePopover.classList.contains('is-closing');
+      const opening = appearancePopover.hidden;
       closeAllPopovers();
-      if (opening) showWithViscosity(appearancePopover);
+      if (opening) showPopoverGsap(appearancePopover);
       appearanceBtn.setAttribute('aria-expanded', opening ? 'true' : 'false');
     });
 
     notifBtn?.addEventListener('click', () => {
-      setNotifCenterOpen(notifCenter.hidden || notifCenter.classList.contains('is-closing'));
+      setNotifCenterOpen(notifCenter.hidden);
     });
     document.getElementById('notif-close-btn')?.addEventListener('click', () => setNotifCenterOpen(false));
     notifRestoreBtn?.addEventListener('click', () => {
       state.dismissedNotifs.clear();
-      renderNotifications();
-      showToast('Notifications restored');
+      renderNotifications(true);
+      showToast(L().toastNotifRestored);
     });
 
     document.getElementById('start-tile-btn')?.addEventListener('click', () => {
@@ -2991,29 +3659,31 @@
     });
     document.getElementById('start-privacy-btn')?.addEventListener('click', () => {
       setStartMenuOpen(false);
-      privacyPopover.hidden = false;
+      showPopoverGsap(privacyPopover);
       privacyBtn?.setAttribute('aria-expanded', 'true');
     });
     document.getElementById('clear-prefs-btn')?.addEventListener('click', () => {
       try {
         window.localStorage.removeItem('ey-v2-theme');
         window.localStorage.removeItem('ey-v2-wallpaper');
+        window.localStorage.removeItem('ey-desktop-lang');
       } catch (_) { /* noop */ }
-      setTheme('light', { autoWallpaper: false });
+      setTheme('light', { autoWallpaper: false, silent: true });
       setWallpaper('meadow', false);
+      setLanguage('en', { announce: false });
       closeTrayPopovers();
-      showToast('Local preferences cleared');
+      showToast(L().toastPrefsCleared);
     });
 
     mobileMenuTrigger?.addEventListener('click', () => setMobileMenuOpen(mobileMenuSheet.hidden));
 
     // Apple Mail Contact Compose Submit
     document.getElementById('mail-send-btn')?.addEventListener('click', () => {
-      const subj = document.getElementById('mail-subject')?.value || 'Embedded / Video Systems Inquiry';
+      const subj = document.getElementById('mail-subject')?.value || T('contact.defaultSubject');
       const body = document.getElementById('mail-body')?.value || '';
       const mailto = `mailto:evan.xuyi1@gmail.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
-      showToast('Opening mail client for evan.xuyi1@gmail.com');
+      showToast(L().toastMailClient);
     });
 
     // Motion Toggle Switch
@@ -3027,17 +3697,19 @@
         motionToggle.setAttribute('aria-checked', live ? 'true' : 'false');
       }
       if (motionHint) {
-        motionHint.textContent = live ? '60fps kinetic wave & inertial scroll' : 'Reduced motion active (static frames)';
+        motionHint.textContent = live ? T('appear.motionOn') : T('appear.motionOff');
       }
     };
+    syncMotionUIRef = syncMotionUI;
     syncMotionUI();
 
     motionToggle?.addEventListener('click', () => {
       state.motionPaused = !state.motionPaused;
       syncMotionUI();
       CanvasEngine.start();
+      SmoothScroll.refreshAll();
       MosaicReveal.update();
-      showToast(state.motionPaused ? 'Reduced motion enabled' : 'Fluid physics live (60fps)');
+      showToast(state.motionPaused ? L().toastMotionOff : L().toastMotionOn);
     });
 
     // Spotlight Keyboard Controls
@@ -3088,9 +3760,12 @@
           w.y = c.y;
           w.w = c.w;
           w.h = c.h;
-          applyWindowRect(w.id, 1);
+          applyWindowRect(w.id);
         }
       });
+      GliderManager.resetAll();
+      SmoothScroll.refreshAll();
+      SmoothScroll.resizeAll();
       CanvasEngine.notifyLayoutChange();
       Carousel3D.layout();
       MosaicReveal.update();
@@ -3098,6 +3773,14 @@
   }
 
   function bootstrap() {
+    // Restore saved language before initial render so first paint matches preference
+    try {
+      const savedLang = window.localStorage.getItem('ey-desktop-lang');
+      if (savedLang === 'zh-CN' || savedLang === 'en') {
+        state.lang = savedLang;
+      }
+    } catch (_) { /* noop */ }
+
     renderHomeWorkGrid();
     renderHomeLedger();
     renderWorkStrips();
@@ -3105,12 +3788,11 @@
     renderProofMatrix();
     renderStartAndMobileGrids();
     renderStandupNodes();
-    renderNotifications();
+    renderNotifications(false);
     renderWorkTabs();
 
     initWindows();
     setupFilters();
-    SmoothScroll.init();
     Carousel3D.init();
     StudioPlayer.init();
     bindEvents();
@@ -3123,6 +3805,15 @@
       if (savedWp) setWallpaper(savedWp, false);
     } catch (_) { /* noop */ }
 
+    // Apply active language cleanly (updates static DOM + dynamic views if zh-CN)
+    if (state.lang === 'zh-CN') {
+      setLanguage('zh-CN', { announce: false });
+    } else {
+      syncLangTogglePills();
+      GliderManager.attachAll();
+    }
+
+    SmoothScroll.init();
     updateClocks();
     window.setInterval(updateClocks, 1000);
     CanvasEngine.start();

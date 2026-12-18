@@ -1,0 +1,18 @@
+Third-Party Software Notices
+============================
+
+This static portfolio self-hosts the following open / no-charge frontend
+libraries locally under vendor/ (zero third-party trackers, zero CDN scripts):
+
+1. GSAP (GreenSock Animation Platform) v3.15.1
+   File: vendor/gsap.min.js
+   Copyright (c) GreenSock / Webflow. All rights reserved.
+   License: GSAP Standard "No Charge" License (free for commercial and
+   non-commercial use).
+   Terms: https://gsap.com/standard-license
+
+2. Lenis v1.3.31
+   Files: vendor/lenis.min.js, vendor/lenis.css
+   Copyright (c) Darkroom Engineering
+   License: MIT License
+   Source: https://github.com/darkroomengineering/lenis
