@@ -592,8 +592,8 @@ button:active:not(:disabled),
 
 .desktop-icon-svg {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   transition: transform 240ms var(--ease-fluid);
@@ -610,7 +610,7 @@ button:active:not(:disabled),
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.11));
   transition: opacity 360ms var(--ease-fluid), filter 320ms ease;
 }
 
@@ -623,7 +623,7 @@ button:active:not(:disabled),
 }
 
 [data-theme="dark"] .glass-ico-img {
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.36));
 }
 
 [data-theme="dark"] .glass-ico-img--light {
