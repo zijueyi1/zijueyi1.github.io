@@ -840,7 +840,7 @@
     if (mobileGrid) {
       mobileGrid.innerHTML = APPS.map((app) => `
         <button class="mobile-sheet-app" type="button" data-mobile-app="${app.id}">
-          ${iconMap[app.id] || ''}
+          <span class="mobile-sheet-app-ico" aria-hidden="true">${iconMap[app.id] || ''}</span>
           <span>${app.title}</span>
         </button>
       `).join('');
